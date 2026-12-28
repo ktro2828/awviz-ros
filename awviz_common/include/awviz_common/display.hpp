@@ -16,6 +16,7 @@
 #define AWVIZ_COMMON__DISPLAY_HPP_
 
 #include "awviz_common/property.hpp"
+#include "awviz_common/transformation/frame_logger.hpp"
 
 #include <rclcpp/qos.hpp>
 #include <rclcpp/rclcpp.hpp>
@@ -68,6 +69,16 @@ public:
     rclcpp::Node::SharedPtr node, std::shared_ptr<rerun::RecordingStream> stream) = 0;
 
   /**
+   * @brief Set the logger of coordinate frames shared with other displays.
+   * @note This is called before `initialize()`.
+   * @param frame_logger Logger of coordinate frames.
+   */
+  void set_frame_logger(std::shared_ptr<FrameLogger> frame_logger)
+  {
+    frame_logger_ = std::move(frame_logger);
+  }
+
+  /**
    * @brief Set attributes of property.
    * @param topic Name of topic.
    * @param entity Entity path of the record.
@@ -99,6 +110,7 @@ protected:
 
   rclcpp::Node::SharedPtr node_;                    //!< Node shared pointer.
   std::shared_ptr<rerun::RecordingStream> stream_;  //!< RecordingStream shared pointer.
+  std::shared_ptr<FrameLogger> frame_logger_;       //!< Logger of coordinate frames.
   DisplayState state_{DisplayState::kCreated};      //!< Lifecycle state of the display.
 };
 
@@ -133,6 +145,9 @@ public:
   {
     node_ = std::move(node);
     stream_ = std::move(stream);
+    if (!frame_logger_) {
+      frame_logger_ = std::make_shared<FrameLogger>(stream_);
+    }
     set_state(DisplayState::kInitialized);
   };
 
@@ -179,7 +194,8 @@ public:
   }
 
 protected:
-  static constexpr const char * TIMELINE_NAME = "timestamp";  //!< Entity name of timeline record.
+  static constexpr const char * TIMELINE_NAME =
+    awviz_common::TIMELINE_NAME;  //!< Entity name of timeline record.
 
   /**
    * @brief Set the timeline time for this message.
@@ -187,10 +203,24 @@ protected:
    */
   void log_timestamp(const rclcpp::Time & stamp)
   {
-    if (!stream_) {
-      return;
+    if (frame_logger_) {
+      frame_logger_->set_time(stamp.seconds());
     }
-    stream_->set_time_duration_secs(TIMELINE_NAME, stamp.seconds());
+  }
+
+  /**
+   * @brief Return the entity path of the topic after specifying the frame of its data.
+   * @note The entity path only depends on the topic. The data is displayed once its frame is
+   *   connected to the fixed frame, even if the transform is received later.
+   * @param frame_id Frame ID of the data. Call `log_timestamp()` before this.
+   * @return Entity path or std::nullopt if the frame ID is empty.
+   */
+  std::optional<std::string> entity_in_frame(const std::string & frame_id) const
+  {
+    if (!frame_logger_ || !frame_logger_->log_frame(property_.entity(), frame_id)) {
+      return std::nullopt;
+    }
+    return property_.entity();
   }
 
   /**

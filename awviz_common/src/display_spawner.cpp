@@ -20,10 +20,12 @@ namespace awviz_common
 {
 DisplaySpawner::DisplaySpawner(
   rclcpp::Node::SharedPtr node, std::shared_ptr<rerun::RecordingStream> stream,
-  std::shared_ptr<std::unordered_map<std::string, std::string>> entity_roots)
+  std::shared_ptr<std::unordered_map<std::string, std::string>> entity_roots,
+  std::shared_ptr<FrameLogger> frame_logger)
 : node_(std::move(node)),
   stream_(std::move(stream)),
   entity_roots_(std::move(entity_roots)),
+  frame_logger_(std::move(frame_logger)),
   factory_()
 {
 }
@@ -41,6 +43,7 @@ std::shared_ptr<Display> DisplaySpawner::spawn(
     return nullptr;
   }
 
+  display->set_frame_logger(frame_logger_);
   display->initialize(node_, stream_);
   display->set_property(topic, entity_roots_);
   display->start();

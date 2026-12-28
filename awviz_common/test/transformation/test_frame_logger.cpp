@@ -115,6 +115,25 @@ TEST(FrameLoggerTest, FixedFrameWithCyclicParents)
   EXPECT_EQ(logger.fixed_frame(), "map");
 }
 
+TEST(FrameLoggerTest, FixedFrameOfData)
+{
+  auto logger = make_logger();
+  logger.set_time(1.0);
+  EXPECT_FALSE(logger.log_frame("/points", ""));
+  EXPECT_FALSE(logger.fixed_frame());
+
+  // Data can be displayed without transforms
+  EXPECT_TRUE(logger.log_frame("/points", "lidar"));
+  EXPECT_EQ(logger.fixed_frame(), "lidar");
+
+  // Transforms are preferred to frames of data
+  logger.log_transform(make_transform("odom", "base_link", rclcpp::Time(1, 0)), false);
+  EXPECT_EQ(logger.fixed_frame(), "odom");
+
+  EXPECT_TRUE(logger.log_frame("/map", "/map"));
+  EXPECT_EQ(logger.fixed_frame(), "map");
+}
+
 int main(int argc, char ** argv)
 {
   testing::InitGoogleTest(&argc, argv);

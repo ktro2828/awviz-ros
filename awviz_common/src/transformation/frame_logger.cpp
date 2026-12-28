@@ -89,10 +89,31 @@ bool FrameLogger::log_transform(
 
   if (is_static) {
     stream_->log_static(transform_entity(child), archetype);
+    // Connect the new root now, because data received before might not be sent again.
+    connect_fixed_frame();
   } else {
     set_time_impl(rclcpp::Time(transform.header.stamp).seconds());
     stream_->log(transform_entity(child), archetype);
   }
+  return true;
+}
+
+bool FrameLogger::log_frame(const std::string & entity_path, const std::string & frame_id)
+{
+  const auto frame = normalize(frame_id);
+  if (frame.empty()) {
+    return false;
+  }
+
+  std::lock_guard<std::mutex> lock(mutex_);
+  if (first_data_frame_.empty()) {
+    first_data_frame_ = frame;
+  }
+  has_map_ = has_map_ || frame == MAP_FRAME;
+  fixed_frame_ = find_fixed_frame();
+  connect_fixed_frame();
+
+  stream_->log(entity_path, rerun::CoordinateFrame(frame));
   return true;
 }
 
@@ -110,7 +131,9 @@ std::optional<std::string> FrameLogger::fixed_frame() const
 
 std::optional<std::string> FrameLogger::find_fixed_frame() const
 {
-  std::string frame = has_map_ ? MAP_FRAME : first_frame_;
+  std::string frame = has_map_               ? MAP_FRAME
+                      : first_frame_.empty() ? first_data_frame_
+                                             : first_frame_;
   if (frame.empty()) {
     return std::nullopt;
   }
@@ -128,10 +151,17 @@ std::optional<std::string> FrameLogger::find_fixed_frame() const
 void FrameLogger::set_time_impl(double seconds)
 {
   stream_->set_time_duration_secs(TIMELINE_NAME, seconds);
+  current_time_ = seconds;
+  connect_fixed_frame();
+}
 
+void FrameLogger::connect_fixed_frame()
+{
   // NOTE: The connection can't be logged as static, because it would hide transforms received later
   // from a new parent. Therefore, log it again if the time goes back, e.g. by looping a rosbag.
-  if (!fixed_frame_ || (linked_frame_ == fixed_frame_ && linked_time_ <= seconds)) {
+  if (
+    !current_time_ || !fixed_frame_ ||
+    (linked_frame_ == fixed_frame_ && linked_time_ <= *current_time_)) {
     return;
   }
 
@@ -144,7 +174,7 @@ void FrameLogger::set_time_impl(double seconds)
     transform_entity(*fixed_frame_),
     rerun::Transform3D().with_parent_frame(ORIGIN_FRAME).with_child_frame(*fixed_frame_));
   linked_frame_ = fixed_frame_;
-  linked_time_ = seconds;
+  linked_time_ = *current_time_;
 }
 
 std::string FrameLogger::normalize(const std::string & frame_id)

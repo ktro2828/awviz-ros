@@ -60,6 +60,15 @@ public:
   bool log_transform(const geometry_msgs::msg::TransformStamped & transform, bool is_static);
 
   /**
+   * @brief Specify the frame of the data logged to the entity.
+   *
+   * @param entity_path Entity path of the data.
+   * @param frame_id Frame ID of the data.
+   * @return Return false if the frame ID is empty.
+   */
+  bool log_frame(const std::string & entity_path, const std::string & frame_id);
+
+  /**
    * @brief Set the time of the timeline, and connect the fixed frame to the origin at that time.
    *
    * @param seconds Time in seconds.
@@ -92,13 +101,20 @@ private:
    */
   void set_time_impl(double seconds);
 
+  /**
+   * @brief Connect the fixed frame to the origin if it is not connected at the current time.
+   */
+  void connect_fixed_frame();
+
   std::shared_ptr<rerun::RecordingStream> stream_;        //!< RecordingStream shared pointer.
   mutable std::mutex mutex_;                              //!< Mutex for the states of this class.
   std::unordered_map<std::string, std::string> parents_;  //!< Parents of frames.
-  std::string first_frame_;                               //!< Frame used if there is no `map`.
-  bool has_map_{false};                      //!< Indicate whether `map` has been received.
+  std::string first_frame_;                               //!< Frame of the first transform.
+  std::string first_data_frame_;  //!< Frame of the first data, used if there is no transform.
+  bool has_map_{false};           //!< Indicate whether `map` has been received.
   std::optional<std::string> fixed_frame_;   //!< Current fixed frame.
   std::optional<std::string> linked_frame_;  //!< Frame connected to the origin in the recording.
+  std::optional<double> current_time_;       //!< Current time of the timeline.
   double linked_time_{0.0};                  //!< The earliest time when it is connected.
 };
 }  // namespace awviz_common

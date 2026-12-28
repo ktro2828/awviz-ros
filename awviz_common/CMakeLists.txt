@@ -41,7 +41,8 @@ target_include_directories(
 target_link_libraries(${PROJECT_NAME} rerun_sdk yaml-cpp)
 # NOTE: ament_target_dependencies ensures that all dependency include
 # directories are ordered correctly when using an overlay workspace
-ament_target_dependencies(${PROJECT_NAME} rclcpp pluginlib tf2 tf2_ros)
+ament_target_dependencies(${PROJECT_NAME} rclcpp pluginlib tf2 tf2_ros geometry_msgs
+                          tf2_msgs)
 
 # -------- install targets --------
 install(
@@ -77,6 +78,7 @@ install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Config.cmake
 # -------- for testing --------
 if(BUILD_TESTING)
   set(test_files
+      test/transformation/test_frame_logger.cpp
       test/transformation/test_tf_frame.cpp
       test/transformation/test_tf_tree.cpp
       test/transformation/test_entity_path_resolver.cpp

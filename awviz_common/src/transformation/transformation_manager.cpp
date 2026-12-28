@@ -23,6 +23,7 @@ TransformationManager::TransformationManager(
   rclcpp::Node::SharedPtr node, std::shared_ptr<rerun::RecordingStream> stream)
 : node_(std::move(node)),
   stream_(std::move(stream)),
+  frame_logger_(std::make_shared<FrameLogger>(stream_)),
   tf_buffer_(std::make_shared<tf2_ros::Buffer>(node_->get_clock())),
   tf_listener_(std::make_shared<tf2_ros::TransformListener>(*tf_buffer_)),
   tf_tree_(std::make_shared<TfTree>()),
@@ -34,10 +35,30 @@ TransformationManager::TransformationManager(
   transform_logger_(std::make_unique<TransformLogger>(
     node_, stream_, tf_buffer_, entity_path_resolver_->entities(), entities_mtx_))
 {
+  // NOTE: The depth is large not to drop transforms while other callbacks are running.
+  tf_sub_ = node_->create_subscription<tf2_msgs::msg::TFMessage>(
+    "/tf", rclcpp::QoS(1000),
+    [this](const tf2_msgs::msg::TFMessage::ConstSharedPtr msg) { log_message(*msg, false); });
+  tf_static_sub_ = node_->create_subscription<tf2_msgs::msg::TFMessage>(
+    "/tf_static", rclcpp::QoS(100).transient_local(),
+    [this](const tf2_msgs::msg::TFMessage::ConstSharedPtr msg) { log_message(*msg, true); });
+
   // NOTE: Invoke callback every 100 [ms]
   using std::chrono_literals::operator""ms;
   timer_ = rclcpp::create_timer(
     node_, node_->get_clock(), 100ms, std::bind(&TransformationManager::timer_callback, this));
+}
+
+void TransformationManager::log_message(const tf2_msgs::msg::TFMessage & msg, bool is_static)
+{
+  for (const auto & transform : msg.transforms) {
+    if (!frame_logger_->log_transform(transform, is_static)) {
+      RCLCPP_WARN_STREAM_THROTTLE(
+        node_->get_logger(), *node_->get_clock(), 5000,
+        "Ignored invalid transform: " << transform.header.frame_id << " -> "
+                                      << transform.child_frame_id);
+    }
+  }
 }
 
 void TransformationManager::timer_callback()

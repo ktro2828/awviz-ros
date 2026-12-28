@@ -85,8 +85,7 @@ To maintain a clean and consistent codebase, please follow these guidelines:
 Before submitting a pull request, ensure that all tests pass successfully. With pixi, you can build and test all packages using:
 
 ```bash
-pixi run test            # ROS 2 Jazzy
-pixi run -e humble test  # ROS 2 Humble
+pixi run test
 ```
 
 Without pixi, you can run the tests using:
@@ -99,7 +98,7 @@ If you introduce a new feature or fix a bug, please add appropriate tests to cov
 
 ### 5. Dependencies
 
-If you add a dependency, add it to both `package.xml` and `pixi.toml`, for Humble and Jazzy.
+If you add a dependency, add it to both `package.xml` and `pixi.toml`.
 Then, run `pixi lock` and commit `pixi.lock` too.
 
 ### 6. Documentation

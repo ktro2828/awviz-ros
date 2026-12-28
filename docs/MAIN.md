@@ -11,8 +11,8 @@ Car model: [Car Concept](https://github.com/KhronosGroup/glTF-Sample-Assets/tree
 
 There are two ways to set up the environment:
 
-- With pixi: installs everything including ROS 2 and the Rerun viewer into the repository. No ROS 2 installation is needed.
-- With rosdep: uses ROS 2 installed on your system.
+- With pixi: installs everything including ROS 2 Jazzy and the Rerun viewer into the repository. No ROS 2 installation is needed.
+- With rosdep: uses ROS 2 Humble or Jazzy installed on your system.
 
 First of all, download the repository.
 
@@ -25,11 +25,7 @@ git clone https://github.com/ktro2828/awviz-ros.git && cd awviz-ros
 Install [pixi](https://pixi.sh/latest/installation/), and run the following command. It installs the dependencies, builds the packages, and runs `awviz`.
 
 ```shell
-# ROS 2 Jazzy
 pixi run awviz
-
-# ROS 2 Humble
-pixi run -e humble awviz
 ```
 
 Options of `awviz` can be added at the end, e.g. `pixi run awviz -h`.
@@ -42,8 +38,8 @@ Options of `awviz` can be added at the end, e.g. `pixi run awviz -h`.
 | `pixi run lint`  | Run `pre-commit`            |
 | `pixi shell`     | Open a shell with ROS 2     |
 
-The packages are installed into `install/default` for Jazzy and `install/humble` for Humble.
-To use them in `pixi shell`, run `source install/default/setup.bash`.
+The packages are installed into `install/pixi`.
+To use them in `pixi shell`, run `source install/pixi/setup.bash`.
 
 ### With rosdep
 

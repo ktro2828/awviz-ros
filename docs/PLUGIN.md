@@ -47,6 +47,7 @@ Even if there are ROS messages that are not supported by built-in plugins, we ca
 | `autoware_perception_msgs` | `DetectedObjects`  | `awviz_plugin::DetectedObjectsDisplay`  |
 |                            | `TrackedObjects`   | `awviz_plugin::TrackedObjectsDisplay`   |
 |                            | `PredictedObjects` | `awviz_plugin::PredictedObjectsDisplay` |
+| `autoware_planning_msgs`   | `Trajectory`       | `awviz_plugin::TrajectoryDisplay`       |
 
 ## Custom Plugin Definition
 
@@ -122,8 +123,7 @@ FooDisplay::FooDisplay() : awviz_common::RosTopicDisplay<my_custom_msgs::msg::Fo
 void FooDisplay::log_message(my_custom_msgs::msg::Foo::ConstSharedPtr msg)
 {
     log_timestamp(rclcpp::Time(msg->stamp.sec, msg->stamp.nanosec));
-    const auto entity_path = resolve_entity_path(msg->header.frame_id);
-    stream_->log(property_.entity(), rerun::Scalar(msg->data));
+    stream_->log(property_.entity(), rerun::Scalars(static_cast<double>(msg->data)));
 }
 }  // namespace my_custom_plugin
 
@@ -137,10 +137,10 @@ Edit `plugin_description.xml` with the following code:
 
 ```xml
 <library path="my_custom_plugin">
-    <class name="my_custom_plugin/FooDisplay" type="my_custom_display::FooDisplay"
+    <class name="my_custom_plugin/FooDisplay" type="my_custom_plugin::FooDisplay"
         base_class_type="awviz_common::Display">
         <description>Some description of the plugin.</description>
-        <message_type>my_custom_msgs/msg/FooDisplay</message_type>
+        <message_type>my_custom_msgs/msg/Foo</message_type>
     </class>
 </library>
 ```
@@ -165,10 +165,11 @@ project(my_custom_plugin)
 
 # -------- find dependencies --------
 find_package(ament_cmake_auto REQUIRED)
+find_package(rerun_sdk REQUIRED)
 ament_auto_find_build_dependencies()
 
 # -------- link targets --------
-add_library(${PROJECT_NAME} SHARED ${CMAKE_CURRENT_SOURCE_DIR}/src/foo.cpp)
+add_library(${PROJECT_NAME} SHARED ${CMAKE_CURRENT_SOURCE_DIR}/src/foo_display.cpp)
 target_include_directories(${PROJECT_NAME} PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
   $<INSTALL_INTERFACE:include>

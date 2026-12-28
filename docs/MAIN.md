@@ -2,25 +2,17 @@
 
 AWViz-ROS features a ROS viewer for [Autoware](https://autoware.org) powered by [Rerun](https://rerun.io).
 
-![AWVis viewer sample](@ref awviz-viewer.png)
+![AWViz viewer sample](@ref awviz-viewer.png)
+
+Vector map, point cloud, objects, trajectory and camera images of a generated scene.
+Car model: [Car Concept](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept) by Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), recolored.
 
 ## Build & Run
 
-### Build
+### Requirements
 
-```shell
-# download repository
-git clone git@github.com:ktro2828/awviz-ros && cd awviz-ros
-
-# import external dependencies
-mkdir src && vcs import src < autoware.repos
-
-# build awviz
-colon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release
-source install/setup.bash
-```
-
-### Run
+- ROS 2 Humble or Jazzy
+- Rerun viewer v0.47.0
 
 `awviz` launches the Rerun viewer, which needs to be installed separately.
 Use the same version as the SDK used in `awviz_common`.
@@ -29,18 +21,49 @@ Use the same version as the SDK used in `awviz_common`.
 pip install rerun-sdk==0.47.0
 ```
 
-To see the usage, run `awviz -h`.
+### Build
 
 ```shell
-# run awviz
+# download repository
+git clone https://github.com/ktro2828/awviz-ros.git && cd awviz-ros
+
+# install dependencies
+rosdep update
+rosdep install -y --from-paths . --ignore-src --rosdistro $ROS_DISTRO
+
+# build awviz packages
+colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release
+source install/setup.bash
+```
+
+### Run
+
+```shell
+# run awviz, and see `awviz -h` for the usage
 awviz
 ```
+
+`awviz` finds topics of the supported message types and displays them automatically, including topics that are published later.
+
+## How Data Is Displayed
+
+| ROS                                 | Entity path in Rerun                      |
+| :---------------------------------- | :---------------------------------------- |
+| Message of a topic                  | Name of the topic, e.g. `/sensing/points` |
+| Transform in `/tf` and `/tf_static` | `/tf/<child frame ID>`                    |
+
+- The 3D view uses a fixed frame like RViz. It is the root of the TF tree containing `map`, or the root of the first TF tree if there is no `map`.
+- Data is displayed in the 3D view once its frame is connected to the fixed frame, even if the transform is received after the data.
+- Images are displayed in the 3D view only if `CameraInfo` with the same frame ID is received. The 2D view doesn't need it.
+
+For the detail, please refer to "Entity Paths and Coordinate Frames" in [Plugin Support & Development](PLUGIN.md).
+If you are upgrading from v0.1, please refer to "Migration from v0.1 to v0.2" in the same page.
 
 ## Plugin Customization
 
 Some ROS messages are already covered by built-in plugins defined in `awviz_plugin`.
-For the detail of supported ROS messages and plugin customization, please refer to [docs/PLUGIN.md](./docs/PLUGIN.md).
+For the detail of supported ROS messages and plugin customization, please refer to [Plugin Support & Development](PLUGIN.md).
 
 ## Contribution
 
-Please refer to [docs/CONTRIBUTING.md](./docs/CONTRIBUTING.md).
+Please refer to [Contributing Guidelines](CONTRIBUTING.md).

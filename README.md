@@ -25,6 +25,13 @@ source install/setup.bash
 
 ### Run
 
+`awviz` launches the Rerun viewer, which needs to be installed separately.
+Use the same version as the SDK used in `awviz_common`.
+
+```shell
+pip install rerun-sdk==0.47.0
+```
+
 To see the usage, run `awviz -h`.
 
 ```shell

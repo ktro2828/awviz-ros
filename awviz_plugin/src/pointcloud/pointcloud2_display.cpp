@@ -21,6 +21,7 @@
 #include <sensor_msgs/msg/point_field.hpp>
 #include <sensor_msgs/point_cloud2_iterator.hpp>
 
+#include <cmath>
 #include <vector>
 
 namespace awviz_plugin
@@ -76,8 +77,12 @@ void PointCloud2Display::log_message(sensor_msgs::msg::PointCloud2::ConstSharedP
   sensor_msgs::PointCloud2ConstIterator<float> itr_y(*msg, "y");
   sensor_msgs::PointCloud2ConstIterator<float> itr_z(*msg, "z");
 
-  std::vector<rerun::Position3D> points(msg->width * msg->height);
-  std::vector<float> distances(msg->width * msg->height);
+  // Use the actual data size because width and height can be inconsistent with it.
+  const size_t num_points = msg->point_step > 0 ? msg->data.size() / msg->point_step : 0;
+  std::vector<rerun::Position3D> points;
+  std::vector<float> distances;
+  points.reserve(num_points);
+  distances.reserve(num_points);
   for (; itr_x != itr_x.end(); ++itr_x, ++itr_y, ++itr_z) {
     points.emplace_back(*itr_x, *itr_y, *itr_z);
     distances.emplace_back(std::hypot(*itr_x, *itr_y, *itr_z));

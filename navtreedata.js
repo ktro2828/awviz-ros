@@ -38,22 +38,30 @@ var NAVTREE =
       [ "Get in Touch", "md_docs_CONTRIBUTING.html#autotoc_md9", null ]
     ] ],
     [ "Plugin Support & Development", "md_docs_PLUGIN.html", [
-      [ "Display Lifecycle (Plugin Developers)", "md_docs_PLUGIN.html#autotoc_md16", [
-        [ "Key Rules", "md_docs_PLUGIN.html#autotoc_md17", null ],
-        [ "Recommended Pattern", "md_docs_PLUGIN.html#autotoc_md18", null ]
+      [ "Display Lifecycle (Plugin Developers)", "md_docs_PLUGIN.html#autotoc_md18", [
+        [ "Key Rules", "md_docs_PLUGIN.html#autotoc_md19", null ],
+        [ "Recommended Pattern", "md_docs_PLUGIN.html#autotoc_md20", null ]
       ] ],
-      [ "Entity Paths and Coordinate Frames", "md_docs_PLUGIN.html#autotoc_md19", null ],
-      [ "ROS Message Support", "md_docs_PLUGIN.html#autotoc_md20", [
-        [ "ROS Built-in Messages", "md_docs_PLUGIN.html#autotoc_md21", null ],
-        [ "Autoware Messages", "md_docs_PLUGIN.html#autotoc_md22", null ]
+      [ "Entity Paths and Coordinate Frames", "md_docs_PLUGIN.html#autotoc_md21", [
+        [ "Entity Paths", "md_docs_PLUGIN.html#autotoc_md22", null ],
+        [ "Fixed Frame", "md_docs_PLUGIN.html#autotoc_md23", null ],
+        [ "Images", "md_docs_PLUGIN.html#autotoc_md24", null ]
       ] ],
-      [ "Custom Plugin Definition", "md_docs_PLUGIN.html#autotoc_md23", [
-        [ "Example", "md_docs_PLUGIN.html#autotoc_md24", [
-          [ "1. Package Configuration", "md_docs_PLUGIN.html#autotoc_md25", null ],
-          [ "2. Plugin Implementation", "md_docs_PLUGIN.html#autotoc_md26", null ],
-          [ "3. Plugin Declaration XML", "md_docs_PLUGIN.html#autotoc_md27", null ],
-          [ "4. CMake Plugin Declaration", "md_docs_PLUGIN.html#autotoc_md28", null ]
+      [ "ROS Message Support", "md_docs_PLUGIN.html#autotoc_md25", [
+        [ "ROS Built-in Messages", "md_docs_PLUGIN.html#autotoc_md26", null ],
+        [ "Autoware Messages", "md_docs_PLUGIN.html#autotoc_md27", null ]
+      ] ],
+      [ "Custom Plugin Definition", "md_docs_PLUGIN.html#autotoc_md28", [
+        [ "Example", "md_docs_PLUGIN.html#autotoc_md29", [
+          [ "1. Package Configuration", "md_docs_PLUGIN.html#autotoc_md30", null ],
+          [ "2. Plugin Implementation", "md_docs_PLUGIN.html#autotoc_md31", null ],
+          [ "3. Plugin Declaration XML", "md_docs_PLUGIN.html#autotoc_md32", null ],
+          [ "4. CMake Plugin Declaration", "md_docs_PLUGIN.html#autotoc_md33", null ]
         ] ]
+      ] ],
+      [ "Migration from v0.1 to v0.2", "md_docs_PLUGIN.html#autotoc_md34", [
+        [ "For Users", "md_docs_PLUGIN.html#autotoc_md35", null ],
+        [ "For Plugin Developers", "md_docs_PLUGIN.html#autotoc_md36", null ]
       ] ]
     ] ],
     [ "Deprecated List", "deprecated.html", null ],
@@ -92,7 +100,7 @@ var NAVTREEINDEX =
 [
 "annotated.html",
 "classawviz__plugin_1_1LaneletLineStrips.html#ac5e85bd9db5e0023c13b79edc89bd3c7",
-"structrerun_1_1CollectionAdapter_3_01rerun_1_1Position3D_00_01std_1_1vector_3_01Eigen_1_1Vector3f_01_4_01_4.html#a96f02fe460df0df10af85f3b02e4c28c"
+"structrerun_1_1CollectionAdapter_3_01TElement_00_01cv_1_1Mat_01_4.html#a01e2d40533c749b1f53337421583c7e7"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

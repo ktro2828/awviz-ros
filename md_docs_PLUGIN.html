@@ -215,7 +215,7 @@ $(document).ready(function(){initNavTree('md_docs_PLUGIN.html',''); initResizabl
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p>Display plugins are responsible for subscribing to ROS messages and logging them in the recording stream.</p>
-<h1><a class="anchor" id="autotoc_md16"></a>
+<h1><a class="anchor" id="autotoc_md18"></a>
 Display Lifecycle (Plugin Developers)</h1>
 <p>A display instance follows a simple lifecycle. Implementations should assume the following order:</p>
 <ol type="1">
@@ -225,33 +225,47 @@ Display Lifecycle (Plugin Developers)</h1>
 <li><b>Running</b>: <code>start()</code> is called. Subscriptions should be created here.</li>
 <li><b>Stopped (back to Configured)</b>: <code>end()</code> is called. Subscriptions should be released, but the display remains configured and may be started again.</li>
 </ol>
-<h2><a class="anchor" id="autotoc_md17"></a>
+<h2><a class="anchor" id="autotoc_md19"></a>
 Key Rules</h2>
 <ul>
 <li><code>start()</code> is only called after <code>initialize()</code> and <code>set_property()</code> have completed.</li>
 <li><code>log_message()</code> is invoked only while running.</li>
 <li><code>end()</code> should be safe to call even if no subscription exists.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md18"></a>
+<h2><a class="anchor" id="autotoc_md20"></a>
 Recommended Pattern</h2>
 <ul>
 <li>Keep heavy initialization out of the constructor.</li>
-<li>Call <code>log_timestamp()</code> first in <code>log_message()</code>, and log data to the entity path returned by <code>entity_in_frame(frame_id)</code>.<ul>
-<li>Use <code>image_entity_in_frame(frame_id)</code> for images, and <code>frame_logger_-&gt;set_pinhole(frame_id, pinhole)</code> for camera parameters.</li>
+<li>Call <code>log_timestamp()</code> first in <code>log_message()</code>, and then get the entity path by the following functions. They return <code>std::nullopt</code> if the frame ID is empty.<ul>
+<li><code>entity_in_frame(frame_id)</code> for data in a coordinate frame, e.g. point clouds.</li>
+<li><code>image_entity_in_frame(frame_id)</code> for images. Set the camera parameters by <code>frame_logger_-&gt;set_pinhole(frame_id, pinhole)</code>.</li>
+<li><code>property_.entity()</code> for data without any frame, e.g. scalars.</li>
 </ul>
 </li>
 <li>Override <code>qos()</code> if the topic needs a QoS profile other than <code>rclcpp::SensorDataQoS</code>, e.g. <code>transient_local</code> for latched topics.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md19"></a>
+<h1><a class="anchor" id="autotoc_md21"></a>
 Entity Paths and Coordinate Frames</h1>
+<h2><a class="anchor" id="autotoc_md22"></a>
+Entity Paths</h2>
 <p>Data of each topic is logged to the entity path with the same name as the topic, e.g. <code>/sensing/points</code>. The entity path doesn't depend on the TF tree. Instead, the frame ID of the data is logged as <code>rerun::CoordinateFrame</code>.</p>
-<p>Transforms are logged to <code>/tf/&lt;FrameID&gt;</code> with the names of their parent and child, and Rerun resolves the tree.</p>
-<p>The origin of the view is the fixed frame, which is the root of the TF tree containing <code>map</code>, or the root of the first tree if there is no <code>map</code>. Data is not displayed while its frame is not connected to the fixed frame.</p>
-<p>Images are logged with the pinhole of the camera whose frame ID is the same. They are displayed only in a 2D view until <code>CameraInfo</code> is received.</p>
-<h1><a class="anchor" id="autotoc_md20"></a>
+<p>Transforms are logged to <code>/tf/&lt;child frame ID&gt;</code> with the names of their parent and child, and Rerun resolves the tree. The leading slash of frame IDs is ignored in the same way as <code>tf2</code>.</p>
+<h2><a class="anchor" id="autotoc_md23"></a>
+Fixed Frame</h2>
+<p>The origin of the 3D view is the fixed frame, which is selected in the following order:</p>
+<ol type="1">
+<li>The root of the TF tree containing <code>map</code>.</li>
+<li>The root of the first TF tree if there is no <code>map</code>.</li>
+<li>The frame of the first data if there is no transform.</li>
+</ol>
+<p>Data is not displayed in the 3D view while its frame is not connected to the fixed frame.</p>
+<h2><a class="anchor" id="autotoc_md24"></a>
+Images</h2>
+<p>Images are logged to their own topics together with the pinhole of the camera, which is the latest <code>CameraInfo</code> with the same frame ID. They are displayed only in the 2D view until <code>CameraInfo</code> is received, and the 3D view shows an error icon for them.</p>
+<h1><a class="anchor" id="autotoc_md25"></a>
 ROS Message Support</h1>
 <p><code><a class="el" href="namespaceawviz__plugin.html">awviz_plugin</a></code> exports built-in display plugins. Even if there are ROS messages that are not supported by built-in plugins, we can define custom plugins.</p>
-<h2><a class="anchor" id="autotoc_md21"></a>
+<h2><a class="anchor" id="autotoc_md26"></a>
 ROS Built-in Messages</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -267,7 +281,7 @@ ROS Built-in Messages</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyLeft"></td><td class="markdownTableBodyLeft"><code>NavSatFix</code>   </td><td class="markdownTableBodyLeft"><code><a class="el" href="classawviz__plugin_1_1NavSatFixDisplay.html" title="Display plugin of sensor_msgs::msg::NavSatFix.">awviz_plugin::NavSatFixDisplay</a></code>   </td></tr>
 </table>
-<h2><a class="anchor" id="autotoc_md22"></a>
+<h2><a class="anchor" id="autotoc_md27"></a>
 Autoware Messages</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -283,16 +297,16 @@ Autoware Messages</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyLeft"><code>autoware_planning_msgs</code>   </td><td class="markdownTableBodyLeft"><code>Trajectory</code>   </td><td class="markdownTableBodyLeft"><code><a class="el" href="classawviz__plugin_1_1TrajectoryDisplay.html" title="A display plugin for autoware_planning_msgs::msg::Trajectory.">awviz_plugin::TrajectoryDisplay</a></code>   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md23"></a>
+<h1><a class="anchor" id="autotoc_md28"></a>
 Custom Plugin Definition</h1>
 <p><code>awviz</code> allows us to define custom display plugins powered by <code>pluginlib</code>. <br  />
  <code>pluginlib</code> is a C++ library for loading and unloading plugins from within a ROS package. Plugins are dynamically loadable classes that are loaded from a runtime library.</p>
-<h2><a class="anchor" id="autotoc_md24"></a>
+<h2><a class="anchor" id="autotoc_md29"></a>
 Example</h2>
 <p>As an example, let's create a plugin to display a custom ROS message <code>my_custom_msgs::msg::Foo</code> as below:</p>
 <div class="fragment"><div class="line">builtin_interfaces/Time stamp</div>
 <div class="line">float32 data</div>
-</div><!-- fragment --><h3><a class="anchor" id="autotoc_md25"></a>
+</div><!-- fragment --><h3><a class="anchor" id="autotoc_md30"></a>
 1. Package Configuration</h3>
 <p>Then create your ROS packages named <code>my_custom_plugin</code>. <br  />
  The package structure is as follows:</p>
@@ -305,7 +319,7 @@ Example</h2>
 <div class="line">├── plugin_description.xml</div>
 <div class="line">└── src</div>
 <div class="line">    └── foo_display.cpp</div>
-</div><!-- fragment --><h3><a class="anchor" id="autotoc_md26"></a>
+</div><!-- fragment --><h3><a class="anchor" id="autotoc_md31"></a>
 2. Plugin Implementation</h3>
 <p>Edit <code>include/my_custom_plugin/foo_display.hpp</code> and declare the inheritance of <code><a class="el" href="classawviz__common_1_1RosTopicDisplay.html" title="Inherited plugin class to display ROS topics.">awviz_common::RosTopicDisplay</a></code>:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#ifndef MY_CUSTOM_PLUGIN__FOO_DISPLAY_HPP_</span></div>
@@ -352,7 +366,23 @@ Example</h2>
 <div class="ttc" id="aclassawviz__common_1_1Display_html"><div class="ttname"><a href="classawviz__common_1_1Display.html">awviz_common::Display</a></div><div class="ttdoc">Intermediate class for display items.</div><div class="ttdef"><b>Definition:</b> display.hpp:56</div></div>
 <div class="ttc" id="alanelet__display_8cpp_html_a11ba98d5ae17376ff2b2fcc1c2428c66"><div class="ttname"><a href="lanelet__display_8cpp.html#a11ba98d5ae17376ff2b2fcc1c2428c66">PLUGINLIB_EXPORT_CLASS</a></div><div class="ttdeci">PLUGINLIB_EXPORT_CLASS(awviz_plugin::LaneletDisplay, awviz_common::Display)</div></div>
 <div class="ttc" id="anamespaceawviz__common_html"><div class="ttname"><a href="namespaceawviz__common.html">awviz_common</a></div><div class="ttdef"><b>Definition:</b> display.hpp:33</div></div>
-</div><!-- fragment --><h3><a class="anchor" id="autotoc_md27"></a>
+</div><!-- fragment --><p>If the message has a frame ID, get the entity path by <code>entity_in_frame()</code> to display it at the correct position. For example, <code>geometry_msgs::msg::PointStamped</code> can be displayed as below:</p>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> PointDisplay::log_message(geometry_msgs::msg::PointStamped::ConstSharedPtr msg)</div>
+<div class="line">{</div>
+<div class="line">    log_timestamp(rclcpp::Time(msg-&gt;header.stamp.sec, msg-&gt;header.stamp.nanosec));</div>
+<div class="line"> </div>
+<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> entity_path = entity_in_frame(msg-&gt;header.frame_id);</div>
+<div class="line">    <span class="keywordflow">if</span> (!entity_path) {</div>
+<div class="line">        log_warning_for_missing_entity(msg-&gt;header.frame_id);</div>
+<div class="line">        <span class="keywordflow">return</span>;</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+<div class="line">    <span class="keyword">const</span> rerun::Position3D position(</div>
+<div class="line">        <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(msg-&gt;point.x), <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(msg-&gt;point.y),</div>
+<div class="line">        <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(msg-&gt;point.z));</div>
+<div class="line">    stream_-&gt;log(entity_path.value(), rerun::Points3D(position));</div>
+<div class="line">}</div>
+</div><!-- fragment --><h3><a class="anchor" id="autotoc_md32"></a>
 3. Plugin Declaration XML</h3>
 <p>Edit <code>plugin_description.xml</code> with the following code:</p>
 <div class="fragment"><div class="line">&lt;<span class="keywordtype">library</span> <span class="keyword">path</span>=<span class="stringliteral">&quot;my_custom_plugin&quot;</span>&gt;</div>
@@ -374,9 +404,16 @@ Example</h2>
 </ul>
 </li>
 </ul>
-<h3><a class="anchor" id="autotoc_md28"></a>
+<h3><a class="anchor" id="autotoc_md33"></a>
 4. CMake Plugin Declaration</h3>
-<p>Edit <code>CMakeLists.txt</code> to export the plugin and its description:</p>
+<p>Add the dependencies to <code>package.xml</code>:</p>
+<div class="fragment"><div class="line">&lt;<span class="keywordtype">buildtool_depend</span>&gt;<span class="keyword">ament_cmake_auto</span>&lt;/<span class="keywordtype">buildtool_depend</span>&gt;</div>
+<div class="line"> </div>
+<div class="line">&lt;<span class="keywordtype">depend</span>&gt;<span class="keyword">awviz_common</span>&lt;/<span class="keywordtype">depend</span>&gt;</div>
+<div class="line">&lt;<span class="keywordtype">depend</span>&gt;<span class="keyword">my_custom_msgs</span>&lt;/<span class="keywordtype">depend</span>&gt;</div>
+<div class="line">&lt;<span class="keywordtype">depend</span>&gt;<span class="keyword">pluginlib</span>&lt;/<span class="keywordtype">depend</span>&gt;</div>
+<div class="line">&lt;<span class="keywordtype">depend</span>&gt;<span class="keyword">rclcpp</span>&lt;/<span class="keywordtype">depend</span>&gt;</div>
+</div><!-- fragment --><p>Edit <code>CMakeLists.txt</code> to export the plugin and its description:</p>
 <div class="fragment"><div class="line">cmake_minimum_required(VERSION 3.14)</div>
 <div class="line">project(my_custom_plugin)</div>
 <div class="line"> </div>
@@ -409,7 +446,37 @@ Example</h2>
 <div class="line">ament_export_targets(${PROJECT_NAME}Export)</div>
 <div class="line"> </div>
 <div class="line">ament_auto_package()</div>
-</div><!-- fragment --> </div></div><!-- contents -->
+</div><!-- fragment --><h1><a class="anchor" id="autotoc_md34"></a>
+Migration from v0.1 to v0.2</h1>
+<h2><a class="anchor" id="autotoc_md35"></a>
+For Users</h2>
+<ul>
+<li>Install the Rerun viewer v0.47.0.</li>
+<li>Entity paths no longer contain the TF tree, e.g. <code>/map/base_link/sensing/points</code> is now <code>/sensing/points</code>. Update saved blueprints that refer to the old paths.</li>
+<li>Each image topic has its own 2D view, and <code>CameraInfo</code> without images is no longer drawn.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md36"></a>
+For Plugin Developers</h2>
+<p>Rebuild your plugins, and update them as below:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadLeft">v0.1   </th><th class="markdownTableHeadLeft">v0.2    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><code>set_property(topic, entity_roots)</code>   </td><td class="markdownTableBodyLeft"><code>set_property(topic)</code>    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"><code>resolve_entity_path(frame_id)</code>   </td><td class="markdownTableBodyLeft"><code>entity_in_frame(frame_id)</code>    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><code>resolve_entity_path(frame_id, false)</code>   </td><td class="markdownTableBodyLeft"><code>image_entity_in_frame(frame_id)</code>    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"><code>property_.entity(frame_id)</code>   </td><td class="markdownTableBodyLeft"><code>entity_in_frame(frame_id)</code>    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><code>property_.entity_without_topic(frame_id)</code>   </td><td class="markdownTableBodyLeft"><code>image_entity_in_frame(frame_id)</code>   </td></tr>
+</table>
+<ul>
+<li><code>resolve_entity_path()</code> still works in v0.2, but it is deprecated and will be removed.</li>
+<li><code>TfTree</code>, <code>TfTreeUpdater</code>, <code>EntityPathResolver</code> and <code>TransformLogger</code> were removed. Use <code>FrameLogger</code> instead. </li>
+</ul>
+</div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 <!-- start footer part -->

@@ -218,33 +218,57 @@ $(document).ready(function(){initNavTree('index.html',''); initResizable(); });
 <div class="image">
 <img src="awviz-viewer.png" alt=""/>
 <div class="caption">
-AWVis viewer sample</div></div>
-    <h1><a class="anchor" id="autotoc_md10"></a>
+AWViz viewer sample</div></div>
+    <p>Vector map, point cloud, objects, trajectory and camera images of a generated scene. Car model: <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a> by Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, recolored.</p>
+<h1><a class="anchor" id="autotoc_md10"></a>
 Build &amp; Run</h1>
 <h2><a class="anchor" id="autotoc_md11"></a>
-Build</h2>
-<div class="fragment"><div class="line"># download repository</div>
-<div class="line">git clone git@github.com:ktro2828/awviz-ros &amp;&amp; cd awviz-ros</div>
-<div class="line"> </div>
-<div class="line"># import external dependencies</div>
-<div class="line">mkdir src &amp;&amp; vcs import src &lt; autoware.repos</div>
-<div class="line"> </div>
-<div class="line"># build awviz</div>
-<div class="line">colon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release</div>
-<div class="line">source install/setup.bash</div>
-</div><!-- fragment --><h2><a class="anchor" id="autotoc_md12"></a>
-Run</h2>
+Requirements</h2>
+<ul>
+<li>ROS 2 Humble or Jazzy</li>
+<li>Rerun viewer v0.47.0</li>
+</ul>
 <p><code>awviz</code> launches the Rerun viewer, which needs to be installed separately. Use the same version as the SDK used in <code><a class="el" href="namespaceawviz__common.html">awviz_common</a></code>.</p>
 <div class="fragment"><div class="line">pip install rerun-sdk==0.47.0</div>
-</div><!-- fragment --><p>To see the usage, run <code>awviz -h</code>.</p>
-<div class="fragment"><div class="line"># run awviz</div>
+</div><!-- fragment --><h2><a class="anchor" id="autotoc_md12"></a>
+Build</h2>
+<div class="fragment"><div class="line"># download repository</div>
+<div class="line">git clone https://github.com/ktro2828/awviz-ros.git &amp;&amp; cd awviz-ros</div>
+<div class="line"> </div>
+<div class="line"># install dependencies</div>
+<div class="line">rosdep update</div>
+<div class="line">rosdep install -y --from-paths . --ignore-src --rosdistro $ROS_DISTRO</div>
+<div class="line"> </div>
+<div class="line"># build awviz packages</div>
+<div class="line">colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release</div>
+<div class="line">source install/setup.bash</div>
+</div><!-- fragment --><h2><a class="anchor" id="autotoc_md13"></a>
+Run</h2>
+<div class="fragment"><div class="line"># run awviz, and see `awviz -h` for the usage</div>
 <div class="line">awviz</div>
-</div><!-- fragment --><h1><a class="anchor" id="autotoc_md13"></a>
-Plugin Customization</h1>
-<p>Some ROS messages are already covered by built-in plugins defined in <code><a class="el" href="namespaceawviz__plugin.html">awviz_plugin</a></code>. For the detail of supported ROS messages and plugin customization, please refer to <a class="el" href="md_docs_PLUGIN.html">docs/PLUGIN.md</a>.</p>
+</div><!-- fragment --><p><code>awviz</code> finds topics of the supported message types and displays them automatically, including topics that are published later.</p>
 <h1><a class="anchor" id="autotoc_md14"></a>
+How Data Is Displayed</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadLeft">ROS   </th><th class="markdownTableHeadLeft">Entity path in Rerun    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft">Message of a topic   </td><td class="markdownTableBodyLeft">Name of the topic, e.g. <code>/sensing/points</code>    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft">Transform in <code>/tf</code> and <code>/tf_static</code>   </td><td class="markdownTableBodyLeft"><code>/tf/&lt;child frame ID&gt;</code>   </td></tr>
+</table>
+<ul>
+<li>The 3D view uses a fixed frame like RViz. It is the root of the TF tree containing <code>map</code>, or the root of the first TF tree if there is no <code>map</code>.</li>
+<li>Data is displayed in the 3D view once its frame is connected to the fixed frame, even if the transform is received after the data.</li>
+<li>Images are displayed in the 3D view only if <code>CameraInfo</code> with the same frame ID is received. The 2D view doesn't need it.</li>
+</ul>
+<p>For the detail, please refer to "Entity Paths and Coordinate Frames" in <a class="el" href="md_docs_PLUGIN.html">Plugin Support &amp; Development</a>. If you are upgrading from v0.1, please refer to "Migration from v0.1 to v0.2" in the same page.</p>
+<h1><a class="anchor" id="autotoc_md15"></a>
+Plugin Customization</h1>
+<p>Some ROS messages are already covered by built-in plugins defined in <code><a class="el" href="namespaceawviz__plugin.html">awviz_plugin</a></code>. For the detail of supported ROS messages and plugin customization, please refer to <a class="el" href="md_docs_PLUGIN.html">Plugin Support &amp; Development</a>.</p>
+<h1><a class="anchor" id="autotoc_md16"></a>
 Contribution</h1>
-<p>Please refer to <a class="el" href="md_docs_CONTRIBUTING.html">docs/CONTRIBUTING.md</a>. </p>
+<p>Please refer to <a class="el" href="md_docs_CONTRIBUTING.html">Contributing Guidelines</a>. </p>
 </div></div><!-- PageDoc -->
 </div><!-- contents -->
 </div><!-- doc-content -->

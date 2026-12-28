@@ -10,7 +10,45 @@ AWViz-ROS features a ROS viewer for [Autoware](https://autoware.org) powered by 
 
 ## Build & Run
 
-### Requirements
+There are two ways to set up the environment:
+
+- [With pixi](#with-pixi): installs everything including ROS 2 and the Rerun viewer into the repository. No ROS 2 installation is needed.
+- [With rosdep](#with-rosdep): uses ROS 2 installed on your system.
+
+First of all, download the repository.
+
+```shell
+git clone https://github.com/ktro2828/awviz-ros.git && cd awviz-ros
+```
+
+### With pixi
+
+Install [pixi](https://pixi.sh/latest/installation/), and run the following command. It installs the dependencies, builds the packages, and runs `awviz`.
+
+```shell
+# ROS 2 Jazzy
+pixi run awviz
+
+# ROS 2 Humble
+pixi run -e humble awviz
+```
+
+Options of `awviz` can be added at the end, e.g. `pixi run awviz -h`.
+
+| Command          | Description                 |
+| :--------------- | :-------------------------- |
+| `pixi run build` | Build all packages          |
+| `pixi run test`  | Build and test all packages |
+| `pixi run awviz` | Build and run `awviz`       |
+| `pixi run lint`  | Run `pre-commit`            |
+| `pixi shell`     | Open a shell with ROS 2     |
+
+The packages are installed into `install/default` for Jazzy and `install/humble` for Humble.
+To use them in `pixi shell`, run `source install/default/setup.bash`.
+
+### With rosdep
+
+The following are required:
 
 - ROS 2 Humble or Jazzy
 - Rerun viewer v0.47.0
@@ -19,14 +57,8 @@ AWViz-ROS features a ROS viewer for [Autoware](https://autoware.org) powered by 
 Use the same version as the SDK used in `awviz_common`.
 
 ```shell
+# install the Rerun viewer
 pip install rerun-sdk==0.47.0
-```
-
-### Build
-
-```shell
-# download repository
-git clone https://github.com/ktro2828/awviz-ros.git && cd awviz-ros
 
 # install dependencies
 rosdep update
@@ -35,11 +67,7 @@ rosdep install -y --from-paths . --ignore-src --rosdistro $ROS_DISTRO
 # build awviz packages
 colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release
 source install/setup.bash
-```
 
-### Run
-
-```shell
 # run awviz, and see `awviz -h` for the usage
 awviz
 ```

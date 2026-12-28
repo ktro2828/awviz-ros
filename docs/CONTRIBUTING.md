@@ -40,6 +40,8 @@ Here's the process:
 
    Now, `pre-commit` will run automatically on `git commit`!
 
+   If you use [pixi](https://pixi.sh), `pre-commit` doesn't need to be installed. Use `pixi run -e lint pre-commit install` to set up the hooks, and `pixi run lint` to check all files.
+
 2. **Create a new branch** for your contribution:
 
    ```bash
@@ -80,7 +82,14 @@ To maintain a clean and consistent codebase, please follow these guidelines:
 
 ### 4. Testing
 
-Before submitting a pull request, ensure that all tests pass successfully. You can run the tests using:
+Before submitting a pull request, ensure that all tests pass successfully. With pixi, you can build and test all packages using:
+
+```bash
+pixi run test            # ROS 2 Jazzy
+pixi run -e humble test  # ROS 2 Humble
+```
+
+Without pixi, you can run the tests using:
 
 ```bash
 colcon test --packages-select awviz awviz_common awviz_plugin [<PACKAGES>..]
@@ -88,14 +97,19 @@ colcon test --packages-select awviz awviz_common awviz_plugin [<PACKAGES>..]
 
 If you introduce a new feature or fix a bug, please add appropriate tests to cover the changes.
 
-### 5. Documentation
+### 5. Dependencies
+
+If you add a dependency, add it to both `package.xml` and `pixi.toml`, for Humble and Jazzy.
+Then, run `pixi lock` and commit `pixi.lock` too.
+
+### 6. Documentation
 
 Well-written documentation is crucial for both users and developers. If your contribution affects the behavior of the system, please ensure that:
 
 - All public functions are documented.
 - New features are described in the README or relevant documentation files.
 
-### 6. License
+### 7. License
 
 By contributing to `awviz-ros`, you agree that your contributions will be licensed under the project's [Apache-2.0 license](https://github.com/ktro2828/awviz-ros/blob/main/LICENSE).
 

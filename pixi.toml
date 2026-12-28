@@ -1,0 +1,117 @@
+[workspace]
+name = "awviz-ros"
+description = "A ROS 2 viewer for Autoware powered by Rerun"
+license = "Apache-2.0"
+license-file = "LICENSE"
+channels = ["conda-forge"]
+platforms = ["linux-64", "linux-aarch64"]
+
+[environments]
+default = { features = ["jazzy", "ros"] }
+humble = { features = ["humble", "ros"] }
+lint = { features = ["lint"], no-default-feature = true }
+
+# ----------------------------------------------------------------------------
+# Common to all ROS distributions
+# ----------------------------------------------------------------------------
+[feature.ros.dependencies]
+ccache = "*"
+cmake = "*"
+colcon-common-extensions = "*"
+compilers = "*"
+# VTK, a dependency of PCL, accepts only v8, but its package does not limit the version.
+fast_float = "8.*"
+make = "*"
+ninja = "*"
+pkg-config = "*"
+# Use the same version as the C++ SDK fetched in awviz_common/CMakeLists.txt.
+rerun-sdk = "0.47.0.*"
+
+[feature.ros.activation.env]
+CMAKE_C_COMPILER_LAUNCHER = "ccache"
+CMAKE_CXX_COMPILER_LAUNCHER = "ccache"
+CMAKE_GENERATOR = "Ninja"
+# Regular expression of the tests to skip. It matches nothing by default.
+CTEST_EXCLUDE = "^$"
+
+# Each environment has its own directories, because their builds are not compatible.
+[feature.ros.tasks.build]
+cmd = "colcon --log-base log/$PIXI_ENVIRONMENT_NAME build --build-base build/$PIXI_ENVIRONMENT_NAME --install-base install/$PIXI_ENVIRONMENT_NAME --event-handlers console_cohesion+ --cmake-args -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON"
+description = "Build all packages"
+
+[feature.ros.tasks.test]
+cmd = "colcon --log-base log/$PIXI_ENVIRONMENT_NAME test --build-base build/$PIXI_ENVIRONMENT_NAME --install-base install/$PIXI_ENVIRONMENT_NAME --event-handlers console_cohesion+ --ctest-args -E $CTEST_EXCLUDE && colcon test-result --test-result-base build/$PIXI_ENVIRONMENT_NAME --verbose"
+depends-on = ["build"]
+description = "Build and test all packages"
+
+[feature.ros.tasks.awviz]
+cmd = """bash -c 'source install/$PIXI_ENVIRONMENT_NAME/setup.bash && exec awviz "$@"' awviz"""
+depends-on = ["build"]
+description = "Build and run awviz"
+
+# ----------------------------------------------------------------------------
+# ROS distributions
+# ----------------------------------------------------------------------------
+[feature.humble]
+channels = ["robostack-humble"]
+
+[feature.humble.dependencies]
+ros-humble-ament-cmake-auto = "*"
+ros-humble-ament-cmake-gtest = "*"
+ros-humble-ament-lint-auto = "*"
+ros-humble-ament-lint-common = "*"
+ros-humble-autoware-lanelet2-extension = "*"
+ros-humble-autoware-lanelet2-utils = "*"
+ros-humble-autoware-map-msgs = "*"
+ros-humble-autoware-object-recognition-utils = "*"
+ros-humble-autoware-perception-msgs = "*"
+ros-humble-autoware-planning-msgs = "*"
+ros-humble-cv-bridge = "*"
+ros-humble-geometry-msgs = "*"
+ros-humble-lanelet2-core = "*"
+ros-humble-pluginlib = "*"
+ros-humble-rcl-interfaces = "*"
+ros-humble-rclcpp = "*"
+ros-humble-ros2cli-common-extensions = "*"
+ros-humble-sensor-msgs = "*"
+ros-humble-tf2-msgs = "*"
+
+[feature.humble.activation.env]
+# xmllint of Humble needs HTTP support, which has been removed from libxml2.
+CTEST_EXCLUDE = "^xmllint$"
+
+[feature.jazzy]
+channels = ["robostack-jazzy"]
+
+[feature.jazzy.dependencies]
+ros-jazzy-ament-cmake-auto = "*"
+ros-jazzy-ament-cmake-gtest = "*"
+ros-jazzy-ament-lint-auto = "*"
+ros-jazzy-ament-lint-common = "*"
+ros-jazzy-autoware-lanelet2-extension = "*"
+ros-jazzy-autoware-lanelet2-utils = "*"
+ros-jazzy-autoware-map-msgs = "*"
+ros-jazzy-autoware-object-recognition-utils = "*"
+ros-jazzy-autoware-perception-msgs = "*"
+ros-jazzy-autoware-planning-msgs = "*"
+ros-jazzy-cv-bridge = "*"
+ros-jazzy-geometry-msgs = "*"
+ros-jazzy-lanelet2-core = "*"
+ros-jazzy-pluginlib = "*"
+ros-jazzy-rcl-interfaces = "*"
+ros-jazzy-rclcpp = "*"
+ros-jazzy-ros2cli-common-extensions = "*"
+ros-jazzy-sensor-msgs = "*"
+ros-jazzy-tf2-msgs = "*"
+
+# ----------------------------------------------------------------------------
+# Linters
+# ----------------------------------------------------------------------------
+[feature.lint.dependencies]
+pre-commit = "*"
+# The version of cpplint in .pre-commit-config.yaml does not support Python 3.13 or later.
+python = "3.12.*"
+
+[feature.lint.tasks.lint]
+cmd = "pre-commit run --all-files"
+description = "Run pre-commit on all files"

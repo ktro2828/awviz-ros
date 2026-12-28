@@ -14,6 +14,8 @@
 
 #include "awviz_plugin/autoware_perception/tracked_objects_display.hpp"
 
+#include "awviz_plugin/autoware_perception/object_shapes.hpp"
+
 #include <autoware/object_recognition_utils/object_classification.hpp>
 #include <rerun.hpp>
 
@@ -35,25 +37,13 @@ void TrackedObjectsDisplay::log_message(
     return;
   }
 
-  std::vector<rerun::Position3D> centers;
-  std::vector<rerun::HalfSize3D> half_sizes;
-  std::vector<rerun::Quaternion> quaternions;
-  std::vector<rerun::components::ClassId> class_ids;
+  ObjectShapes shapes;
   for (const auto & object : msg->objects) {
-    const auto & pose = object.kinematics.pose_with_covariance.pose;
-    const auto & dimensions = object.shape.dimensions;
-    centers.emplace_back(pose.position.x, pose.position.y, pose.position.z);
-    half_sizes.emplace_back(0.5 * dimensions.x, 0.5 * dimensions.y, 0.5 * dimensions.z);
-    quaternions.emplace_back(rerun::Quaternion::from_wxyz(
-      pose.orientation.w, pose.orientation.x, pose.orientation.y, pose.orientation.z));
-    class_ids.emplace_back(
+    shapes.add(
+      object.kinematics.pose_with_covariance.pose, object.shape,
       autoware::object_recognition_utils::getHighestProbLabel(object.classification));
   }
-
-  stream_->log(
-    entity_path.value(), rerun::Boxes3D::from_centers_and_half_sizes(centers, half_sizes)
-                           .with_quaternions(quaternions)
-                           .with_class_ids(class_ids));
+  shapes.log(*stream_, entity_path.value());
 }
 }  // namespace awviz_plugin
 

@@ -39,7 +39,7 @@ void TfTreeUpdater::update(TfTree & tree)
     for (YAML::const_iterator itr = frames.begin(); itr != frames.end(); ++itr) {
       const auto id = itr->first.as<std::string>();
       const auto parent = itr->second["parent"].as<std::string>();
-      tree.emplace(id, parent);
+      tree.insert_or_assign(id, parent);
     }
   } catch (const YAML::Exception & ex) {
     RCLCPP_ERROR_STREAM(node_->get_logger(), "Failed to parse TF YAML: " << ex.what());

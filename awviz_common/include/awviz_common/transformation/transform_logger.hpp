@@ -26,6 +26,7 @@
 #include <mutex>
 #include <string>
 #include <unordered_map>
+#include <utility>
 
 namespace awviz_common
 {
@@ -64,7 +65,8 @@ private:
   std::shared_ptr<rerun::RecordingStream> stream_;
   std::shared_ptr<tf2_ros::Buffer> tf_buffer_;
   std::shared_ptr<std::unordered_map<std::string, std::string>> entities_;
-  std::unordered_map<std::string, double> last_log_stamps_;
+  std::unordered_map<std::string, std::pair<std::string, double>>
+    last_logs_;  //!< Entity path and stamp logged last for each frame.
   std::shared_ptr<std::mutex> entities_mtx_;
 };
 }  // namespace awviz_common

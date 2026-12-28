@@ -38,6 +38,28 @@ TEST(EntityPathResolverTest, ResolvesEntityPath)
   EXPECT_EQ(entities->at("base_link"), "/map/base_link");
 }
 
+TEST(EntityPathResolverTest, UpdatesEntityPathByParentChange)
+{
+  auto tree = std::make_shared<awviz_common::TfTree>();
+  awviz_common::EntityPathResolver resolver(
+    tree, std::make_shared<std::mutex>(), std::make_shared<std::mutex>());
+  const auto entities = resolver.entities();
+
+  tree->insert_or_assign("base_link", awviz_common::TF_ROOT);
+  resolver.update_entity(tree->get_frame("base_link").value());
+  EXPECT_EQ(entities->at("base_link"), "/map/base_link");
+
+  tree->insert_or_assign("odom", awviz_common::TF_ROOT);
+  tree->insert_or_assign("base_link", "odom");
+  resolver.update_entity(tree->get_frame("base_link").value());
+  EXPECT_EQ(entities->at("base_link"), "/map/odom/base_link");
+
+  // Entity is removed if the frame can no longer link to the root
+  tree->insert_or_assign("base_link", "unknown");
+  resolver.update_entity(tree->get_frame("base_link").value());
+  EXPECT_EQ(entities->count("base_link"), 0);
+}
+
 int main(int argc, char ** argv)
 {
   testing::InitGoogleTest(&argc, argv);

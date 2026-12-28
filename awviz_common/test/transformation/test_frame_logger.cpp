@@ -67,6 +67,54 @@ TEST(FrameLoggerTest, RejectInvalidTransform)
   EXPECT_FALSE(logger.log_transform(transform, false));
 }
 
+TEST(FrameLoggerTest, FixedFrameWithoutMap)
+{
+  auto logger = make_logger();
+  const rclcpp::Time stamp(1, 0);
+  EXPECT_FALSE(logger.fixed_frame());
+
+  logger.log_transform(make_transform("base_link", "lidar", stamp), true);
+  EXPECT_EQ(logger.fixed_frame(), "base_link");
+
+  // The first tree is used even if there is another one
+  logger.log_transform(make_transform("foo", "bar", stamp), false);
+  EXPECT_EQ(logger.fixed_frame(), "base_link");
+
+  // Follow the new root
+  logger.log_transform(make_transform("odom", "base_link", stamp), false);
+  EXPECT_EQ(logger.fixed_frame(), "odom");
+}
+
+TEST(FrameLoggerTest, FixedFrameWithMap)
+{
+  auto logger = make_logger();
+  const rclcpp::Time stamp(1, 0);
+
+  logger.log_transform(make_transform("odom", "base_link", stamp), false);
+  EXPECT_EQ(logger.fixed_frame(), "odom");
+
+  // `map` is preferred even if it is not connected to the first tree
+  logger.log_transform(make_transform("map", "viewer", stamp), false);
+  EXPECT_EQ(logger.fixed_frame(), "map");
+
+  logger.log_transform(make_transform("earth", "map", stamp), false);
+  EXPECT_EQ(logger.fixed_frame(), "earth");
+}
+
+TEST(FrameLoggerTest, FixedFrameWithCyclicParents)
+{
+  auto logger = make_logger();
+  const rclcpp::Time stamp(1, 0);
+
+  logger.log_transform(make_transform("a", "b", stamp), false);
+  logger.log_transform(make_transform("b", "a", stamp), false);
+  EXPECT_FALSE(logger.fixed_frame());
+
+  // Recovered from the cycle
+  logger.log_transform(make_transform("map", "a", stamp), false);
+  EXPECT_EQ(logger.fixed_frame(), "map");
+}
+
 int main(int argc, char ** argv)
 {
   testing::InitGoogleTest(&argc, argv);

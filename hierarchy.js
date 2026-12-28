@@ -50,7 +50,6 @@ var hierarchy =
       [ "awviz_common::TransformLogger", "classawviz__common_1_1TransformLogger.html", null ]
     ] ],
     [ "awviz_plugin::LaneletLineStrips", "classawviz__plugin_1_1LaneletLineStrips.html", null ],
-    [ "awviz_plugin::ObjectShapes", "classawviz__plugin_1_1ObjectShapes.html", null ],
     [ "awviz_common::PluginFactory< T >", "classawviz__common_1_1PluginFactory.html", null ],
     [ "awviz_common::PluginFactory< Display >", "classawviz__common_1_1PluginFactory.html", [
       [ "awviz_common::DisplayFactory", "classawviz__common_1_1DisplayFactory.html", null ]

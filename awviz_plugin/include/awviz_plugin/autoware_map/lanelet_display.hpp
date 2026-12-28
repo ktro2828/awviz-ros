@@ -44,9 +44,6 @@ protected:
   rclcpp::QoS qos() const override { return rclcpp::QoS{1}.reliable().transient_local(); }
 
   void log_message(typename autoware_map_msgs::msg::LaneletMapBin::ConstSharedPtr msg) override;
-
-private:
-  lanelet::LaneletMapPtr lanelet_map_ = std::make_shared<lanelet::LaneletMap>();
 };
 }  // namespace awviz_plugin
 #endif  // AWVIZ_PLUGIN__AUTOWARE_MAP__LANELET_DISPLAY_HPP_

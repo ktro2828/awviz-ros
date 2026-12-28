@@ -14,7 +14,7 @@
 
 #include "awviz_plugin/autoware_map/lanelet_display.hpp"
 
-#include <autoware_lanelet2_extension/utility/message_conversion.hpp>
+#include <autoware/lanelet2_utils/conversion.hpp>
 #include <autoware_lanelet2_extension/utility/query.hpp>
 
 namespace awviz_plugin
@@ -44,9 +44,9 @@ void LaneletDisplay::log_message(autoware_map_msgs::msg::LaneletMapBin::ConstSha
   }
 
   // Load LaneletMap
-  lanelet::utils::conversion::fromBinMsg(*msg, lanelet_map_);
+  const auto lanelet_map = autoware::experimental::lanelet2_utils::from_autoware_map_msgs(*msg);
 
-  const auto all_lanelets = lanelet::utils::query::laneletLayer(lanelet_map_);
+  const auto all_lanelets = lanelet::utils::query::laneletLayer(lanelet_map);
 
   std::vector<rerun::LineStrip3D> all_strips;
   std::vector<rerun::Color> all_colors;
@@ -62,7 +62,7 @@ void LaneletDisplay::log_message(autoware_map_msgs::msg::LaneletMapBin::ConstSha
 
   {
     // 1. all road lanelets to a set of line strips
-    const auto road_lines = convert_road_lanelets(lanelet_map_->laneletLayer, all_lanelets);
+    const auto road_lines = convert_road_lanelets(lanelet_map->laneletLayer, all_lanelets);
     append_strips(road_lines.line_strips(), ROADLINE_COLOR);
   }
 
@@ -80,7 +80,7 @@ void LaneletDisplay::log_message(autoware_map_msgs::msg::LaneletMapBin::ConstSha
 
   {
     // 4. stop lines
-    const auto stop_lines = convert_stop_lines(lanelet_map_->lineStringLayer);
+    const auto stop_lines = convert_stop_lines(lanelet_map->lineStringLayer);
     append_strips(stop_lines.line_strips(), STOPLINE_COLOR);
   }
 

@@ -21,7 +21,6 @@
 #include <memory>
 #include <optional>
 #include <string>
-#include <unordered_map>
 
 namespace awviz_common
 {
@@ -59,7 +58,6 @@ class DisplaySpawner final : public IDisplaySpawner
 public:
   DisplaySpawner(
     rclcpp::Node::SharedPtr node, std::shared_ptr<rerun::RecordingStream> stream,
-    std::shared_ptr<std::unordered_map<std::string, std::string>> entity_roots,
     std::shared_ptr<FrameLogger> frame_logger);
 
   std::shared_ptr<Display> spawn(
@@ -70,7 +68,6 @@ public:
 private:
   rclcpp::Node::SharedPtr node_;
   std::shared_ptr<rerun::RecordingStream> stream_;
-  std::shared_ptr<std::unordered_map<std::string, std::string>> entity_roots_;
   std::shared_ptr<FrameLogger> frame_logger_;
   DisplayFactory factory_;
 };

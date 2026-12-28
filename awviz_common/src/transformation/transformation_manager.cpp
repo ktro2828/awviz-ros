@@ -14,26 +14,14 @@
 
 #include "awviz_common/transformation/transformation_manager.hpp"
 
-#include <chrono>
+#include <memory>
 #include <utility>
 
 namespace awviz_common
 {
 TransformationManager::TransformationManager(
   rclcpp::Node::SharedPtr node, std::shared_ptr<rerun::RecordingStream> stream)
-: node_(std::move(node)),
-  stream_(std::move(stream)),
-  frame_logger_(std::make_shared<FrameLogger>(stream_)),
-  tf_buffer_(std::make_shared<tf2_ros::Buffer>(node_->get_clock())),
-  tf_listener_(std::make_shared<tf2_ros::TransformListener>(*tf_buffer_)),
-  tf_tree_(std::make_shared<TfTree>()),
-  tf_tree_mtx_(std::make_shared<std::mutex>()),
-  entities_mtx_(std::make_shared<std::mutex>()),
-  tf_tree_updater_(std::make_unique<TfTreeUpdater>(node_, tf_buffer_, tf_tree_mtx_)),
-  entity_path_resolver_(
-    std::make_unique<EntityPathResolver>(tf_tree_, tf_tree_mtx_, entities_mtx_)),
-  transform_logger_(std::make_unique<TransformLogger>(
-    node_, stream_, tf_buffer_, entity_path_resolver_->entities(), entities_mtx_))
+: node_(std::move(node)), frame_logger_(std::make_shared<FrameLogger>(std::move(stream)))
 {
   // NOTE: The depth is large not to drop transforms while other callbacks are running.
   tf_sub_ = node_->create_subscription<tf2_msgs::msg::TFMessage>(
@@ -42,11 +30,6 @@ TransformationManager::TransformationManager(
   tf_static_sub_ = node_->create_subscription<tf2_msgs::msg::TFMessage>(
     "/tf_static", rclcpp::QoS(100).transient_local(),
     [this](const tf2_msgs::msg::TFMessage::ConstSharedPtr msg) { log_message(*msg, true); });
-
-  // NOTE: Invoke callback every 100 [ms]
-  using std::chrono_literals::operator""ms;
-  timer_ = rclcpp::create_timer(
-    node_, node_->get_clock(), 100ms, std::bind(&TransformationManager::timer_callback, this));
 }
 
 void TransformationManager::log_message(const tf2_msgs::msg::TFMessage & msg, bool is_static)
@@ -60,36 +43,4 @@ void TransformationManager::log_message(const tf2_msgs::msg::TFMessage & msg, bo
     }
   }
 }
-
-void TransformationManager::timer_callback()
-{
-  // 1. Parse all frames and update TF tree
-  update_tree();
-
-  // 2. Update entities
-  update_entities();
-
-  // 3. Log transformations in the recording stream.
-  log_transforms();
-}
-
-void TransformationManager::update_tree()
-{
-  tf_tree_updater_->update(*tf_tree_);
-}
-
-void TransformationManager::update_entities()
-{
-  for (const auto & [_, frame] : tf_tree_->get_frames()) {
-    entity_path_resolver_->update_entity(frame);
-  }
-}
-
-void TransformationManager::log_transforms()
-{
-  for (const auto & [_, frame] : tf_tree_->get_frames()) {
-    transform_logger_->log_transform(frame);
-  }
-}
-
 }  // namespace awviz_common

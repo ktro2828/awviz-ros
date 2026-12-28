@@ -25,51 +25,10 @@ TEST(PropertyTest, EntityTopic)
 {
   const std::string type{"DummyType"};
   const std::string topic{"/dummy/topic"};
-  const std::unordered_map<std::string, std::string> entity_roots{
-    {"foo", "/foo"}, {"bar", "/foo/bar"}};
 
-  awviz_common::RosTopicProperty property(
-    type, topic, std::make_shared<std::unordered_map<std::string, std::string>>(entity_roots));
+  const awviz_common::RosTopicProperty property(type, topic);
 
+  EXPECT_TRUE(property.is_initialized());
+  EXPECT_EQ(property.type(), type);
   EXPECT_EQ(property.entity(), topic);
-}
-
-/**
- * Test suite for `RosTopicProperty` class.
- *
- * This test case includes testing `::entity(frame_id)` function expecting to return the
- * corresponding entity root + topic name.
- */
-TEST(PropertyTest, EntityWithRootAndTopic)
-{
-  const std::string type{"DummyType"};
-  const std::string topic{"/dummy/topic"};
-  const std::unordered_map<std::string, std::string> entity_roots{
-    {"foo", "/foo"}, {"bar", "/foo/bar"}};
-
-  awviz_common::RosTopicProperty property(
-    type, topic, std::make_shared<std::unordered_map<std::string, std::string>>(entity_roots));
-
-  EXPECT_EQ(property.entity("foo"), "/foo" + topic);
-  EXPECT_EQ(property.entity("bar"), "/foo/bar" + topic);
-}
-
-/**
- * Test suite for `RosTopicProperty` class.
- *
- * This test case includes testing `::entity_without_topic(frame_id)` function expecting to return
- * the corresponding entity root.
- */
-TEST(PropertyTest, EntityWithoutTopic)
-{
-  const std::string type{"DummyType"};
-  const std::string topic{"/dummy/topic"};
-  const std::unordered_map<std::string, std::string> entity_roots{
-    {"foo", "/foo"}, {"bar", "/foo/bar"}};
-
-  awviz_common::RosTopicProperty property(
-    type, topic, std::make_shared<std::unordered_map<std::string, std::string>>(entity_roots));
-
-  EXPECT_EQ(property.entity_without_topic("foo"), "/foo");
-  EXPECT_EQ(property.entity_without_topic("bar"), "/foo/bar");
 }

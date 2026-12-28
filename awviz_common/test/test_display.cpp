@@ -22,7 +22,6 @@
 #include <memory>
 #include <stdexcept>
 #include <string>
-#include <unordered_map>
 
 namespace
 {
@@ -56,11 +55,10 @@ TEST(RosTopicDisplayTest, KeepsRunningAfterException)
 {
   auto node = std::make_shared<rclcpp::Node>("test_display");
   auto stream = std::make_shared<rerun::RecordingStream>("test_display");
-  auto entities = std::make_shared<std::unordered_map<std::string, std::string>>();
 
   ThrowingDisplay display;
   display.initialize(node, stream);
-  display.set_property("~/log", entities);
+  display.set_property("~/log");
   display.start();
 
   auto publisher = node->create_publisher<rcl_interfaces::msg::Log>("~/log", 10);

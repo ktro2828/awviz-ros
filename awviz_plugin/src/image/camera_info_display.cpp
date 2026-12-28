@@ -34,22 +34,18 @@ void CameraInfoDisplay::log_message(sensor_msgs::msg::CameraInfo::ConstSharedPtr
 
   log_timestamp(rclcpp::Time(msg->header.stamp.sec, msg->header.stamp.nanosec));
 
-  const auto entity_path = resolve_entity_path(msg->header.frame_id, false);
-  if (!entity_path) {
-    log_warning_for_missing_entity(msg->header.frame_id);
-    return;
-  }
-
   const std::array<float, 9> image_from_camera = {
     static_cast<float>(msg->k[0]), static_cast<float>(msg->k[3]), static_cast<float>(msg->k[6]),
     static_cast<float>(msg->k[1]), static_cast<float>(msg->k[4]), static_cast<float>(msg->k[7]),
     static_cast<float>(msg->k[2]), static_cast<float>(msg->k[5]), static_cast<float>(msg->k[8]),
   };
 
-  stream_->log(
-    entity_path.value(),
+  const auto pinhole =
     rerun::Pinhole(image_from_camera)
-      .with_resolution(static_cast<int>(msg->width), static_cast<int>(msg->height)));
+      .with_resolution(static_cast<int>(msg->width), static_cast<int>(msg->height));
+  if (!frame_logger_->set_pinhole(msg->header.frame_id, pinhole)) {
+    log_warning_for_missing_entity(msg->header.frame_id);
+  }
 }
 }  // namespace awviz_plugin
 

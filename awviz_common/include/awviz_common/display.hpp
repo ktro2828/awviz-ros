@@ -224,6 +224,19 @@ protected:
   }
 
   /**
+   * @brief Return the entity path of the topic after specifying the frame of its image.
+   * @param camera_frame Frame ID of the camera. Call `log_timestamp()` before this.
+   * @return Entity path or std::nullopt if the frame ID is empty.
+   */
+  std::optional<std::string> image_entity_in_frame(const std::string & camera_frame) const
+  {
+    if (!frame_logger_ || !frame_logger_->log_image_frame(property_.entity(), camera_frame)) {
+      return std::nullopt;
+    }
+    return property_.entity();
+  }
+
+  /**
    * @brief Resolve an entity path from the given frame ID.
    * @param frame_id Frame ID to resolve.
    * @param include_topic If true, append the topic name to the entity root.

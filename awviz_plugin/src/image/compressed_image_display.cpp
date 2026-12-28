@@ -40,7 +40,7 @@ void CompressedImageDisplay::log_message(sensor_msgs::msg::CompressedImage::Cons
 {
   log_timestamp(rclcpp::Time(msg->header.stamp.sec, msg->header.stamp.nanosec));
 
-  const auto entity_path = resolve_entity_path(msg->header.frame_id, false);
+  const auto entity_path = image_entity_in_frame(msg->header.frame_id);
   if (!entity_path) {
     log_warning_for_missing_entity(msg->header.frame_id);
     return;

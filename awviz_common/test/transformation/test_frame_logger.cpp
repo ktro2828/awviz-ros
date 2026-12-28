@@ -134,6 +134,23 @@ TEST(FrameLoggerTest, FixedFrameOfData)
   EXPECT_EQ(logger.fixed_frame(), "map");
 }
 
+TEST(FrameLoggerTest, LogImageFrame)
+{
+  auto logger = make_logger();
+  const auto pinhole = rerun::Pinhole::from_focal_length_and_resolution(100.0f, {640.0f, 480.0f});
+  EXPECT_FALSE(logger.set_pinhole("", pinhole));
+  EXPECT_FALSE(logger.log_image_frame("/image", ""));
+
+  // Images can be displayed before the pinhole is set, and the camera is the fixed frame
+  logger.set_time(1.0);
+  EXPECT_TRUE(logger.log_image_frame("/image", "camera"));
+  EXPECT_EQ(logger.fixed_frame(), "camera");
+
+  EXPECT_TRUE(logger.set_pinhole("/camera", pinhole));
+  EXPECT_TRUE(logger.log_image_frame("/image", "camera"));
+  EXPECT_EQ(logger.fixed_frame(), "camera");
+}
+
 int main(int argc, char ** argv)
 {
   testing::InitGoogleTest(&argc, argv);

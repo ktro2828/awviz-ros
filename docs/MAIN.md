@@ -4,6 +4,8 @@ AWViz-ROS features a ROS viewer for [Autoware](https://autoware.org) powered by 
 
 ![AWViz viewer sample](@ref awviz-viewer.png)
 
+Vector map, point cloud, objects, trajectory and camera images of a generated scene.
+
 ## Build & Run
 
 ### Requirements

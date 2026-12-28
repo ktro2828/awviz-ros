@@ -15,7 +15,9 @@
 #include <awviz_common/viewer.hpp>
 #include <rerun/third_party/cxxopts.hpp>
 
+#include <iostream>
 #include <string>
+#include <vector>
 
 int main(int argc, char ** argv)
 {
@@ -26,7 +28,15 @@ int main(int argc, char ** argv)
   ;
   // clang-format on
 
-  auto args = options.parse(argc, argv);
+  // Exclude ROS arguments (e.g. `--ros-args -p use_sim_time:=true`), which are handled by rclcpp.
+  const auto non_ros_args = rclcpp::remove_ros_arguments(argc, argv);
+  std::vector<const char *> non_ros_argv;
+  non_ros_argv.reserve(non_ros_args.size());
+  for (const auto & arg : non_ros_args) {
+    non_ros_argv.push_back(arg.c_str());
+  }
+
+  auto args = options.parse(static_cast<int>(non_ros_argv.size()), non_ros_argv.data());
 
   if (args.count("help")) {
     std::cout << options.help() << std::endl;

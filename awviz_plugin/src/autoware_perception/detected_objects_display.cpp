@@ -42,7 +42,10 @@ void DetectedObjectsDisplay::log_message(
     sizes.emplace_back(dimensions.x, dimensions.y, dimensions.z);
     quaternions.emplace_back(rerun::Quaternion::from_wxyz(
       pose.orientation.w, pose.orientation.x, pose.orientation.y, pose.orientation.z));
-    class_ids.emplace_back(static_cast<uint16_t>(object.classification.front().label));
+    // Handle an object without any classifications as UNKNOWN(=0).
+    class_ids.emplace_back(
+      object.classification.empty() ? uint16_t{0}
+                                    : static_cast<uint16_t>(object.classification.front().label));
   }
 
   const auto entity_path = resolve_entity_path(msg->header.frame_id);

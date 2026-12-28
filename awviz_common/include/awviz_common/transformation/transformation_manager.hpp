@@ -16,12 +16,15 @@
 #define AWVIZ_COMMON__TRANSFORMATION_MANAGER_HPP_
 
 #include "awviz_common/transformation/entity_path_resolver.hpp"
+#include "awviz_common/transformation/frame_logger.hpp"
 #include "awviz_common/transformation/tf_tree.hpp"
 #include "awviz_common/transformation/tf_tree_updater.hpp"
 #include "awviz_common/transformation/transform_logger.hpp"
 
 #include <rclcpp/rclcpp.hpp>
 #include <rerun.hpp>
+
+#include <tf2_msgs/msg/tf_message.hpp>
 
 #include <tf2_ros/buffer.h>
 #include <tf2_ros/transform_listener.h>
@@ -59,6 +62,14 @@ public:
 
 private:
   /**
+   * @brief Log all transforms in the message.
+   *
+   * @param msg Message received from `/tf` or `/tf_static`.
+   * @param is_static Indicate whether the message is received from `/tf_static`.
+   */
+  void log_message(const tf2_msgs::msg::TFMessage & msg, bool is_static);
+
+  /**
    * @brief Callback to subscribe transformation frames.
    * @note This callback is invoked every 100 [ms].
    */
@@ -80,8 +91,12 @@ private:
   void log_transforms();
 
 private:
-  rclcpp::Node::SharedPtr node_;                              //!< Node shared pointer.
-  std::shared_ptr<rerun::RecordingStream> stream_;            //!< RecordingStream shared pointer.
+  rclcpp::Node::SharedPtr node_;                    //!< Node shared pointer.
+  std::shared_ptr<rerun::RecordingStream> stream_;  //!< RecordingStream shared pointer.
+  std::shared_ptr<FrameLogger> frame_logger_;       //!< Logger of coordinate frames.
+  rclcpp::Subscription<tf2_msgs::msg::TFMessage>::SharedPtr tf_sub_;  //!< Subscription of `/tf`.
+  rclcpp::Subscription<tf2_msgs::msg::TFMessage>::SharedPtr
+    tf_static_sub_;                                           //!< Subscription of `/tf_static`.
   std::shared_ptr<tf2_ros::Buffer> tf_buffer_;                //!< Buffer shared pointer.
   std::shared_ptr<tf2_ros::TransformListener> tf_listener_;   //!< TransformListener shared pointer.
   rclcpp::TimerBase::SharedPtr timer_;                        //!< TimerBase shared pointer.

@@ -1,0 +1,69 @@
+// Copyright 2026 Kotaro Uetake.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+#ifndef AWVIZ_COMMON__TRANSFORMATION__FRAME_LOGGER_HPP_
+#define AWVIZ_COMMON__TRANSFORMATION__FRAME_LOGGER_HPP_
+
+#include <rerun.hpp>
+
+#include <geometry_msgs/msg/transform_stamped.hpp>
+
+#include <memory>
+#include <mutex>
+#include <string>
+
+namespace awviz_common
+{
+constexpr const char * TIMELINE_NAME = "timestamp";  //!< Name of the timeline of message stamps.
+
+/**
+ * @brief A class to log coordinate frames as the named transform frames of rerun.
+ *
+ * Each transform is logged to `/tf/<ChildFrameID>` with the names of its parent and child, and
+ * rerun resolves the tree. Therefore, entity paths don't depend on the structure of the TF tree.
+ */
+class FrameLogger
+{
+public:
+  /**
+   * @brief Construct a new object.
+   *
+   * @param stream RecordingStream shared pointer.
+   */
+  explicit FrameLogger(std::shared_ptr<rerun::RecordingStream> stream);
+
+  /**
+   * @brief Log a transform between two frames.
+   *
+   * @param transform Transform from the parent to the child.
+   * @param is_static Indicate whether the transform is static, i.e. received from `/tf_static`.
+   * @return Return false without logging it if the transform is invalid.
+   */
+  bool log_transform(const geometry_msgs::msg::TransformStamped & transform, bool is_static);
+
+  /**
+   * @brief Remove the leading slash of the frame ID in the same way as tf2.
+   *
+   * @param frame_id Frame ID.
+   * @return Frame ID without the leading slash.
+   */
+  static std::string normalize(const std::string & frame_id);
+
+private:
+  std::shared_ptr<rerun::RecordingStream> stream_;  //!< RecordingStream shared pointer.
+  std::mutex mutex_;                                //!< Mutex for the states of this class.
+};
+}  // namespace awviz_common
+
+#endif  // AWVIZ_COMMON__TRANSFORMATION__FRAME_LOGGER_HPP_

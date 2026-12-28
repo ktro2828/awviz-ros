@@ -2,9 +2,11 @@
 
 include(CMakeFindDependencyMacro)
 
+find_dependency(geometry_msgs)
 find_dependency(rclcpp)
 find_dependency(pluginlib)
 find_dependency(tf2)
+find_dependency(tf2_msgs)
 find_dependency(tf2_ros)
 find_dependency(yaml-cpp)
 

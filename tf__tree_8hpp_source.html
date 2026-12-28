@@ -329,15 +329,16 @@ $(document).ready(function(){initNavTree('tf__tree_8hpp_source.html',''); initRe
 <div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>    <span class="keywordflow">while</span> (current &amp;&amp; !current-&gt;is_root()) {</div>
 <div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>      current = <a class="code hl_function" href="classawviz__common_1_1TfTree.html#adfa05fe186c01b830b3daa1c2781953d">get_frame</a>(current-&gt;parent());</div>
 <div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>    }</div>
-<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>    <span class="keywordflow">return</span> current-&gt;id() == id;</div>
-<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>  }</div>
-<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span> </div>
-<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>  std::unordered_map&lt;std::string, TfFrame&gt; frames_;  </div>
-<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>};</div>
-<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>}  <span class="comment">// namespace awviz_common</span></div>
-<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span> </div>
-<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span><span class="preprocessor">#endif  </span><span class="comment">// AWVIZ_COMMON__TF_TREE_HPP_</span></div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>    <span class="comment">// `current` is empty if an ancestor has not been registered in the tree yet.</span></div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>    <span class="keywordflow">return</span> current &amp;&amp; current-&gt;id() == id;</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>  }</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span> </div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>  std::unordered_map&lt;std::string, TfFrame&gt; frames_;  </div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>};</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>}  <span class="comment">// namespace awviz_common</span></div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span> </div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span><span class="preprocessor">#endif  </span><span class="comment">// AWVIZ_COMMON__TF_TREE_HPP_</span></div>
 <div class="ttc" id="aclassawviz__common_1_1TfFrame_html"><div class="ttname"><a href="classawviz__common_1_1TfFrame.html">awviz_common::TfFrame</a></div><div class="ttdoc">A class to represent a TF frame information.</div><div class="ttdef"><b>Definition:</b> tf_tree.hpp:36</div></div>
 <div class="ttc" id="aclassawviz__common_1_1TfFrame_html_a01a85bf399096af13b9a690349fb8170"><div class="ttname"><a href="classawviz__common_1_1TfFrame.html#a01a85bf399096af13b9a690349fb8170">awviz_common::TfFrame::is_root</a></div><div class="ttdeci">bool is_root() const</div><div class="ttdoc">Indicate whether the frame is root by checking if parent_ is empty.</div><div class="ttdef"><b>Definition:</b> tf_tree.hpp:72</div></div>
 <div class="ttc" id="aclassawviz__common_1_1TfFrame_html_a7a27f3cfef31fe8b9dbb08dbc0ac34a6"><div class="ttname"><a href="classawviz__common_1_1TfFrame.html#a7a27f3cfef31fe8b9dbb08dbc0ac34a6">awviz_common::TfFrame::parent</a></div><div class="ttdeci">const std::string &amp; parent() const</div><div class="ttdoc">Return the parent frame ID.</div><div class="ttdef"><b>Definition:</b> tf_tree.hpp:65</div></div>

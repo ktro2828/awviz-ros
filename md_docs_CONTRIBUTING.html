@@ -242,6 +242,7 @@ How to Contribute</h1>
 <p class="startli">Before making your changes, please run the following command to set up <code>pre-commit</code> hooks:</p>
 <div class="fragment"><div class="line">pre-commit install</div>
 </div><!-- fragment --><p class="startli">Now, <code>pre-commit</code> will run automatically on <code>git commit</code>!</p>
+<p class="startli">If you use <a href="https://pixi.sh">pixi</a>, <code>pre-commit</code> doesn't need to be installed. Use <code>pixi run -e lint pre-commit install</code> to set up the hooks, and <code>pixi run lint</code> to check all files.</p>
 </li>
 <li><p class="startli"><b>Create a new branch</b> for your contribution:</p>
 <div class="fragment"><div class="line">git checkout -b feat/&lt;PACKAGE-NAME&gt;/&lt;YOUR-FEATURE-NAME&gt;</div>
@@ -278,21 +279,27 @@ How to Contribute</h1>
 </ul>
 <h2><a class="anchor" id="autotoc_md5"></a>
 4. Testing</h2>
-<p>Before submitting a pull request, ensure that all tests pass successfully. You can run the tests using:</p>
+<p>Before submitting a pull request, ensure that all tests pass successfully. With pixi, you can build and test all packages using:</p>
+<div class="fragment"><div class="line">pixi run test            # ROS 2 Jazzy</div>
+<div class="line">pixi run -e humble test  # ROS 2 Humble</div>
+</div><!-- fragment --><p>Without pixi, you can run the tests using:</p>
 <div class="fragment"><div class="line">colcon test --packages-select awviz awviz_common awviz_plugin [&lt;PACKAGES&gt;..]</div>
 </div><!-- fragment --><p>If you introduce a new feature or fix a bug, please add appropriate tests to cover the changes.</p>
 <h2><a class="anchor" id="autotoc_md6"></a>
-5. Documentation</h2>
+5. Dependencies</h2>
+<p>If you add a dependency, add it to both <code>package.xml</code> and <code>pixi.toml</code>, for Humble and Jazzy. Then, run <code>pixi lock</code> and commit <code>pixi.lock</code> too.</p>
+<h2><a class="anchor" id="autotoc_md7"></a>
+6. Documentation</h2>
 <p>Well-written documentation is crucial for both users and developers. If your contribution affects the behavior of the system, please ensure that:</p>
 <ul>
 <li>All public functions are documented.</li>
 <li>New features are described in the README or relevant documentation files.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md7"></a>
-6. License</h2>
+<h2><a class="anchor" id="autotoc_md8"></a>
+7. License</h2>
 <p>By contributing to <code>awviz-ros</code>, you agree that your contributions will be licensed under the project's <a href="https://github.com/ktro2828/awviz-ros/blob/main/LICENSE">Apache-2.0 license</a>.</p>
 <hr  />
-<h1><a class="anchor" id="autotoc_md9"></a>
+<h1><a class="anchor" id="autotoc_md10"></a>
 Get in Touch</h1>
 <p>If you have any questions, feel free to reach out by opening an issue. We're happy to assist! </p>
 </div></div><!-- contents -->

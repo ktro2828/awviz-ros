@@ -32,10 +32,11 @@ var NAVTREE =
         [ "2. Submitting Pull Requests", "md_docs_CONTRIBUTING.html#autotoc_md3", null ],
         [ "3. Coding Rules", "md_docs_CONTRIBUTING.html#autotoc_md4", null ],
         [ "4. Testing", "md_docs_CONTRIBUTING.html#autotoc_md5", null ],
-        [ "5. Documentation", "md_docs_CONTRIBUTING.html#autotoc_md6", null ],
-        [ "6. License", "md_docs_CONTRIBUTING.html#autotoc_md7", null ]
+        [ "5. Dependencies", "md_docs_CONTRIBUTING.html#autotoc_md6", null ],
+        [ "6. Documentation", "md_docs_CONTRIBUTING.html#autotoc_md7", null ],
+        [ "7. License", "md_docs_CONTRIBUTING.html#autotoc_md8", null ]
       ] ],
-      [ "Get in Touch", "md_docs_CONTRIBUTING.html#autotoc_md9", null ]
+      [ "Get in Touch", "md_docs_CONTRIBUTING.html#autotoc_md10", null ]
     ] ],
     [ "Plugin Support & Development", "md_docs_PLUGIN.html", [
       [ "Display Lifecycle (Plugin Developers)", "md_docs_PLUGIN.html#autotoc_md18", [

@@ -82,6 +82,7 @@ if(BUILD_TESTING)
       test/transformation/test_entity_path_resolver.cpp
       test/transformation/test_tf_tree_updater.cpp
       test/transformation/test_transform_logger.cpp
+      test/test_display.cpp
       test/test_property.cpp)
   foreach(test_file IN LISTS test_files)
     get_filename_component(test_file_name ${test_file} NAME_WE)

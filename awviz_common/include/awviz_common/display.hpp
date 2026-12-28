@@ -22,6 +22,7 @@
 #include <rerun.hpp>
 #include <rosidl_runtime_cpp/traits.hpp>
 
+#include <exception>
 #include <memory>
 #include <optional>
 #include <string>
@@ -258,8 +259,16 @@ protected:
     }
 
     subscription_ = node_->create_subscription<MsgType>(
-      property_.topic(), qos(),
-      [this](const typename MsgType::ConstSharedPtr msg) { log_message(msg); });
+      property_.topic(), qos(), [this](const typename MsgType::ConstSharedPtr msg) {
+        // Keep the viewer running even if the message is invalid, e.g. corrupted map data.
+        try {
+          log_message(msg);
+        } catch (const std::exception & e) {
+          const auto message = "Failed to display " + property_.topic() + ": " + e.what();
+          RCLCPP_ERROR_STREAM(node_->get_logger(), message);
+          log_warning_text(message);
+        }
+      });
   };
 
   /**

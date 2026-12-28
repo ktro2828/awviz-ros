@@ -24,6 +24,7 @@
 #include <tf2/exceptions.h>
 #include <tf2_ros/buffer.h>
 
+#include <chrono>
 #include <mutex>
 #include <string>
 #include <unordered_map>
@@ -83,7 +84,13 @@ void TransformLogger::log_transform(const TfFrame & frame)
 
     const auto & entity_path = entities_->at(frame.id());
 
-    if (frame.is_static()) {
+    // Static transforms are available at any time, while dynamic ones whose stamp is zero, e.g.
+    // published before receiving `/clock`, are available only at that time.
+    const bool is_static = timestamp == 0.0 && tf_buffer_->canTransform(
+                                                 frame.parent(), frame.id(),
+                                                 tf2::TimePoint(std::chrono::nanoseconds(1)));
+
+    if (is_static) {
       stream_->log_static(entity_path, from_msg(tf_stamped.transform));
     } else {
       stream_->set_time_duration_secs("timestamp", timestamp);

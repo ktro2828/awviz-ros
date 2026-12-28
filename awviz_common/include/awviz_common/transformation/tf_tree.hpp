@@ -16,7 +16,6 @@
 #define AWVIZ_COMMON__TF_TREE_HPP_
 
 #include <algorithm>
-#include <cstring>
 #include <memory>
 #include <optional>
 #include <string>
@@ -70,14 +69,6 @@ public:
    * @return Return true, if the `parent_` is empty.
    */
   bool is_root() const { return parent_.empty(); }
-
-  /**
-   * @brief Return whether the tf frame is static or not.
-   * @note Currently, this returns true if the parent id is not `TF_ROOT` or is empty.
-   *
-   * @return Return true if the parent id is not `TF_ROOT` or is empty.
-   */
-  bool is_static() const { return std::strcmp(parent_.c_str(), TF_ROOT) != 0 || parent_.empty(); }
 
   /**
    * @brief Compare with an another object.

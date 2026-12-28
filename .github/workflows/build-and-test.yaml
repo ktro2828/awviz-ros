@@ -1,6 +1,16 @@
 name: build-and-test
 
 on:
+  # Caches saved on main are shared with all pull requests.
+  push:
+    branches: [main]
+    paths:
+      - "**"
+      - "!docs/**"
+      - "!README.md"
+      - "!CONTRIBUTING.md"
+      - "!.github/**"
+      - .github/workflows/build-and-test.yaml
   pull_request:
     types: [opened, synchronize]
     paths:
@@ -16,42 +26,50 @@ jobs:
   build-and-test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         rosdistro:
           - humble
+          - jazzy
     container:
       image: ros:${{ matrix.rosdistro }}-ros-base
+    defaults:
+      run:
+        shell: bash
+    env:
+      # Set as environment variables so that they are also applied to external projects, e.g. Arrow.
+      CMAKE_C_COMPILER_LAUNCHER: ccache
+      CMAKE_CXX_COMPILER_LAUNCHER: ccache
+      CCACHE_MAXSIZE: 500M
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Search ROS packages
-        id: list_packages
-        run: echo packages=$(colcon list --names-only | tr '\n' ' ') >> $GITHUB_OUTPUT
-
-      - name: Setup ROS environment
-        uses: ros-tooling/setup-ros@0.7.8
-        with:
-          required-ros-distributions: ${{ matrix.rosdistro }}
-
-      - name: Install ccache
+      - name: Install dependencies
         run: |
           apt-get update
-          apt-get install -y ccache
+          apt-get install -y --no-install-recommends ccache
+          rosdep update
+          rosdep install -y --from-paths . --ignore-src --rosdistro ${{ matrix.rosdistro }}
+          echo "CCACHE_DIR=${GITHUB_WORKSPACE}/.ccache" >> "${GITHUB_ENV}"
 
       - name: Cache ccache
         uses: actions/cache@v4
         with:
-          path: /root/.ccache
-          key: ${{ runner.os }}-ccache-${{ matrix.rosdistro }}-${{ hashFiles('**/CMakeLists.txt', '**/package.xml', '**/colcon.*') }}
-          restore-keys: |
-            ${{ runner.os }}-ccache-${{ matrix.rosdistro }}-
+          path: .ccache
+          key: ccache-${{ matrix.rosdistro }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ccache-${{ matrix.rosdistro }}-
 
-      - name: Build and test
-        uses: ros-tooling/action-ros-ci@0.4.5
-        with:
-          package-name: ${{ steps.list_packages.outputs.packages }}
-          target-ros2-distro: ${{ matrix.rosdistro }}
-          import-token: ${{ secrets.GITHUB_TOKEN }}
-          extra-cmake-args: -DCCACHE_DIR=/root/.ccache -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+      - name: Build
+        run: |
+          source /opt/ros/${{ matrix.rosdistro }}/setup.bash
+          ccache --zero-stats
+          colcon build --event-handlers console_cohesion+ --cmake-args -DBUILD_TESTING=ON
+          ccache --show-stats
+
+      - name: Test
+        run: |
+          source /opt/ros/${{ matrix.rosdistro }}/setup.bash
+          colcon test --event-handlers console_cohesion+
+          colcon test-result --verbose

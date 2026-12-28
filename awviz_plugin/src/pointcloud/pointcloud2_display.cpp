@@ -39,7 +39,7 @@ void PointCloud2Display::log_message(sensor_msgs::msg::PointCloud2::ConstSharedP
     return datatype == sensor_msgs::msg::PointField::FLOAT32;
   };
 
-  const auto entity_path = resolve_entity_path(msg->header.frame_id);
+  const auto entity_path = entity_in_frame(msg->header.frame_id);
   if (!entity_path) {
     log_warning_for_missing_entity(msg->header.frame_id);
     return;

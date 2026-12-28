@@ -60,6 +60,13 @@ public:
     return entity_path_resolver_->entities();
   }
 
+  /**
+   * @brief Return the logger of coordinate frames.
+   *
+   * @return Shared pointer of the logger.
+   */
+  std::shared_ptr<FrameLogger> frame_logger() const { return frame_logger_; }
+
 private:
   /**
    * @brief Log all transforms in the message.

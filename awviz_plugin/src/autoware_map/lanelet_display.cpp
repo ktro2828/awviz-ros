@@ -37,7 +37,7 @@ void LaneletDisplay::log_message(autoware_map_msgs::msg::LaneletMapBin::ConstSha
 {
   log_timestamp(rclcpp::Time(msg->header.stamp.sec, msg->header.stamp.nanosec));
 
-  const auto entity_path = resolve_entity_path(msg->header.frame_id);
+  const auto entity_path = entity_in_frame(msg->header.frame_id);
   if (!entity_path) {
     log_warning_for_missing_entity(msg->header.frame_id);
     return;

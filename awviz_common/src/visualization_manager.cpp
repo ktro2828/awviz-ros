@@ -25,10 +25,11 @@ VisualizationManager::VisualizationManager(
   stream_(std::move(stream)),
   tf_manager_(std::make_unique<TransformationManager>(node_, stream_)),
   topic_scanner_(std::make_unique<TopicScanner>(node_)),
-  display_spawner_(std::make_unique<DisplaySpawner>(node_, stream_, tf_manager_->entities()))
+  display_spawner_(std::make_unique<DisplaySpawner>(
+    node_, stream_, tf_manager_->entities(), tf_manager_->frame_logger()))
 {
   using std::chrono_literals::operator""ms;
-  stream_->log_static(TF_ROOT, rerun::ViewCoordinates::RIGHT_HAND_Z_UP);
+  stream_->log_static("/", rerun::ViewCoordinates::RIGHT_HAND_Z_UP);
   parallel_callback_group_ = node_->create_callback_group(rclcpp::CallbackGroupType::Reentrant);
   callback_timer_ = rclcpp::create_timer(
     node_, node_->get_clock(), 100ms, [&]() { create_subscriptions(); }, parallel_callback_group_);

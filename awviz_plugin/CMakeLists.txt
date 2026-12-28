@@ -20,6 +20,7 @@ endif()
 # -------- find dependencies --------
 find_package(ament_cmake_auto REQUIRED)
 find_package(rerun_sdk REQUIRED)
+find_package(assimp REQUIRED)
 ament_auto_find_build_dependencies()
 
 # -------- link targets --------
@@ -31,10 +32,11 @@ target_include_directories(${PROJECT_NAME} PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
   $<INSTALL_INTERFACE:include>
 )
-target_link_libraries(${PROJECT_NAME} awviz_common::awviz_common rerun_sdk)
+target_link_libraries(${PROJECT_NAME} awviz_common::awviz_common rerun_sdk assimp::assimp)
 ament_target_dependencies(
   ${PROJECT_NAME}
   rclcpp
+  ament_index_cpp
   cv_bridge
   sensor_msgs
   lanelet2_core
@@ -44,6 +46,8 @@ ament_target_dependencies(
   autoware_object_recognition_utils
   autoware_perception_msgs
   autoware_planning_msgs
+  std_msgs
+  urdf
 )
 
 # -------- export plugin description --------
@@ -66,6 +70,14 @@ if(BUILD_TESTING)
   set(ament_cmake_lint_cmake_FOUND TRUE)
   set(ament_cmake_uncrustify_FOUND TRUE)
   ament_lint_auto_find_test_dependencies()
+
+  ament_auto_add_gtest(test_mesh test/robot_description/test_mesh.cpp)
+  target_link_libraries(test_mesh ${PROJECT_NAME})
+
+  # NOTE: The plugin description is found in the install space.
+  ament_auto_add_gtest(test_plugin_description test/test_plugin_description.cpp
+    APPEND_ENV AMENT_PREFIX_PATH=${CMAKE_INSTALL_PREFIX})
+  target_link_libraries(test_plugin_description ${PROJECT_NAME})
 endif()
 
 ament_auto_package()

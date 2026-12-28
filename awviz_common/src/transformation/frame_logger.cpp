@@ -29,8 +29,8 @@ namespace
 {
 // Frame of the root entity, which is the origin of the view.
 constexpr const char * ORIGIN_FRAME = "tf#/";
-// Parent which is not connected to anything, in order to disconnect a frame from the origin.
-constexpr const char * DISCONNECTED_FRAME = "awviz#disconnected";
+// Entity to log the connection between the fixed frame and the origin.
+constexpr const char * ORIGIN_ENTITY = "/tf";
 constexpr double QUATERNION_TOLERANCE = 1e-2;  //!< Same tolerance of the norm as tf2.
 
 /**
@@ -98,7 +98,8 @@ bool FrameLogger::log_transform(
   return true;
 }
 
-bool FrameLogger::log_frame(const std::string & entity_path, const std::string & frame_id)
+bool FrameLogger::log_frame(
+  const std::string & entity_path, const std::string & frame_id, bool is_static)
 {
   const auto frame = normalize(frame_id);
   if (frame.empty()) {
@@ -106,9 +107,9 @@ bool FrameLogger::log_frame(const std::string & entity_path, const std::string &
   }
 
   std::lock_guard<std::mutex> lock(mutex_);
-  add_data_frame(frame);
+  add_data_frame(frame, is_static);
 
-  stream_->log(entity_path, rerun::CoordinateFrame(frame));
+  stream_->log_with_static(entity_path, is_static, rerun::CoordinateFrame(frame));
   return true;
 }
 
@@ -150,10 +151,11 @@ bool FrameLogger::set_pinhole(const std::string & camera_frame, rerun::Pinhole p
   return true;
 }
 
-void FrameLogger::add_data_frame(const std::string & frame)
+void FrameLogger::add_data_frame(const std::string & frame, bool is_static)
 {
-  if (first_data_frame_.empty()) {
-    first_data_frame_ = frame;
+  auto & first_frame = is_static ? first_static_data_frame_ : first_data_frame_;
+  if (first_frame.empty()) {
+    first_frame = frame;
   }
   has_map_ = has_map_ || frame == MAP_FRAME;
   fixed_frame_ = find_fixed_frame();
@@ -174,9 +176,10 @@ std::optional<std::string> FrameLogger::fixed_frame() const
 
 std::optional<std::string> FrameLogger::find_fixed_frame() const
 {
-  std::string frame = has_map_               ? MAP_FRAME
-                      : first_frame_.empty() ? first_data_frame_
-                                             : first_frame_;
+  std::string frame = has_map_                     ? MAP_FRAME
+                      : !first_frame_.empty()      ? first_frame_
+                      : !first_data_frame_.empty() ? first_data_frame_
+                                                   : first_static_data_frame_;
   if (frame.empty()) {
     return std::nullopt;
   }
@@ -202,22 +205,21 @@ void FrameLogger::connect_fixed_frame()
 {
   // NOTE: The connection can't be logged as static, because it would hide transforms received later
   // from a new parent. Therefore, log it again if the time goes back, e.g. by looping a rosbag.
-  if (
-    !current_time_ || !fixed_frame_ ||
-    (linked_frame_ == fixed_frame_ && linked_time_ <= *current_time_)) {
+  // If no time has been received, it is only connected in the default timelines of rerun, so that
+  // static data can be displayed. It is logged again when the first time is received.
+  const bool is_linked_time = !current_time_ || (linked_time_ && *linked_time_ <= *current_time_);
+  if (!fixed_frame_ || (linked_frame_ == fixed_frame_ && is_linked_time)) {
     return;
   }
 
-  if (linked_frame_ && linked_frame_ != fixed_frame_ && parents_.count(*linked_frame_) == 0) {
-    stream_->log(
-      transform_entity(*linked_frame_),
-      rerun::Transform3D().with_parent_frame(DISCONNECTED_FRAME).with_child_frame(*linked_frame_));
-  }
+  // NOTE: The origin is the child, so that the connection is always logged to the same entity. If
+  // the fixed frame was the child, it would have two parents when its actual parent is received
+  // later.
   stream_->log(
-    transform_entity(*fixed_frame_),
-    rerun::Transform3D().with_parent_frame(ORIGIN_FRAME).with_child_frame(*fixed_frame_));
+    ORIGIN_ENTITY,
+    rerun::Transform3D().with_parent_frame(*fixed_frame_).with_child_frame(ORIGIN_FRAME));
   linked_frame_ = fixed_frame_;
-  linked_time_ = *current_time_;
+  linked_time_ = current_time_;
 }
 
 std::string FrameLogger::normalize(const std::string & frame_id)

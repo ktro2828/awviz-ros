@@ -31,7 +31,7 @@ DisplaySpawner::DisplaySpawner(
 std::shared_ptr<Display> DisplaySpawner::spawn(
   const std::string & topic, const std::string & topic_type)
 {
-  const auto lookup_name = resolve_lookup_name(topic_type);
+  const auto lookup_name = resolve_lookup_name(topic, topic_type);
   if (!lookup_name) {
     return nullptr;
   }
@@ -48,8 +48,9 @@ std::shared_ptr<Display> DisplaySpawner::spawn(
   return display;
 }
 
-std::optional<std::string> DisplaySpawner::resolve_lookup_name(const std::string & topic_type) const
+std::optional<std::string> DisplaySpawner::resolve_lookup_name(
+  const std::string & topic, const std::string & topic_type) const
 {
-  return factory_.get_class_lookup_name(topic_type);
+  return factory_.get_class_lookup_name(topic_type, topic);
 }
 }  // namespace awviz_common

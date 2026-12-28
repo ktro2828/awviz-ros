@@ -38,6 +38,18 @@
         <message_type>sensor_msgs/msg/PointCloud2</message_type>
     </class>
 
+    <!-- Robot Description -->
+    <class
+        name="awviz_plugin/RobotDescriptionDisplay"
+        type="awviz_plugin::RobotDescriptionDisplay"
+        base_class_type="awviz_common::Display"
+    >
+        <description
+        >Display URDF from std_msgs/msg/String message of robot_description.</description>
+        <message_type>std_msgs/msg/String</message_type>
+        <topic_name>robot_description</topic_name>
+    </class>
+
     <!-- NavSatFix -->
     <class
         name="awviz_plugin/NavSatFixDisplay"

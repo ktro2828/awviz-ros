@@ -134,6 +134,22 @@ TEST(FrameLoggerTest, FixedFrameOfData)
   EXPECT_EQ(logger.fixed_frame(), "map");
 }
 
+TEST(FrameLoggerTest, StaticFrameWithoutTime)
+{
+  // Static data can be displayed even if no time has been received
+  auto logger = make_logger();
+  EXPECT_FALSE(logger.log_frame("/robot_description", "", true));
+  EXPECT_TRUE(logger.log_frame("/robot_description", "base_link", true));
+  EXPECT_EQ(logger.fixed_frame(), "base_link");
+
+  logger.set_time(1.0);
+  EXPECT_EQ(logger.fixed_frame(), "base_link");
+
+  // Other data is preferred
+  EXPECT_TRUE(logger.log_frame("/points", "lidar"));
+  EXPECT_EQ(logger.fixed_frame(), "lidar");
+}
+
 TEST(FrameLoggerTest, LogImageFrame)
 {
   auto logger = make_logger();

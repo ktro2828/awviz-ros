@@ -4,8 +4,11 @@ AWViz-ROS features a ROS viewer for [Autoware](https://autoware.org) powered by 
 
 ![AWViz viewer sample](@ref awviz-viewer.png)
 
-Vector map, point cloud, objects, trajectory and camera images of a generated scene.
-Car model: [Car Concept](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept) by Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), recolored.
+Vehicle, vector map, point cloud, objects, trajectory and camera images of a generated scene.
+
+Vehicle and sensor models: [sample_vehicle_launch](https://github.com/autowarefoundation/sample_vehicle_launch) by The Autoware Foundation and [sensor_component_description](https://github.com/tier4/sensor_component_description) by TIER IV, Inc., [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) (VLP-16: BSD).
+
+Car model in the camera images: [Car Concept](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept) by Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), recolored.
 
 ## Build & Run
 
@@ -79,6 +82,7 @@ awviz
 - The 3D view uses a fixed frame like RViz. It is the root of the TF tree containing `map`, or the root of the first TF tree if there is no `map`.
 - Data is displayed in the 3D view once its frame is connected to the fixed frame, even if the transform is received after the data.
 - Images are displayed in the 3D view only if `CameraInfo` with the same frame ID is received. The 2D view doesn't need it.
+- The robot in `robot_description` is displayed with the poses received from `robot_state_publisher`.
 
 For the detail, please refer to "Entity Paths and Coordinate Frames" in [Plugin Support & Development](PLUGIN.md).
 If you are upgrading from v0.1, please refer to "Migration from v0.1 to v0.2" in the same page.

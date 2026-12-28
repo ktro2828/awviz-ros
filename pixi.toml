@@ -13,6 +13,7 @@ lint = { features = ["lint"], no-default-feature = true }
 # ROS 2 Jazzy
 # ----------------------------------------------------------------------------
 [dependencies]
+assimp = "*"
 ccache = "*"
 cmake = "*"
 colcon-common-extensions = "*"
@@ -26,6 +27,7 @@ pkg-config = "*"
 rerun-sdk = "0.47.0.*"
 ros-jazzy-ament-cmake-auto = "*"
 ros-jazzy-ament-cmake-gtest = "*"
+ros-jazzy-ament-index-cpp = "*"
 ros-jazzy-ament-lint-auto = "*"
 ros-jazzy-ament-lint-common = "*"
 ros-jazzy-autoware-lanelet2-extension = "*"
@@ -42,7 +44,9 @@ ros-jazzy-rcl-interfaces = "*"
 ros-jazzy-rclcpp = "*"
 ros-jazzy-ros2cli-common-extensions = "*"
 ros-jazzy-sensor-msgs = "*"
+ros-jazzy-std-msgs = "*"
 ros-jazzy-tf2-msgs = "*"
+ros-jazzy-urdf = "*"
 
 [activation.env]
 CMAKE_C_COMPILER_LAUNCHER = "ccache"

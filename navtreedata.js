@@ -90,7 +90,7 @@ var NAVTREEINDEX =
 [
 "annotated.html",
 "classawviz__common_1_1VisualizationManager.html",
-"structawviz__common_1_1PluginInfo.html#a12b8bc4defde0b5e22f9c96c2afbfca7"
+"predicted__objects__display_8cpp.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

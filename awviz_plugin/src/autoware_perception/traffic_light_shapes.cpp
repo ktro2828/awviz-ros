@@ -39,7 +39,7 @@ constexpr int NUM_SEGMENTS = 24;         //!< Number of segments of a circle.
 const rerun::Color HOUSING_COLOR(172, 176, 180);
 const rerun::Color ARROW_LENS_COLOR(18, 20, 22);
 
-rerun::Color get_lit_color(uint8_t color)
+rerun::Color to_lit_color(uint8_t color)
 {
   switch (color) {
     case Element::RED:
@@ -53,7 +53,7 @@ rerun::Color get_lit_color(uint8_t color)
   }
 }
 
-rerun::Color get_unlit_color(uint8_t color)
+rerun::Color to_unlit_color(uint8_t color)
 {
   switch (color) {
     case Element::RED:
@@ -70,7 +70,7 @@ rerun::Color get_unlit_color(uint8_t color)
 /**
  * @brief Return the clockwise angle of the arrow from the upward direction.
  */
-double get_arrow_angle(uint8_t shape)
+double to_arrow_angle(uint8_t shape)
 {
   switch (shape) {
     case Element::UP_RIGHT_ARROW:
@@ -96,7 +96,7 @@ double get_arrow_angle(uint8_t shape)
  * @brief Return the horizontal position of a lamp added below the housing as a ratio to its width.
  * Left and right arrows are placed at each side.
  */
-double get_added_position(uint8_t shape)
+double to_added_position(uint8_t shape)
 {
   switch (shape) {
     case Element::LEFT_ARROW:
@@ -211,7 +211,7 @@ public:
       bar(-M_PI / 4.0, 0.14, -0.8, 0.8);
       return;
     }
-    const auto angle = get_arrow_angle(shape);
+    const auto angle = to_arrow_angle(shape);
     bar(angle, 0.17, -0.8, 0.1);
     const auto left =
       add_vertex(rotate(x, z, -0.6 * radius, 0.1 * radius, angle), no_shading_, color);
@@ -297,10 +297,10 @@ void add_light(
     if (bulb.shape != Element::CIRCLE) {
       mesh.add_disc(bulb.x, bulb.z, radius, ARROW_LENS_COLOR);
       if (is_lit) {
-        mesh.add_symbol(bulb.x, bulb.z, radius, bulb.shape, get_lit_color(color));
+        mesh.add_symbol(bulb.x, bulb.z, radius, bulb.shape, to_lit_color(color));
       }
     } else {
-      const auto lens_color = is_lit ? get_lit_color(color) : get_unlit_color(bulb.color);
+      const auto lens_color = is_lit ? to_lit_color(color) : to_unlit_color(bulb.color);
       if (light.is_pedestrian) {
         mesh.add_square(bulb.x, bulb.z, radius, lens_color);
         continue;
@@ -340,7 +340,7 @@ std::vector<TrafficLightLamp> TrafficLightShapes::lamps(int64_t light_id) const
       continue;
     }
 
-    LightBulb bulb{color, shape, light->width * get_added_position(shape), -ADDED_INTERVAL / 2.0};
+    LightBulb bulb{color, shape, light->width * to_added_position(shape), -ADDED_INTERVAL / 2.0};
     const auto is_occupied = [&](const TrafficLightLamp & lamp) {
       return std::hypot(lamp.bulb.x - bulb.x, lamp.bulb.z - bulb.z) < ADDED_INTERVAL * 0.9;
     };

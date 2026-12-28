@@ -37,23 +37,23 @@ namespace
 using Element = autoware_perception_msgs::msg::TrafficLightElement;
 
 /**
- * @brief Return the color of the bulb defined in `TrafficLightElement`.
+ * @brief Convert the color in the map to the one defined in `TrafficLightElement`.
  */
-uint8_t get_color(const lanelet::ConstPoint3d & bulb)
+uint8_t to_color(const std::string & color)
 {
   static const std::unordered_map<std::string, uint8_t> colors{
     {"red", Element::RED},
     {"yellow", Element::AMBER},
     {"green", Element::GREEN},
     {"white", Element::WHITE}};
-  const auto it = colors.find(bulb.attributeOr("color", std::string()));
+  const auto it = colors.find(color);
   return it == colors.end() ? Element::UNKNOWN : it->second;
 }
 
 /**
- * @brief Return the shape of the bulb defined in `TrafficLightElement`.
+ * @brief Convert the arrow in the map to the shape defined in `TrafficLightElement`.
  */
-uint8_t get_shape(const lanelet::ConstPoint3d & bulb)
+uint8_t to_shape(const std::string & arrow)
 {
   // Both `up` and `straight` are used in maps
   static const std::unordered_map<std::string, uint8_t> shapes{
@@ -70,7 +70,7 @@ uint8_t get_shape(const lanelet::ConstPoint3d & bulb)
     {"down_left", Element::DOWN_LEFT_ARROW},
     {"down_right", Element::DOWN_RIGHT_ARROW},
     {"cross", Element::CROSS}};
-  const auto it = shapes.find(bulb.attributeOr("arrow", std::string()));
+  const auto it = shapes.find(arrow);
   return it == shapes.end() ? Element::UNKNOWN : it->second;
 }
 
@@ -175,7 +175,9 @@ void add_bulbs(const lanelet::ConstLineString3d & bulbs, std::vector<TrafficLigh
 
   for (const auto & bulb : bulbs) {
     const lanelet::BasicPoint3d diff = bulb.basicPoint() - light.origin;
-    light.bulbs.push_back({get_color(bulb), get_shape(bulb), diff.dot(light.right), diff.z()});
+    light.bulbs.push_back(
+      {to_color(bulb.attributeOr("color", std::string())),
+       to_shape(bulb.attributeOr("arrow", std::string())), diff.dot(light.right), diff.z()});
   }
 }
 

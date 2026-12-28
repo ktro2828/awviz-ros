@@ -219,7 +219,8 @@ public:
     while (current && !current->is_root()) {
       current = get_frame(current->parent());
     }
-    return current->id() == id;
+    // `current` is empty if an ancestor has not been registered in the tree yet.
+    return current && current->id() == id;
   }
 
 private:

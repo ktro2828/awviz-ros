@@ -14,6 +14,7 @@
 
 #include "awviz_plugin/autoware_perception/detected_objects_display.hpp"
 
+#include <autoware/object_recognition_utils/object_classification.hpp>
 #include <rerun.hpp>
 
 #include <vector>
@@ -42,10 +43,8 @@ void DetectedObjectsDisplay::log_message(
     sizes.emplace_back(dimensions.x, dimensions.y, dimensions.z);
     quaternions.emplace_back(rerun::Quaternion::from_wxyz(
       pose.orientation.w, pose.orientation.x, pose.orientation.y, pose.orientation.z));
-    // Handle an object without any classifications as UNKNOWN(=0).
     class_ids.emplace_back(
-      object.classification.empty() ? uint16_t{0}
-                                    : static_cast<uint16_t>(object.classification.front().label));
+      autoware::object_recognition_utils::getHighestProbLabel(object.classification));
   }
 
   const auto entity_path = resolve_entity_path(msg->header.frame_id);

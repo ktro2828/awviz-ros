@@ -44,6 +44,12 @@ void PointCloud2Display::log_message(sensor_msgs::msg::PointCloud2::ConstSharedP
     return;
   }
 
+  if (msg->width == 0 || msg->height == 0 || msg->data.empty()) {
+    // Log an empty cloud so that the previous one doesn't remain in the view.
+    stream_->log(entity_path.value(), rerun::Points3D(std::vector<rerun::Position3D>{}));
+    return;
+  }
+
   bool has_x{false}, has_y{false}, has_z{false};
   for (const auto & field : msg->fields) {
     if (field.name == "x") {

@@ -21,17 +21,24 @@
 
 #include <memory>
 #include <mutex>
+#include <optional>
 #include <string>
+#include <unordered_map>
 
 namespace awviz_common
 {
 constexpr const char * TIMELINE_NAME = "timestamp";  //!< Name of the timeline of message stamps.
+constexpr const char * MAP_FRAME = "map";            //!< Frame preferred as the fixed frame.
 
 /**
  * @brief A class to log coordinate frames as the named transform frames of rerun.
  *
  * Each transform is logged to `/tf/<ChildFrameID>` with the names of its parent and child, and
  * rerun resolves the tree. Therefore, entity paths don't depend on the structure of the TF tree.
+ *
+ * The origin of the view is connected to a single fixed frame, and frames that are not connected to
+ * it are not displayed. The fixed frame is the root of the tree containing `map`, or the root of
+ * the first tree if there is no `map`.
  */
 class FrameLogger
 {
@@ -53,6 +60,20 @@ public:
   bool log_transform(const geometry_msgs::msg::TransformStamped & transform, bool is_static);
 
   /**
+   * @brief Set the time of the timeline, and connect the fixed frame to the origin at that time.
+   *
+   * @param seconds Time in seconds.
+   */
+  void set_time(double seconds);
+
+  /**
+   * @brief Return the current fixed frame.
+   *
+   * @return Return `std::nullopt` if no frame has been received or the parents are cyclic.
+   */
+  std::optional<std::string> fixed_frame() const;
+
+  /**
    * @brief Remove the leading slash of the frame ID in the same way as tf2.
    *
    * @param frame_id Frame ID.
@@ -61,8 +82,24 @@ public:
   static std::string normalize(const std::string & frame_id);
 
 private:
-  std::shared_ptr<rerun::RecordingStream> stream_;  //!< RecordingStream shared pointer.
-  std::mutex mutex_;                                //!< Mutex for the states of this class.
+  /**
+   * @brief Find the fixed frame from the frames received so far.
+   */
+  std::optional<std::string> find_fixed_frame() const;
+
+  /**
+   * @brief Implementation of `set_time()` without locking the mutex.
+   */
+  void set_time_impl(double seconds);
+
+  std::shared_ptr<rerun::RecordingStream> stream_;        //!< RecordingStream shared pointer.
+  mutable std::mutex mutex_;                              //!< Mutex for the states of this class.
+  std::unordered_map<std::string, std::string> parents_;  //!< Parents of frames.
+  std::string first_frame_;                               //!< Frame used if there is no `map`.
+  bool has_map_{false};                      //!< Indicate whether `map` has been received.
+  std::optional<std::string> fixed_frame_;   //!< Current fixed frame.
+  std::optional<std::string> linked_frame_;  //!< Frame connected to the origin in the recording.
+  double linked_time_{0.0};                  //!< The earliest time when it is connected.
 };
 }  // namespace awviz_common
 

@@ -19,6 +19,7 @@
 #include <cmath>
 #include <memory>
 #include <mutex>
+#include <optional>
 #include <string>
 #include <utility>
 
@@ -26,6 +27,10 @@ namespace awviz_common
 {
 namespace
 {
+// Frame of the root entity, which is the origin of the view.
+constexpr const char * ORIGIN_FRAME = "tf#/";
+// Parent which is not connected to anything, in order to disconnect a frame from the origin.
+constexpr const char * DISCONNECTED_FRAME = "awviz#disconnected";
 constexpr double QUATERNION_TOLERANCE = 1e-2;  //!< Same tolerance of the norm as tf2.
 
 /**
@@ -75,13 +80,71 @@ bool FrameLogger::log_transform(
       .with_child_frame(child);
 
   std::lock_guard<std::mutex> lock(mutex_);
+  parents_.insert_or_assign(child, parent);
+  if (first_frame_.empty()) {
+    first_frame_ = parent;
+  }
+  has_map_ = has_map_ || parent == MAP_FRAME || child == MAP_FRAME;
+  fixed_frame_ = find_fixed_frame();
+
   if (is_static) {
     stream_->log_static(transform_entity(child), archetype);
   } else {
-    stream_->set_time_duration_secs(TIMELINE_NAME, rclcpp::Time(transform.header.stamp).seconds());
+    set_time_impl(rclcpp::Time(transform.header.stamp).seconds());
     stream_->log(transform_entity(child), archetype);
   }
   return true;
+}
+
+void FrameLogger::set_time(double seconds)
+{
+  std::lock_guard<std::mutex> lock(mutex_);
+  set_time_impl(seconds);
+}
+
+std::optional<std::string> FrameLogger::fixed_frame() const
+{
+  std::lock_guard<std::mutex> lock(mutex_);
+  return fixed_frame_;
+}
+
+std::optional<std::string> FrameLogger::find_fixed_frame() const
+{
+  std::string frame = has_map_ ? MAP_FRAME : first_frame_;
+  if (frame.empty()) {
+    return std::nullopt;
+  }
+
+  for (size_t i = 0; i <= parents_.size(); ++i) {
+    const auto parent = parents_.find(frame);
+    if (parent == parents_.end()) {
+      return frame;
+    }
+    frame = parent->second;
+  }
+  return std::nullopt;  // the parents are cyclic
+}
+
+void FrameLogger::set_time_impl(double seconds)
+{
+  stream_->set_time_duration_secs(TIMELINE_NAME, seconds);
+
+  // NOTE: The connection can't be logged as static, because it would hide transforms received later
+  // from a new parent. Therefore, log it again if the time goes back, e.g. by looping a rosbag.
+  if (!fixed_frame_ || (linked_frame_ == fixed_frame_ && linked_time_ <= seconds)) {
+    return;
+  }
+
+  if (linked_frame_ && linked_frame_ != fixed_frame_ && parents_.count(*linked_frame_) == 0) {
+    stream_->log(
+      transform_entity(*linked_frame_),
+      rerun::Transform3D().with_parent_frame(DISCONNECTED_FRAME).with_child_frame(*linked_frame_));
+  }
+  stream_->log(
+    transform_entity(*fixed_frame_),
+    rerun::Transform3D().with_parent_frame(ORIGIN_FRAME).with_child_frame(*fixed_frame_));
+  linked_frame_ = fixed_frame_;
+  linked_time_ = seconds;
 }
 
 std::string FrameLogger::normalize(const std::string & frame_id)

@@ -30,6 +30,9 @@ var hierarchy =
       [ "awviz_common::RosTopicDisplay< autoware_perception_msgs::msg::PredictedObjects >", "classawviz__common_1_1RosTopicDisplay.html", [
         [ "awviz_plugin::PredictedObjectsDisplay", "classawviz__plugin_1_1PredictedObjectsDisplay.html", null ]
       ] ],
+      [ "awviz_common::RosTopicDisplay< std_msgs::msg::String >", "classawviz__common_1_1RosTopicDisplay.html", [
+        [ "awviz_plugin::RobotDescriptionDisplay", "classawviz__plugin_1_1RobotDescriptionDisplay.html", null ]
+      ] ],
       [ "awviz_common::RosTopicDisplay< autoware_perception_msgs::msg::TrackedObjects >", "classawviz__common_1_1RosTopicDisplay.html", [
         [ "awviz_plugin::TrackedObjectsDisplay", "classawviz__plugin_1_1TrackedObjectsDisplay.html", null ]
       ] ],
@@ -47,6 +50,7 @@ var hierarchy =
       [ "awviz_common::TopicScanner", "classawviz__common_1_1TopicScanner.html", null ]
     ] ],
     [ "awviz_plugin::LaneletLineStrips", "classawviz__plugin_1_1LaneletLineStrips.html", null ],
+    [ "awviz_plugin::Mesh", "structawviz__plugin_1_1Mesh.html", null ],
     [ "awviz_plugin::ObjectShapes", "classawviz__plugin_1_1ObjectShapes.html", null ],
     [ "awviz_common::PluginFactory< T >", "classawviz__common_1_1PluginFactory.html", null ],
     [ "awviz_common::PluginFactory< Display >", "classawviz__common_1_1PluginFactory.html", [
@@ -54,6 +58,7 @@ var hierarchy =
     ] ],
     [ "awviz_common::PluginInfo", "structawviz__common_1_1PluginInfo.html", null ],
     [ "awviz_common::RosTopicProperty", "classawviz__common_1_1RosTopicProperty.html", null ],
+    [ "awviz_plugin::Texture", "structawviz__plugin_1_1Texture.html", null ],
     [ "awviz_common::TransformationManager", "classawviz__common_1_1TransformationManager.html", null ],
     [ "awviz_common::ViewerApp", "classawviz__common_1_1ViewerApp.html", null ],
     [ "awviz_common::VisualizationManager", "classawviz__common_1_1VisualizationManager.html", null ]

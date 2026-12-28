@@ -1,11 +1,11 @@
 var searchData=
 [
-  ['deprecated_20list_0',['Deprecated List',['../deprecated.html',1,'']]],
-  ['description_1',['description',['../structawviz__common_1_1PluginInfo.html#afd895d519bf92907a93b5d5fbe83db4e',1,'awviz_common::PluginInfo']]],
-  ['detected_5fobjects_5fdisplay_2ecpp_2',['detected_objects_display.cpp',['../detected__objects__display_8cpp.html',1,'']]],
-  ['detected_5fobjects_5fdisplay_2ehpp_3',['detected_objects_display.hpp',['../detected__objects__display_8hpp.html',1,'']]],
-  ['detectedobjectsdisplay_4',['DetectedObjectsDisplay',['../classawviz__plugin_1_1DetectedObjectsDisplay.html',1,'awviz_plugin::DetectedObjectsDisplay'],['../classawviz__plugin_1_1DetectedObjectsDisplay.html#a9bdd0d34275a2579203823a0d4e4bf50',1,'awviz_plugin::DetectedObjectsDisplay::DetectedObjectsDisplay()']]],
-  ['disconnected_5fframe_5',['DISCONNECTED_FRAME',['../namespaceawviz__common_1_1anonymous__namespace_02frame__logger_8cpp_03.html#ac2fa9464e8c23f2411f3a88213fd7d30',1,'awviz_common::anonymous_namespace{frame_logger.cpp}']]],
+  ['data_0',['data',['../structawviz__plugin_1_1Texture.html#ac192efec34a60d3bba828d39da2ed419',1,'awviz_plugin::Texture']]],
+  ['deprecated_20list_1',['Deprecated List',['../deprecated.html',1,'']]],
+  ['description_2',['description',['../structawviz__common_1_1PluginInfo.html#afd895d519bf92907a93b5d5fbe83db4e',1,'awviz_common::PluginInfo']]],
+  ['detected_5fobjects_5fdisplay_2ecpp_3',['detected_objects_display.cpp',['../detected__objects__display_8cpp.html',1,'']]],
+  ['detected_5fobjects_5fdisplay_2ehpp_4',['detected_objects_display.hpp',['../detected__objects__display_8hpp.html',1,'']]],
+  ['detectedobjectsdisplay_5',['DetectedObjectsDisplay',['../classawviz__plugin_1_1DetectedObjectsDisplay.html',1,'awviz_plugin::DetectedObjectsDisplay'],['../classawviz__plugin_1_1DetectedObjectsDisplay.html#a9bdd0d34275a2579203823a0d4e4bf50',1,'awviz_plugin::DetectedObjectsDisplay::DetectedObjectsDisplay()']]],
   ['display_6',['Display',['../classawviz__common_1_1Display.html',1,'awviz_common::Display'],['../classawviz__common_1_1Display.html#afcfff0d417c21e7cd389edcdfe288d74',1,'awviz_common::Display::Display()']]],
   ['display_2ehpp_7',['display.hpp',['../display_8hpp.html',1,'']]],
   ['display_5ffactory_2ecpp_8',['display_factory.cpp',['../display__factory_8cpp.html',1,'']]],

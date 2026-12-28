@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['library_5ftag_0',['LIBRARY_TAG',['../classawviz__common_1_1DisplayFactory.html#a0011edbc5bce72058e0ace3f565d67f4',1,'awviz_common::DisplayFactory']]]
+  ['id_0',['id',['../structawviz__common_1_1PluginInfo.html#a6ea39948275ed6cfb2a8bf12e4475e06',1,'awviz_common::PluginInfo']]]
 ];

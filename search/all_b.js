@@ -7,6 +7,7 @@ var searchData=
   ['navsatfixdisplay_4',['NavSatFixDisplay',['../classawviz__plugin_1_1NavSatFixDisplay.html',1,'awviz_plugin::NavSatFixDisplay'],['../classawviz__plugin_1_1NavSatFixDisplay.html#ac0577c47f49a13ac71472f41fa01fc8a',1,'awviz_plugin::NavSatFixDisplay::NavSatFixDisplay()']]],
   ['node_5f_5',['node_',['../classawviz__common_1_1Display.html#a8c2f6069bdb554a2df1df9c395fb2823',1,'awviz_common::Display']]],
   ['normalize_6',['normalize',['../classawviz__common_1_1FrameLogger.html#a3ab6bea77324bc6099f0a8164df5d63e',1,'awviz_common::FrameLogger']]],
-  ['num_5flogged_7',['num_logged',['../classanonymous__namespace_02test__display_8cpp_03_1_1ThrowingDisplay.html#ac43d0e24369668b72332fa766d039e6b',1,'anonymous_namespace{test_display.cpp}::ThrowingDisplay']]],
-  ['num_5freceived_8',['num_received',['../classanonymous__namespace_02test__display_8cpp_03_1_1ThrowingDisplay.html#a43e1a66045ee9ba4edc1618fb9f458f7',1,'anonymous_namespace{test_display.cpp}::ThrowingDisplay']]]
+  ['normals_7',['normals',['../structawviz__plugin_1_1Mesh.html#aea8bd401b8f8ff6bddb07026076d4d30',1,'awviz_plugin::Mesh']]],
+  ['num_5flogged_8',['num_logged',['../classanonymous__namespace_02test__display_8cpp_03_1_1ThrowingDisplay.html#ac43d0e24369668b72332fa766d039e6b',1,'anonymous_namespace{test_display.cpp}::ThrowingDisplay']]],
+  ['num_5freceived_9',['num_received',['../classanonymous__namespace_02test__display_8cpp_03_1_1ThrowingDisplay.html#a43e1a66045ee9ba4edc1618fb9f458f7',1,'anonymous_namespace{test_display.cpp}::ThrowingDisplay']]]
 ];

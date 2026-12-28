@@ -9,5 +9,6 @@ var test__frame__logger_8cpp =
     [ "TEST", "test__frame__logger_8cpp.html#ae1170b23a1295b64da4517b322646a62", null ],
     [ "TEST", "test__frame__logger_8cpp.html#acc2296d6ddaf154f923fa06a5ba823ea", null ],
     [ "TEST", "test__frame__logger_8cpp.html#a1872f65e4aa4d0d377f67a42ddc3dd9f", null ],
-    [ "TEST", "test__frame__logger_8cpp.html#af04b2d8d23aa56b46ca0635ae5a27a05", null ]
+    [ "TEST", "test__frame__logger_8cpp.html#af04b2d8d23aa56b46ca0635ae5a27a05", null ],
+    [ "TEST", "test__frame__logger_8cpp.html#a40ac7cd1a554d1ef4149e06e306a2000", null ]
 ];

@@ -27,10 +27,13 @@ var annotated_dup =
       [ "ImageDisplay", "classawviz__plugin_1_1ImageDisplay.html", "classawviz__plugin_1_1ImageDisplay" ],
       [ "LaneletDisplay", "classawviz__plugin_1_1LaneletDisplay.html", "classawviz__plugin_1_1LaneletDisplay" ],
       [ "LaneletLineStrips", "classawviz__plugin_1_1LaneletLineStrips.html", "classawviz__plugin_1_1LaneletLineStrips" ],
+      [ "Mesh", "structawviz__plugin_1_1Mesh.html", "structawviz__plugin_1_1Mesh" ],
       [ "NavSatFixDisplay", "classawviz__plugin_1_1NavSatFixDisplay.html", "classawviz__plugin_1_1NavSatFixDisplay" ],
       [ "ObjectShapes", "classawviz__plugin_1_1ObjectShapes.html", "classawviz__plugin_1_1ObjectShapes" ],
       [ "PointCloud2Display", "classawviz__plugin_1_1PointCloud2Display.html", "classawviz__plugin_1_1PointCloud2Display" ],
       [ "PredictedObjectsDisplay", "classawviz__plugin_1_1PredictedObjectsDisplay.html", "classawviz__plugin_1_1PredictedObjectsDisplay" ],
+      [ "RobotDescriptionDisplay", "classawviz__plugin_1_1RobotDescriptionDisplay.html", "classawviz__plugin_1_1RobotDescriptionDisplay" ],
+      [ "Texture", "structawviz__plugin_1_1Texture.html", "structawviz__plugin_1_1Texture" ],
       [ "TrackedObjectsDisplay", "classawviz__plugin_1_1TrackedObjectsDisplay.html", "classawviz__plugin_1_1TrackedObjectsDisplay" ],
       [ "TrajectoryDisplay", "classawviz__plugin_1_1TrajectoryDisplay.html", "classawviz__plugin_1_1TrajectoryDisplay" ]
     ] ],

@@ -1,7 +1,6 @@
 var searchData=
 [
-  ['timeline_5fname_0',['TIMELINE_NAME',['../classawviz__common_1_1RosTopicDisplay.html#a119465e661c65570366e5fdcc55e461f',1,'awviz_common::RosTopicDisplay::TIMELINE_NAME()'],['../namespaceawviz__common.html#ab6dc39125e13bf499645d9b2ca13379a',1,'awviz_common::TIMELINE_NAME()']]],
-  ['turbobytes_1',['TurboBytes',['../namespaceawviz__plugin.html#a2cf8df8ec51a8b578b906d239f809f41',1,'awviz_plugin']]],
-  ['type_2',['type',['../structawviz__common_1_1PluginInfo.html#a12b8bc4defde0b5e22f9c96c2afbfca7',1,'awviz_common::PluginInfo']]],
-  ['type_5fattribute_3',['TYPE_ATTRIBUTE',['../classawviz__common_1_1DisplayFactory.html#a583a0a53657293019eb8168413062a53',1,'awviz_common::DisplayFactory']]]
+  ['state_5f_0',['state_',['../classawviz__common_1_1Display.html#af6c0b90907b68b1b2d11250fda2c8269',1,'awviz_common::Display']]],
+  ['stream_5f_1',['stream_',['../classawviz__common_1_1Display.html#ac9433f0d3e4d925158c72a134b512735',1,'awviz_common::Display']]],
+  ['subscription_5f_2',['subscription_',['../classawviz__common_1_1RosTopicDisplay.html#a4064f8995bef6670db836a6fd48e21cd',1,'awviz_common::RosTopicDisplay']]]
 ];

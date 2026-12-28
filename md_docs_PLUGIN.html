@@ -256,16 +256,25 @@ Fixed Frame</h2>
 <ol type="1">
 <li>The root of the TF tree containing <code>map</code>.</li>
 <li>The root of the first TF tree if there is no <code>map</code>.</li>
-<li>The frame of the first data if there is no transform.</li>
+<li>The frame of the first data if there is no transform. Links of <code>robot_description</code> are used only if there is no other data.</li>
 </ol>
 <p>Data is not displayed in the 3D view while its frame is not connected to the fixed frame.</p>
 <h2><a class="anchor" id="autotoc_md24"></a>
 Images</h2>
 <p>Images are logged to their own topics together with the pinhole of the camera, which is the latest <code>CameraInfo</code> with the same frame ID. They are displayed only in the 2D view until <code>CameraInfo</code> is received, and the 3D view shows an error icon for them.</p>
-<h1><a class="anchor" id="autotoc_md25"></a>
+<h2><a class="anchor" id="autotoc_md25"></a>
+Robot Description</h2>
+<p>URDF is displayed if the name of the topic is <code>robot_description</code>, in any namespace. Visual geometries are logged to <code>&lt;topic&gt;/&lt;link&gt;/&lt;type&gt;_&lt;index&gt;</code>, e.g. <code>/robot_description/base_link/mesh_0</code>, in the frame of the link. If a mesh file has multiple textures, it is split into <code>mesh_0</code>, <code>mesh_0_1</code> and so on.</p>
+<ul>
+<li>The poses of links are received from TF, so that <code>robot_state_publisher</code> is needed.</li>
+<li>Meshes are loaded in the same way as RViz. <code>package://</code> is resolved on the machine running <code>awviz</code>, so that the package needs to be sourced there.</li>
+<li>The color of the material in URDF is used for the whole mesh if it is specified, otherwise colors and textures in the mesh file are used.</li>
+<li>Collision geometries, textures of materials in URDF and <code>frame_prefix</code> of <code>robot_state_publisher</code> are not supported.</li>
+</ul>
+<h1><a class="anchor" id="autotoc_md26"></a>
 ROS Message Support</h1>
 <p><code><a class="el" href="namespaceawviz__plugin.html">awviz_plugin</a></code> exports built-in display plugins. Even if there are ROS messages that are not supported by built-in plugins, we can define custom plugins.</p>
-<h2><a class="anchor" id="autotoc_md26"></a>
+<h2><a class="anchor" id="autotoc_md27"></a>
 ROS Built-in Messages</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -279,9 +288,11 @@ ROS Built-in Messages</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyLeft"></td><td class="markdownTableBodyLeft"><code>PointCloud2</code>   </td><td class="markdownTableBodyLeft"><code><a class="el" href="classawviz__plugin_1_1PointCloud2Display.html" title="Display plugin of sensor_msgs::msg::PointCloud2.">awviz_plugin::PointCloud2Display</a></code>    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft"></td><td class="markdownTableBodyLeft"><code>NavSatFix</code>   </td><td class="markdownTableBodyLeft"><code><a class="el" href="classawviz__plugin_1_1NavSatFixDisplay.html" title="Display plugin of sensor_msgs::msg::NavSatFix.">awviz_plugin::NavSatFixDisplay</a></code>   </td></tr>
+<td class="markdownTableBodyLeft"></td><td class="markdownTableBodyLeft"><code>NavSatFix</code>   </td><td class="markdownTableBodyLeft"><code><a class="el" href="classawviz__plugin_1_1NavSatFixDisplay.html" title="Display plugin of sensor_msgs::msg::NavSatFix.">awviz_plugin::NavSatFixDisplay</a></code>    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"><code>std_msgs</code>   </td><td class="markdownTableBodyLeft"><code>String</code> (URDF)   </td><td class="markdownTableBodyLeft"><code><a class="el" href="classawviz__plugin_1_1RobotDescriptionDisplay.html" title="A display plugin for URDF in std_msgs::msg::String, published as robot_description.">awviz_plugin::RobotDescriptionDisplay</a></code>   </td></tr>
 </table>
-<h2><a class="anchor" id="autotoc_md27"></a>
+<h2><a class="anchor" id="autotoc_md28"></a>
 Autoware Messages</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -297,16 +308,16 @@ Autoware Messages</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyLeft"><code>autoware_planning_msgs</code>   </td><td class="markdownTableBodyLeft"><code>Trajectory</code>   </td><td class="markdownTableBodyLeft"><code><a class="el" href="classawviz__plugin_1_1TrajectoryDisplay.html" title="A display plugin for autoware_planning_msgs::msg::Trajectory.">awviz_plugin::TrajectoryDisplay</a></code>   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md28"></a>
+<h1><a class="anchor" id="autotoc_md29"></a>
 Custom Plugin Definition</h1>
 <p><code>awviz</code> allows us to define custom display plugins powered by <code>pluginlib</code>. <br  />
  <code>pluginlib</code> is a C++ library for loading and unloading plugins from within a ROS package. Plugins are dynamically loadable classes that are loaded from a runtime library.</p>
-<h2><a class="anchor" id="autotoc_md29"></a>
+<h2><a class="anchor" id="autotoc_md30"></a>
 Example</h2>
 <p>As an example, let's create a plugin to display a custom ROS message <code>my_custom_msgs::msg::Foo</code> as below:</p>
 <div class="fragment"><div class="line">builtin_interfaces/Time stamp</div>
 <div class="line">float32 data</div>
-</div><!-- fragment --><h3><a class="anchor" id="autotoc_md30"></a>
+</div><!-- fragment --><h3><a class="anchor" id="autotoc_md31"></a>
 1. Package Configuration</h3>
 <p>Then create your ROS packages named <code>my_custom_plugin</code>. <br  />
  The package structure is as follows:</p>
@@ -319,7 +330,7 @@ Example</h2>
 <div class="line">├── plugin_description.xml</div>
 <div class="line">└── src</div>
 <div class="line">    └── foo_display.cpp</div>
-</div><!-- fragment --><h3><a class="anchor" id="autotoc_md31"></a>
+</div><!-- fragment --><h3><a class="anchor" id="autotoc_md32"></a>
 2. Plugin Implementation</h3>
 <p>Edit <code>include/my_custom_plugin/foo_display.hpp</code> and declare the inheritance of <code><a class="el" href="classawviz__common_1_1RosTopicDisplay.html" title="Inherited plugin class to display ROS topics.">awviz_common::RosTopicDisplay</a></code>:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#ifndef MY_CUSTOM_PLUGIN__FOO_DISPLAY_HPP_</span></div>
@@ -382,7 +393,7 @@ Example</h2>
 <div class="line">        <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(msg-&gt;point.z));</div>
 <div class="line">    stream_-&gt;log(entity_path.value(), rerun::Points3D(position));</div>
 <div class="line">}</div>
-</div><!-- fragment --><h3><a class="anchor" id="autotoc_md32"></a>
+</div><!-- fragment --><h3><a class="anchor" id="autotoc_md33"></a>
 3. Plugin Declaration XML</h3>
 <p>Edit <code>plugin_description.xml</code> with the following code:</p>
 <div class="fragment"><div class="line">&lt;<span class="keywordtype">library</span> <span class="keyword">path</span>=<span class="stringliteral">&quot;my_custom_plugin&quot;</span>&gt;</div>
@@ -401,10 +412,11 @@ Example</h2>
 <li><code>base_class_type</code>: The fully qualified base class type for the plugin. Use <code><a class="el" href="classawviz__common_1_1Display.html" title="Intermediate class for display items.">awviz_common::Display</a></code>.</li>
 <li><code>description</code>: A description of the plugin and what it does.</li>
 <li><code>message_type</code>: A ROS message type that the plugin displays. Now, that is <code>my_custom_msgs/msg/Foo</code>.</li>
+<li><code>topic_name</code>: (Optional) The plugin is used only for topics with this name in any namespace, and preferred to other plugins of the same message type. It is useful for general message types, e.g. <code>robot_description</code> of <code>std_msgs/msg/String</code>.</li>
 </ul>
 </li>
 </ul>
-<h3><a class="anchor" id="autotoc_md33"></a>
+<h3><a class="anchor" id="autotoc_md34"></a>
 4. CMake Plugin Declaration</h3>
 <p>Add the dependencies to <code>package.xml</code>:</p>
 <div class="fragment"><div class="line">&lt;<span class="keywordtype">buildtool_depend</span>&gt;<span class="keyword">ament_cmake_auto</span>&lt;/<span class="keywordtype">buildtool_depend</span>&gt;</div>
@@ -446,16 +458,16 @@ Example</h2>
 <div class="line">ament_export_targets(${PROJECT_NAME}Export)</div>
 <div class="line"> </div>
 <div class="line">ament_auto_package()</div>
-</div><!-- fragment --><h1><a class="anchor" id="autotoc_md34"></a>
+</div><!-- fragment --><h1><a class="anchor" id="autotoc_md35"></a>
 Migration from v0.1 to v0.2</h1>
-<h2><a class="anchor" id="autotoc_md35"></a>
+<h2><a class="anchor" id="autotoc_md36"></a>
 For Users</h2>
 <ul>
 <li>Install the Rerun viewer v0.47.0.</li>
 <li>Entity paths no longer contain the TF tree, e.g. <code>/map/base_link/sensing/points</code> is now <code>/sensing/points</code>. Update saved blueprints that refer to the old paths.</li>
 <li>Each image topic has its own 2D view, and <code>CameraInfo</code> without images is no longer drawn.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md36"></a>
+<h2><a class="anchor" id="autotoc_md37"></a>
 For Plugin Developers</h2>
 <p>Rebuild your plugins, and update them as below:</p>
 <table class="markdownTable">

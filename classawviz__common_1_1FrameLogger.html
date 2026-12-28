@@ -232,9 +232,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a632285c55eb671c4b1606ba7620366fc"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1FrameLogger.html#a632285c55eb671c4b1606ba7620366fc">log_transform</a> (const geometry_msgs::msg::TransformStamped &amp;transform, bool is_static)</td></tr>
 <tr class="memdesc:a632285c55eb671c4b1606ba7620366fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Log a transform between two frames.  <br /></td></tr>
 <tr class="separator:a632285c55eb671c4b1606ba7620366fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a58a8400f99ab4a4e55ab61cf02ba7606"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1FrameLogger.html#a58a8400f99ab4a4e55ab61cf02ba7606">log_frame</a> (const std::string &amp;entity_path, const std::string &amp;frame_id)</td></tr>
-<tr class="memdesc:a58a8400f99ab4a4e55ab61cf02ba7606"><td class="mdescLeft">&#160;</td><td class="mdescRight">Specify the frame of the data logged to the entity.  <br /></td></tr>
-<tr class="separator:a58a8400f99ab4a4e55ab61cf02ba7606"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2692a25d5243c61207ac0ad5679369eb"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1FrameLogger.html#a2692a25d5243c61207ac0ad5679369eb">log_frame</a> (const std::string &amp;entity_path, const std::string &amp;frame_id, bool is_static=false)</td></tr>
+<tr class="memdesc:a2692a25d5243c61207ac0ad5679369eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Specify the frame of the data logged to the entity.  <br /></td></tr>
+<tr class="separator:a2692a25d5243c61207ac0ad5679369eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1570bbb2e0502032c179628f9f6a0963"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1FrameLogger.html#a1570bbb2e0502032c179628f9f6a0963">log_image_frame</a> (const std::string &amp;entity_path, const std::string &amp;camera_frame)</td></tr>
 <tr class="memdesc:a1570bbb2e0502032c179628f9f6a0963"><td class="mdescLeft">&#160;</td><td class="mdescRight">Specify the frame of the image logged to the entity.  <br /></td></tr>
 <tr class="separator:a1570bbb2e0502032c179628f9f6a0963"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -314,8 +314,8 @@ Static Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a58a8400f99ab4a4e55ab61cf02ba7606" name="a58a8400f99ab4a4e55ab61cf02ba7606"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a58a8400f99ab4a4e55ab61cf02ba7606">&#9670;&#160;</a></span>log_frame()</h2>
+<a id="a2692a25d5243c61207ac0ad5679369eb" name="a2692a25d5243c61207ac0ad5679369eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2692a25d5243c61207ac0ad5679369eb">&#9670;&#160;</a></span>log_frame()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -330,7 +330,13 @@ Static Public Member Functions</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">const std::string &amp;&#160;</td>
-          <td class="paramname"><em>frame_id</em>&#160;</td>
+          <td class="paramname"><em>frame_id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>is_static</em> = <code>false</code>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -345,6 +351,7 @@ Static Public Member Functions</h2></td></tr>
   <table class="params">
     <tr><td class="paramname">entity_path</td><td>Entity path of the data. </td></tr>
     <tr><td class="paramname">frame_id</td><td>Frame ID of the data. </td></tr>
+    <tr><td class="paramname">is_static</td><td>Indicate whether the data is static, i.e. logged by <code>log_static()</code>. </td></tr>
   </table>
   </dd>
 </dl>

@@ -239,9 +239,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a84429d19460fdaa598e4345fbed4b7af"><td class="memItemLeft" align="right" valign="top">virtual std::shared_ptr&lt; <a class="el" href="classawviz__common_1_1Display.html">Display</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1IDisplaySpawner.html#a84429d19460fdaa598e4345fbed4b7af">spawn</a> (const std::string &amp;topic, const std::string &amp;topic_type)=0</td></tr>
 <tr class="memdesc:a84429d19460fdaa598e4345fbed4b7af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Spawn a display instance for the given topic and message type.  <br /></td></tr>
 <tr class="separator:a84429d19460fdaa598e4345fbed4b7af"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a591aafb0e6bb54fdf49f16c555f3d1a4"><td class="memItemLeft" align="right" valign="top">virtual std::optional&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1IDisplaySpawner.html#a591aafb0e6bb54fdf49f16c555f3d1a4">resolve_lookup_name</a> (const std::string &amp;topic_type) const =0</td></tr>
-<tr class="memdesc:a591aafb0e6bb54fdf49f16c555f3d1a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolve a plugin lookup name for the given message type.  <br /></td></tr>
-<tr class="separator:a591aafb0e6bb54fdf49f16c555f3d1a4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad0a6b3ae591bb5b87721412fc3b8b3e0"><td class="memItemLeft" align="right" valign="top">virtual std::optional&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1IDisplaySpawner.html#ad0a6b3ae591bb5b87721412fc3b8b3e0">resolve_lookup_name</a> (const std::string &amp;topic, const std::string &amp;topic_type) const =0</td></tr>
+<tr class="memdesc:ad0a6b3ae591bb5b87721412fc3b8b3e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolve a plugin lookup name for the given topic and message type.  <br /></td></tr>
+<tr class="separator:ad0a6b3ae591bb5b87721412fc3b8b3e0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Interface for creating display instances from topic metadata. </p>
@@ -272,8 +272,8 @@ Public Member Functions</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
-<a id="a591aafb0e6bb54fdf49f16c555f3d1a4" name="a591aafb0e6bb54fdf49f16c555f3d1a4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a591aafb0e6bb54fdf49f16c555f3d1a4">&#9670;&#160;</a></span>resolve_lookup_name()</h2>
+<a id="ad0a6b3ae591bb5b87721412fc3b8b3e0" name="ad0a6b3ae591bb5b87721412fc3b8b3e0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad0a6b3ae591bb5b87721412fc3b8b3e0">&#9670;&#160;</a></span>resolve_lookup_name()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -285,8 +285,18 @@ Public Member Functions</h2></td></tr>
           <td class="memname">virtual std::optional&lt; std::string &gt; awviz_common::IDisplaySpawner::resolve_lookup_name </td>
           <td>(</td>
           <td class="paramtype">const std::string &amp;&#160;</td>
-          <td class="paramname"><em>topic_type</em></td><td>)</td>
-          <td> const</td>
+          <td class="paramname"><em>topic</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>topic_type</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
         </tr>
       </table>
   </td>
@@ -296,16 +306,17 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Resolve a plugin lookup name for the given message type. </p>
+<p>Resolve a plugin lookup name for the given topic and message type. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
+    <tr><td class="paramname">topic</td><td>Topic name. </td></tr>
     <tr><td class="paramname">topic_type</td><td>ROS message type name. </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Lookup name if a plugin is registered, otherwise std::nullopt. </dd></dl>
 
-<p>Implemented in <a class="el" href="classawviz__common_1_1DisplaySpawner.html#a97f2bc85baedac1ec34b710ff8761623">awviz_common::DisplaySpawner</a>.</p>
+<p>Implemented in <a class="el" href="classawviz__common_1_1DisplaySpawner.html#a2dd20fa485092de70550a714e7c8aa72">awviz_common::DisplaySpawner</a>.</p>
 
 </div>
 </div>

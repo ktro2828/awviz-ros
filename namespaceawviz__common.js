@@ -3,7 +3,7 @@ var namespaceawviz__common =
     [ "anonymous_namespace{frame_logger.cpp}", "namespaceawviz__common_1_1anonymous__namespace_02frame__logger_8cpp_03.html", [
       [ "is_valid", "namespaceawviz__common_1_1anonymous__namespace_02frame__logger_8cpp_03.html#ab6b742c645311d4c73c1471f829c2d1c", null ],
       [ "transform_entity", "namespaceawviz__common_1_1anonymous__namespace_02frame__logger_8cpp_03.html#a5369da6a912bda33e60f3d4248d68a0b", null ],
-      [ "DISCONNECTED_FRAME", "namespaceawviz__common_1_1anonymous__namespace_02frame__logger_8cpp_03.html#ac2fa9464e8c23f2411f3a88213fd7d30", null ],
+      [ "ORIGIN_ENTITY", "namespaceawviz__common_1_1anonymous__namespace_02frame__logger_8cpp_03.html#a874ecbbc374bbb28c9cb605cd9187716", null ],
       [ "ORIGIN_FRAME", "namespaceawviz__common_1_1anonymous__namespace_02frame__logger_8cpp_03.html#ae77aadb5cda1b11dce1f00f93e9ca83e", null ],
       [ "QUATERNION_TOLERANCE", "namespaceawviz__common_1_1anonymous__namespace_02frame__logger_8cpp_03.html#aed138b7dc115c76de61cff8ca30a835a", null ]
     ] ],

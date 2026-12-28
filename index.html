@@ -224,19 +224,15 @@ AWViz viewer sample</div></div>
 Build &amp; Run</h1>
 <p>There are two ways to set up the environment:</p>
 <ul>
-<li>With pixi: installs everything including ROS 2 and the Rerun viewer into the repository. No ROS 2 installation is needed.</li>
-<li>With rosdep: uses ROS 2 installed on your system.</li>
+<li>With pixi: installs everything including ROS 2 Jazzy and the Rerun viewer into the repository. No ROS 2 installation is needed.</li>
+<li>With rosdep: uses ROS 2 Humble or Jazzy installed on your system.</li>
 </ul>
 <p>First of all, download the repository.</p>
 <div class="fragment"><div class="line">git clone https://github.com/ktro2828/awviz-ros.git &amp;&amp; cd awviz-ros</div>
 </div><!-- fragment --><h2><a class="anchor" id="autotoc_md12"></a>
 With pixi</h2>
 <p>Install <a href="https://pixi.sh/latest/installation/">pixi</a>, and run the following command. It installs the dependencies, builds the packages, and runs <code>awviz</code>.</p>
-<div class="fragment"><div class="line"># ROS 2 Jazzy</div>
-<div class="line">pixi run awviz</div>
-<div class="line"> </div>
-<div class="line"># ROS 2 Humble</div>
-<div class="line">pixi run -e humble awviz</div>
+<div class="fragment"><div class="line">pixi run awviz</div>
 </div><!-- fragment --><p>Options of <code>awviz</code> can be added at the end, e.g. <code>pixi run awviz -h</code>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -252,7 +248,7 @@ With pixi</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyLeft"><code>pixi shell</code>   </td><td class="markdownTableBodyLeft">Open a shell with ROS 2   </td></tr>
 </table>
-<p>The packages are installed into <code>install/default</code> for Jazzy and <code>install/humble</code> for Humble. To use them in <code>pixi shell</code>, run <code>source install/default/setup.bash</code>.</p>
+<p>The packages are installed into <code>install/pixi</code>. To use them in <code>pixi shell</code>, run <code>source install/pixi/setup.bash</code>.</p>
 <h2><a class="anchor" id="autotoc_md13"></a>
 With rosdep</h2>
 <p>The following are required:</p>

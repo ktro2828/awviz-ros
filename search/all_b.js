@@ -1,13 +1,17 @@
 var searchData=
 [
-  ['name_0',['name',['../structawviz__common_1_1PluginInfo.html#ace8126b8c47bfc6ccdbaf3785ed10f76',1,'awviz_common::PluginInfo']]],
-  ['name_5fattribute_1',['NAME_ATTRIBUTE',['../classawviz__common_1_1DisplayFactory.html#ac13e639ce336f0cb361ff5405f99d5e5',1,'awviz_common::DisplayFactory']]],
-  ['navsatfix_5fdisplay_2ecpp_2',['navsatfix_display.cpp',['../navsatfix__display_8cpp.html',1,'']]],
-  ['navsatfix_5fdisplay_2ehpp_3',['navsatfix_display.hpp',['../navsatfix__display_8hpp.html',1,'']]],
-  ['navsatfixdisplay_4',['NavSatFixDisplay',['../classawviz__plugin_1_1NavSatFixDisplay.html',1,'awviz_plugin::NavSatFixDisplay'],['../classawviz__plugin_1_1NavSatFixDisplay.html#ac0577c47f49a13ac71472f41fa01fc8a',1,'awviz_plugin::NavSatFixDisplay::NavSatFixDisplay()']]],
-  ['node_5f_5',['node_',['../classawviz__common_1_1Display.html#a8c2f6069bdb554a2df1df9c395fb2823',1,'awviz_common::Display']]],
-  ['normalize_6',['normalize',['../classawviz__common_1_1FrameLogger.html#a3ab6bea77324bc6099f0a8164df5d63e',1,'awviz_common::FrameLogger']]],
-  ['normals_7',['normals',['../structawviz__plugin_1_1Mesh.html#aea8bd401b8f8ff6bddb07026076d4d30',1,'awviz_plugin::Mesh']]],
-  ['num_5flogged_8',['num_logged',['../classanonymous__namespace_02test__display_8cpp_03_1_1ThrowingDisplay.html#ac43d0e24369668b72332fa766d039e6b',1,'anonymous_namespace{test_display.cpp}::ThrowingDisplay']]],
-  ['num_5freceived_9',['num_received',['../classanonymous__namespace_02test__display_8cpp_03_1_1ThrowingDisplay.html#a43e1a66045ee9ba4edc1618fb9f458f7',1,'anonymous_namespace{test_display.cpp}::ThrowingDisplay']]]
+  ['main_0',['main',['../test__traffic__lights_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627',1,'main(int argc, char **argv):&#160;test_traffic_lights.cpp'],['../test__plugin__description_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627',1,'main(int argc, char **argv):&#160;test_plugin_description.cpp'],['../test__frame__logger_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627',1,'main(int argc, char **argv):&#160;test_frame_logger.cpp'],['../test__display_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627',1,'main(int argc, char **argv):&#160;test_display.cpp'],['../main_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627',1,'main(int argc, char **argv):&#160;main.cpp']]],
+  ['main_2ecpp_1',['main.cpp',['../main_8cpp.html',1,'']]],
+  ['main_2emd_2',['MAIN.md',['../MAIN_8md.html',1,'']]],
+  ['make_5felement_3',['make_element',['../namespaceanonymous__namespace_02test__traffic__lights_8cpp_03.html#a98bb4e1292a7a357d2025fdd3f75bbf8',1,'anonymous_namespace{test_traffic_lights.cpp}']]],
+  ['make_5flogger_4',['make_logger',['../namespaceanonymous__namespace_02test__frame__logger_8cpp_03.html#ae0a3bdd3028c870342f8b35308babfcf',1,'anonymous_namespace{test_frame_logger.cpp}']]],
+  ['make_5fmap_5',['make_map',['../namespaceanonymous__namespace_02test__traffic__lights_8cpp_03.html#ad3f782efb9d5772cab99a40cd144f088',1,'anonymous_namespace{test_traffic_lights.cpp}']]],
+  ['make_5ftransform_6',['make_transform',['../test__utility_8hpp.html#a20d961eafd30986495e31ce00b35597f',1,'test_utility.hpp']]],
+  ['map_5fframe_7',['MAP_FRAME',['../namespaceawviz__common.html#a27f8f0c7541de3336de9d5ca6db58a60',1,'awviz_common']]],
+  ['max_5flens_5fratio_8',['MAX_LENS_RATIO',['../namespaceawviz__plugin_1_1anonymous__namespace_02traffic__light__mesh_8cpp_03.html#a892db40e631e390b81166ba829aeca3e',1,'awviz_plugin::anonymous_namespace{traffic_light_mesh.cpp}']]],
+  ['mesh_9',['Mesh',['../structawviz__plugin_1_1Mesh.html',1,'awviz_plugin']]],
+  ['mesh_2ecpp_10',['mesh.cpp',['../mesh_8cpp.html',1,'']]],
+  ['mesh_2ehpp_11',['mesh.hpp',['../mesh_8hpp.html',1,'']]],
+  ['message_5ftype_5ftag_12',['MESSAGE_TYPE_TAG',['../classawviz__common_1_1DisplayFactory.html#ad8cac44b8d903c357ac2b93075387faa',1,'awviz_common::DisplayFactory']]],
+  ['min_5flength_13',['MIN_LENGTH',['../namespaceawviz__plugin_1_1anonymous__namespace_02traffic__light__map_8cpp_03.html#ae53250439afbdd1b831fd6ff84803b8f',1,'awviz_plugin::anonymous_namespace{traffic_light_map.cpp}']]]
 ];

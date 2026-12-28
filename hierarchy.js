@@ -6,6 +6,9 @@ var hierarchy =
       [ "awviz_common::RosTopicDisplay< rcl_interfaces::msg::Log >", "classawviz__common_1_1RosTopicDisplay.html", [
         [ "anonymous_namespace{test_display.cpp}::ThrowingDisplay", "classanonymous__namespace_02test__display_8cpp_03_1_1ThrowingDisplay.html", null ]
       ] ],
+      [ "awviz_common::RosTopicDisplay< MsgT >", "classawviz__common_1_1RosTopicDisplay.html", [
+        [ "awviz_plugin::BaseTrafficLightsDisplay< MsgT >", "classawviz__plugin_1_1BaseTrafficLightsDisplay.html", null ]
+      ] ],
       [ "awviz_common::RosTopicDisplay< sensor_msgs::msg::CameraInfo >", "classawviz__common_1_1RosTopicDisplay.html", [
         [ "awviz_plugin::CameraInfoDisplay", "classawviz__plugin_1_1CameraInfoDisplay.html", null ]
       ] ],
@@ -36,12 +39,24 @@ var hierarchy =
       [ "awviz_common::RosTopicDisplay< autoware_perception_msgs::msg::TrackedObjects >", "classawviz__common_1_1RosTopicDisplay.html", [
         [ "awviz_plugin::TrackedObjectsDisplay", "classawviz__plugin_1_1TrackedObjectsDisplay.html", null ]
       ] ],
+      [ "awviz_common::RosTopicDisplay< autoware_perception_msgs::msg::TrafficLightGroupArray >", "classawviz__common_1_1RosTopicDisplay.html", null ],
+      [ "awviz_common::RosTopicDisplay< autoware_perception_msgs::msg::TrafficSignalArray >", "classawviz__common_1_1RosTopicDisplay.html", null ],
       [ "awviz_common::RosTopicDisplay< autoware_planning_msgs::msg::Trajectory >", "classawviz__common_1_1RosTopicDisplay.html", [
         [ "awviz_plugin::TrajectoryDisplay", "classawviz__plugin_1_1TrajectoryDisplay.html", null ]
       ] ],
-      [ "awviz_common::RosTopicDisplay< MsgType >", "classawviz__common_1_1RosTopicDisplay.html", null ]
+      [ "awviz_common::RosTopicDisplay< MsgType >", "classawviz__common_1_1RosTopicDisplay.html", [
+        [ "awviz_plugin::BaseTrafficLightsDisplay< autoware_perception_msgs::msg::TrafficLightGroupArray >", "classawviz__plugin_1_1BaseTrafficLightsDisplay.html", [
+          [ "awviz_plugin::TrafficLightGroupArrayDisplay", "classawviz__plugin_1_1TrafficLightGroupArrayDisplay.html", null ]
+        ] ],
+        [ "awviz_plugin::BaseTrafficLightsDisplay< autoware_perception_msgs::msg::TrafficSignalArray >", "classawviz__plugin_1_1BaseTrafficLightsDisplay.html", [
+          [ "awviz_plugin::TrafficSignalArrayDisplay", "classawviz__plugin_1_1TrafficSignalArrayDisplay.html", null ]
+        ] ]
+      ] ]
     ] ],
     [ "awviz_common::DisplayRegistry", "classawviz__common_1_1DisplayRegistry.html", null ],
+    [ "DisplayT", null, [
+      [ "TestDisplay< DisplayT >", "structTestDisplay.html", null ]
+    ] ],
     [ "awviz_common::FrameLogger", "classawviz__common_1_1FrameLogger.html", null ],
     [ "awviz_common::IDisplaySpawner", "classawviz__common_1_1IDisplaySpawner.html", [
       [ "awviz_common::DisplaySpawner", "classawviz__common_1_1DisplaySpawner.html", null ]
@@ -50,6 +65,7 @@ var hierarchy =
       [ "awviz_common::TopicScanner", "classawviz__common_1_1TopicScanner.html", null ]
     ] ],
     [ "awviz_plugin::LaneletLineStrips", "classawviz__plugin_1_1LaneletLineStrips.html", null ],
+    [ "awviz_plugin::LightBulb", "structawviz__plugin_1_1LightBulb.html", null ],
     [ "awviz_plugin::Mesh", "structawviz__plugin_1_1Mesh.html", null ],
     [ "awviz_plugin::ObjectShapes", "classawviz__plugin_1_1ObjectShapes.html", null ],
     [ "awviz_common::PluginFactory< T >", "classawviz__common_1_1PluginFactory.html", null ],
@@ -59,6 +75,12 @@ var hierarchy =
     [ "awviz_common::PluginInfo", "structawviz__common_1_1PluginInfo.html", null ],
     [ "awviz_common::RosTopicProperty", "classawviz__common_1_1RosTopicProperty.html", null ],
     [ "awviz_plugin::Texture", "structawviz__plugin_1_1Texture.html", null ],
+    [ "awviz_plugin::TrafficLight", "structawviz__plugin_1_1TrafficLight.html", null ],
+    [ "awviz_plugin::TrafficLightLamp", "structawviz__plugin_1_1TrafficLightLamp.html", null ],
+    [ "awviz_plugin::TrafficLightMap", "structawviz__plugin_1_1TrafficLightMap.html", null ],
+    [ "awviz_plugin::TrafficLightMesh", "classawviz__plugin_1_1TrafficLightMesh.html", null ],
+    [ "awviz_plugin::TrafficLightShapes", "classawviz__plugin_1_1TrafficLightShapes.html", null ],
+    [ "awviz_plugin::TrafficLightSignal", "structawviz__plugin_1_1TrafficLightSignal.html", null ],
     [ "awviz_common::TransformationManager", "classawviz__common_1_1TransformationManager.html", null ],
     [ "awviz_common::ViewerApp", "classawviz__common_1_1ViewerApp.html", null ],
     [ "awviz_common::VisualizationManager", "classawviz__common_1_1VisualizationManager.html", null ]

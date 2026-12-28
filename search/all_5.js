@@ -1,11 +1,12 @@
 var searchData=
 [
-  ['geometry_5fname_0',['geometry_name',['../namespaceawviz__plugin_1_1anonymous__namespace_02robot__description__display_8cpp_03.html#aa91c612d1eea02023216f0a66ec46114',1,'awviz_plugin::anonymous_namespace{robot_description_display.cpp}']]],
-  ['get_1',['get',['../classawviz__common_1_1DisplayRegistry.html#a5ff8cb0712de8ff0804aec49f8acf584',1,'awviz_common::DisplayRegistry']]],
-  ['get_5fclass_5flookup_5fname_2',['get_class_lookup_name',['../classawviz__common_1_1DisplayFactory.html#aa2b015ec5bd99edc63683d531d1ae3c0',1,'awviz_common::DisplayFactory']]],
-  ['get_5fdeclared_5fclasses_3',['get_declared_classes',['../classawviz__common_1_1PluginFactory.html#a3651da797b44cfbd5599425c4b7064fe',1,'awviz_common::PluginFactory']]],
-  ['get_5fmessage_5ftypes_4',['get_message_types',['../classawviz__common_1_1DisplayFactory.html#a3a7253e666134a13621a5162ea328b58',1,'awviz_common::DisplayFactory']]],
-  ['get_5fplugin_5finfo_5',['get_plugin_info',['../classawviz__common_1_1PluginFactory.html#a792e69ef53a09ebbe7544d70b4ec525e',1,'awviz_common::PluginFactory']]],
-  ['get_5fplugin_5fmanifest_5fpath_6',['get_plugin_manifest_path',['../classawviz__common_1_1PluginFactory.html#af47e4727edd944ed51b6ebd80cae5292',1,'awviz_common::PluginFactory']]],
-  ['getting_20started_7',['Getting Started',['../index.html',1,'']]]
+  ['fit_5fhousing_0',['fit_housing',['../namespaceawviz__plugin_1_1anonymous__namespace_02traffic__light__map_8cpp_03.html#a7f04d866791b79b649a4637c22027403',1,'awviz_plugin::anonymous_namespace{traffic_light_map.cpp}']]],
+  ['fixed_5fframe_1',['fixed_frame',['../classawviz__common_1_1FrameLogger.html#a01cb9beb78fbd812cb70e3aa4217eb92',1,'awviz_common::FrameLogger']]],
+  ['frame_5fid_2',['frame_id',['../structawviz__plugin_1_1TrafficLightMap.html#ab1562563d506498e1bdc6fa9b917ff03',1,'awviz_plugin::TrafficLightMap']]],
+  ['frame_5flogger_3',['frame_logger',['../classawviz__common_1_1TransformationManager.html#a7eeab94313fee72f0579557a327d38f8',1,'awviz_common::TransformationManager']]],
+  ['frame_5flogger_2ecpp_4',['frame_logger.cpp',['../frame__logger_8cpp.html',1,'']]],
+  ['frame_5flogger_2ehpp_5',['frame_logger.hpp',['../frame__logger_8hpp.html',1,'']]],
+  ['frame_5flogger_5f_6',['frame_logger_',['../classawviz__common_1_1Display.html#aae0d77091033ba6f8316d301c5fb0814',1,'awviz_common::Display']]],
+  ['framelogger_7',['FrameLogger',['../classawviz__common_1_1FrameLogger.html',1,'awviz_common::FrameLogger'],['../classawviz__common_1_1FrameLogger.html#aa4770c225f447e4c6329f7db2f7802e3',1,'awviz_common::FrameLogger::FrameLogger()']]],
+  ['front_8',['front',['../structawviz__plugin_1_1TrafficLight.html#a881431dadcbb9c2fa2eacb710614a9bd',1,'awviz_plugin::TrafficLight']]]
 ];

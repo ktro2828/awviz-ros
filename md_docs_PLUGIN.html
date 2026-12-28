@@ -271,10 +271,21 @@ Robot Description</h2>
 <li>The color of the material in URDF is used for the whole mesh if it is specified, otherwise colors and textures in the mesh file are used.</li>
 <li>Collision geometries, textures of materials in URDF and <code>frame_prefix</code> of <code>robot_state_publisher</code> are not supported.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md26"></a>
+<h2><a class="anchor" id="autotoc_md26"></a>
+Traffic Lights</h2>
+<p><code>TrafficLightGroupArray</code> and <code>TrafficSignalArray</code> have only the IDs of traffic lights, so that their positions are taken from the vector map.</p>
+<ul>
+<li>Signals are not displayed until <code>LaneletMapBin</code> is received. The latest map is used if there are multiple maps.</li>
+<li>Traffic lights look like Japanese ones. Lit lamps are bright, and arrows are displayed only while they are lit. All lamps are unlit if the signal is unknown.</li>
+<li>Only traffic lights in the latest message are displayed. If the map doesn't have the lamp for the signal, it is added below the housing.</li>
+<li>Traffic lights of crosswalks are displayed as ones for pedestrians, and always face the crosswalk.</li>
+<li>The bottom edge of the other traffic lights in the map must be from the left to the right seen from its front.</li>
+<li><code>TrafficSignalArray</code> is deprecated in <code>autoware_perception_msgs</code>, and Autoware publishes <code>TrafficLightGroupArray</code>.</li>
+</ul>
+<h1><a class="anchor" id="autotoc_md27"></a>
 ROS Message Support</h1>
 <p><code><a class="el" href="namespaceawviz__plugin.html">awviz_plugin</a></code> exports built-in display plugins. Even if there are ROS messages that are not supported by built-in plugins, we can define custom plugins.</p>
-<h2><a class="anchor" id="autotoc_md27"></a>
+<h2><a class="anchor" id="autotoc_md28"></a>
 ROS Built-in Messages</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -292,7 +303,7 @@ ROS Built-in Messages</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyLeft"><code>std_msgs</code>   </td><td class="markdownTableBodyLeft"><code>String</code> (URDF)   </td><td class="markdownTableBodyLeft"><code><a class="el" href="classawviz__plugin_1_1RobotDescriptionDisplay.html" title="A display plugin for URDF in std_msgs::msg::String, published as robot_description.">awviz_plugin::RobotDescriptionDisplay</a></code>   </td></tr>
 </table>
-<h2><a class="anchor" id="autotoc_md28"></a>
+<h2><a class="anchor" id="autotoc_md29"></a>
 Autoware Messages</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -306,18 +317,22 @@ Autoware Messages</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyLeft"></td><td class="markdownTableBodyLeft"><code>PredictedObjects</code>   </td><td class="markdownTableBodyLeft"><code><a class="el" href="classawviz__plugin_1_1PredictedObjectsDisplay.html" title="Display plugin of autoware_perception_msgs::msg::PredictedObjects.">awviz_plugin::PredictedObjectsDisplay</a></code>    </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"></td><td class="markdownTableBodyLeft"><code>TrafficLightGroupArray</code>   </td><td class="markdownTableBodyLeft"><code><a class="el" href="classawviz__plugin_1_1TrafficLightGroupArrayDisplay.html" title="A display plugin for autoware_perception_msgs::msg::TrafficLightGroupArray.">awviz_plugin::TrafficLightGroupArrayDisplay</a></code>    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"></td><td class="markdownTableBodyLeft"><code>TrafficSignalArray</code>   </td><td class="markdownTableBodyLeft"><code><a class="el" href="classawviz__plugin_1_1TrafficSignalArrayDisplay.html" title="A display plugin for autoware_perception_msgs::msg::TrafficSignalArray.">awviz_plugin::TrafficSignalArrayDisplay</a></code>    </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyLeft"><code>autoware_planning_msgs</code>   </td><td class="markdownTableBodyLeft"><code>Trajectory</code>   </td><td class="markdownTableBodyLeft"><code><a class="el" href="classawviz__plugin_1_1TrajectoryDisplay.html" title="A display plugin for autoware_planning_msgs::msg::Trajectory.">awviz_plugin::TrajectoryDisplay</a></code>   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md29"></a>
+<h1><a class="anchor" id="autotoc_md30"></a>
 Custom Plugin Definition</h1>
 <p><code>awviz</code> allows us to define custom display plugins powered by <code>pluginlib</code>. <br  />
  <code>pluginlib</code> is a C++ library for loading and unloading plugins from within a ROS package. Plugins are dynamically loadable classes that are loaded from a runtime library.</p>
-<h2><a class="anchor" id="autotoc_md30"></a>
+<h2><a class="anchor" id="autotoc_md31"></a>
 Example</h2>
 <p>As an example, let's create a plugin to display a custom ROS message <code>my_custom_msgs::msg::Foo</code> as below:</p>
 <div class="fragment"><div class="line">builtin_interfaces/Time stamp</div>
 <div class="line">float32 data</div>
-</div><!-- fragment --><h3><a class="anchor" id="autotoc_md31"></a>
+</div><!-- fragment --><h3><a class="anchor" id="autotoc_md32"></a>
 1. Package Configuration</h3>
 <p>Then create your ROS packages named <code>my_custom_plugin</code>. <br  />
  The package structure is as follows:</p>
@@ -330,7 +345,7 @@ Example</h2>
 <div class="line">├── plugin_description.xml</div>
 <div class="line">└── src</div>
 <div class="line">    └── foo_display.cpp</div>
-</div><!-- fragment --><h3><a class="anchor" id="autotoc_md32"></a>
+</div><!-- fragment --><h3><a class="anchor" id="autotoc_md33"></a>
 2. Plugin Implementation</h3>
 <p>Edit <code>include/my_custom_plugin/foo_display.hpp</code> and declare the inheritance of <code><a class="el" href="classawviz__common_1_1RosTopicDisplay.html" title="Inherited plugin class to display ROS topics.">awviz_common::RosTopicDisplay</a></code>:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#ifndef MY_CUSTOM_PLUGIN__FOO_DISPLAY_HPP_</span></div>
@@ -393,7 +408,7 @@ Example</h2>
 <div class="line">        <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(msg-&gt;point.z));</div>
 <div class="line">    stream_-&gt;log(entity_path.value(), rerun::Points3D(position));</div>
 <div class="line">}</div>
-</div><!-- fragment --><h3><a class="anchor" id="autotoc_md33"></a>
+</div><!-- fragment --><h3><a class="anchor" id="autotoc_md34"></a>
 3. Plugin Declaration XML</h3>
 <p>Edit <code>plugin_description.xml</code> with the following code:</p>
 <div class="fragment"><div class="line">&lt;<span class="keywordtype">library</span> <span class="keyword">path</span>=<span class="stringliteral">&quot;my_custom_plugin&quot;</span>&gt;</div>
@@ -416,7 +431,7 @@ Example</h2>
 </ul>
 </li>
 </ul>
-<h3><a class="anchor" id="autotoc_md34"></a>
+<h3><a class="anchor" id="autotoc_md35"></a>
 4. CMake Plugin Declaration</h3>
 <p>Add the dependencies to <code>package.xml</code>:</p>
 <div class="fragment"><div class="line">&lt;<span class="keywordtype">buildtool_depend</span>&gt;<span class="keyword">ament_cmake_auto</span>&lt;/<span class="keywordtype">buildtool_depend</span>&gt;</div>
@@ -458,16 +473,16 @@ Example</h2>
 <div class="line">ament_export_targets(${PROJECT_NAME}Export)</div>
 <div class="line"> </div>
 <div class="line">ament_auto_package()</div>
-</div><!-- fragment --><h1><a class="anchor" id="autotoc_md35"></a>
+</div><!-- fragment --><h1><a class="anchor" id="autotoc_md36"></a>
 Migration from v0.1 to v0.2</h1>
-<h2><a class="anchor" id="autotoc_md36"></a>
+<h2><a class="anchor" id="autotoc_md37"></a>
 For Users</h2>
 <ul>
 <li>Install the Rerun viewer v0.47.0.</li>
 <li>Entity paths no longer contain the TF tree, e.g. <code>/map/base_link/sensing/points</code> is now <code>/sensing/points</code>. Update saved blueprints that refer to the old paths.</li>
 <li>Each image topic has its own 2D view, and <code>CameraInfo</code> without images is no longer drawn.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md37"></a>
+<h2><a class="anchor" id="autotoc_md38"></a>
 For Plugin Developers</h2>
 <p>Rebuild your plugins, and update them as below:</p>
 <table class="markdownTable">

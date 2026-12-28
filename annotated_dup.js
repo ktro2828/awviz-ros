@@ -21,12 +21,14 @@ var annotated_dup =
       [ "VisualizationManager", "classawviz__common_1_1VisualizationManager.html", "classawviz__common_1_1VisualizationManager" ]
     ] ],
     [ "awviz_plugin", "namespaceawviz__plugin.html", [
+      [ "BaseTrafficLightsDisplay", "classawviz__plugin_1_1BaseTrafficLightsDisplay.html", "classawviz__plugin_1_1BaseTrafficLightsDisplay" ],
       [ "CameraInfoDisplay", "classawviz__plugin_1_1CameraInfoDisplay.html", "classawviz__plugin_1_1CameraInfoDisplay" ],
       [ "CompressedImageDisplay", "classawviz__plugin_1_1CompressedImageDisplay.html", "classawviz__plugin_1_1CompressedImageDisplay" ],
       [ "DetectedObjectsDisplay", "classawviz__plugin_1_1DetectedObjectsDisplay.html", "classawviz__plugin_1_1DetectedObjectsDisplay" ],
       [ "ImageDisplay", "classawviz__plugin_1_1ImageDisplay.html", "classawviz__plugin_1_1ImageDisplay" ],
       [ "LaneletDisplay", "classawviz__plugin_1_1LaneletDisplay.html", "classawviz__plugin_1_1LaneletDisplay" ],
       [ "LaneletLineStrips", "classawviz__plugin_1_1LaneletLineStrips.html", "classawviz__plugin_1_1LaneletLineStrips" ],
+      [ "LightBulb", "structawviz__plugin_1_1LightBulb.html", "structawviz__plugin_1_1LightBulb" ],
       [ "Mesh", "structawviz__plugin_1_1Mesh.html", "structawviz__plugin_1_1Mesh" ],
       [ "NavSatFixDisplay", "classawviz__plugin_1_1NavSatFixDisplay.html", "classawviz__plugin_1_1NavSatFixDisplay" ],
       [ "ObjectShapes", "classawviz__plugin_1_1ObjectShapes.html", "classawviz__plugin_1_1ObjectShapes" ],
@@ -35,10 +37,19 @@ var annotated_dup =
       [ "RobotDescriptionDisplay", "classawviz__plugin_1_1RobotDescriptionDisplay.html", "classawviz__plugin_1_1RobotDescriptionDisplay" ],
       [ "Texture", "structawviz__plugin_1_1Texture.html", "structawviz__plugin_1_1Texture" ],
       [ "TrackedObjectsDisplay", "classawviz__plugin_1_1TrackedObjectsDisplay.html", "classawviz__plugin_1_1TrackedObjectsDisplay" ],
+      [ "TrafficLight", "structawviz__plugin_1_1TrafficLight.html", "structawviz__plugin_1_1TrafficLight" ],
+      [ "TrafficLightGroupArrayDisplay", "classawviz__plugin_1_1TrafficLightGroupArrayDisplay.html", "classawviz__plugin_1_1TrafficLightGroupArrayDisplay" ],
+      [ "TrafficLightLamp", "structawviz__plugin_1_1TrafficLightLamp.html", "structawviz__plugin_1_1TrafficLightLamp" ],
+      [ "TrafficLightMap", "structawviz__plugin_1_1TrafficLightMap.html", "structawviz__plugin_1_1TrafficLightMap" ],
+      [ "TrafficLightMesh", "classawviz__plugin_1_1TrafficLightMesh.html", "classawviz__plugin_1_1TrafficLightMesh" ],
+      [ "TrafficLightShapes", "classawviz__plugin_1_1TrafficLightShapes.html", "classawviz__plugin_1_1TrafficLightShapes" ],
+      [ "TrafficLightSignal", "structawviz__plugin_1_1TrafficLightSignal.html", "structawviz__plugin_1_1TrafficLightSignal" ],
+      [ "TrafficSignalArrayDisplay", "classawviz__plugin_1_1TrafficSignalArrayDisplay.html", "classawviz__plugin_1_1TrafficSignalArrayDisplay" ],
       [ "TrajectoryDisplay", "classawviz__plugin_1_1TrajectoryDisplay.html", "classawviz__plugin_1_1TrajectoryDisplay" ]
     ] ],
     [ "rerun", "namespacererun.html", [
       [ "CollectionAdapter< rerun::Position3D, std::vector< Eigen::Vector3f > >", "structrerun_1_1CollectionAdapter_3_01rerun_1_1Position3D_00_01std_1_1vector_3_01Eigen_1_1Vector3f_01_4_01_4.html", "structrerun_1_1CollectionAdapter_3_01rerun_1_1Position3D_00_01std_1_1vector_3_01Eigen_1_1Vector3f_01_4_01_4" ],
       [ "CollectionAdapter< TElement, cv::Mat >", "structrerun_1_1CollectionAdapter_3_01TElement_00_01cv_1_1Mat_01_4.html", "structrerun_1_1CollectionAdapter_3_01TElement_00_01cv_1_1Mat_01_4" ]
-    ] ]
+    ] ],
+    [ "TestDisplay", "structTestDisplay.html", null ]
 ];

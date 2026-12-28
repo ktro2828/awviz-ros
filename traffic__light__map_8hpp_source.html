@@ -1,0 +1,330 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=9" />
+    <meta name="generator" content="Doxygen 1.9.6" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- BEGIN opengraph metadata -->
+    <meta property="og:title" content="Doxygen Awesome" />
+    <meta
+      property="og:image"
+      content="https://repository-images.githubusercontent.com/348492097/4f16df80-88fb-11eb-9d31-4015ff22c452"
+    />
+    <meta
+      property="og:description"
+      content="Custom CSS theme for doxygen html-documentation with lots of customization parameters."
+    />
+    <meta
+      property="og:url"
+      content="https://jothepro.github.io/doxygen-awesome-css/"
+    />
+    <!-- END opengraph metadata -->
+    <!-- BEGIN twitter metadata -->
+    <meta
+      name="twitter:image:src"
+      content="https://repository-images.githubusercontent.com/348492097/4f16df80-88fb-11eb-9d31-4015ff22c452"
+    />
+    <meta name="twitter:title" content="Doxygen Awesome" />
+    <meta
+      name="twitter:description"
+      content="Custom CSS theme for doxygen html-documentation with lots of customization parameters."
+    />
+    <!-- END twitter metadata -->
+    <title>AWViz-ROS: awviz_plugin/include/awviz_plugin/autoware_map/traffic_light_map.hpp Source File</title>
+    <link href="tabs.css" rel="stylesheet" type="text/css" />
+    <link rel="icon" type="image/svg+xml" href="logo.drawio.svg" />
+    <script type="text/javascript" src="jquery.js"></script>
+    <script type="text/javascript" src="dynsections.js"></script>
+    <script
+      type="text/javascript"
+      src="doxygen-awesome-darkmode-toggle.js"
+    ></script>
+    <script
+      type="text/javascript"
+      src="doxygen-awesome-fragment-copy-button.js"
+    ></script>
+    <script
+      type="text/javascript"
+      src="doxygen-awesome-paragraph-link.js"
+    ></script>
+    <script
+      type="text/javascript"
+      src="doxygen-awesome-interactive-toc.js"
+    ></script>
+    <script
+      type="text/javascript"
+      src="doxygen-awesome-tabs.js"
+    ></script>
+    <script
+      type="text/javascript"
+      src="toggle-alternative-theme.js"
+    ></script>
+    <script type="text/javascript">
+      DoxygenAwesomeFragmentCopyButton.init();
+      DoxygenAwesomeDarkModeToggle.init();
+      DoxygenAwesomeParagraphLink.init();
+      DoxygenAwesomeInteractiveToc.init();
+      DoxygenAwesomeTabs.init();
+    </script>
+    <link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+ <link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+    <link href="doxygen.css" rel="stylesheet" type="text/css" />
+    <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only-darkmode-toggle.css" rel="stylesheet" type="text/css"/>
+<link href="custom.css" rel="stylesheet" type="text/css"/>
+<link href="custom-alternative.css" rel="stylesheet" type="text/css"/>
+  </head>
+  <body>
+    <!-- https://tholman.com/github-corners/ -->
+    <a
+      href="https://github.com/ktro2828/awviz-ros"
+      class="github-corner"
+      title="View source on GitHub"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <svg
+        viewBox="0 0 250 250"
+        width="40"
+        height="40"
+        style="position: absolute; top: 0; border: 0; right: 0; z-index: 99"
+        aria-hidden="true"
+      >
+        <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path>
+        <path
+          d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2"
+          fill="currentColor"
+          style="transform-origin: 130px 106px"
+          class="octo-arm"
+        ></path>
+        <path
+          d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z"
+          fill="currentColor"
+          class="octo-body"
+        ></path></svg></a
+    ><style>
+      .github-corner:hover .octo-arm {
+        animation: octocat-wave 560ms ease-in-out;
+      }
+      @keyframes octocat-wave {
+        0%,
+        100% {
+          transform: rotate(0);
+        }
+        20%,
+        60% {
+          transform: rotate(-25deg);
+        }
+        40%,
+        80% {
+          transform: rotate(10deg);
+        }
+      }
+      @media (max-width: 500px) {
+        .github-corner:hover .octo-arm {
+          animation: none;
+        }
+        .github-corner .octo-arm {
+          animation: octocat-wave 560ms ease-in-out;
+        }
+      }
+    </style>
+    <div id="top">
+      <!-- do not remove this div, it is closed by doxygen! -->
+      <div id="titlearea">
+        <table cellspacing="0" cellpadding="0">
+          <tbody>
+            <tr style="height: 56px">
+              <td id="projectalign" style="padding-left: 0.5em">
+                <div id="projectname">
+                  AWViz-ROS
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- end header part -->
+    </div>
+  </body>
+</html>
+<!-- Generated by Doxygen 1.9.6 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Search');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function(){initNavTree('traffic__light__map_8hpp_source.html',''); initResizable(); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">traffic_light_map.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="traffic__light__map_8hpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">// Copyright 2026 Kotaro Uetake.</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">//</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">// Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment">// you may not use this file except in compliance with the License.</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment">// You may obtain a copy of the License at</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment">//</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment">//     http://www.apache.org/licenses/LICENSE-2.0</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment">//</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment">// Unless required by applicable law or agreed to in writing, software</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment">// distributed under the License is distributed on an &quot;AS IS&quot; BASIS,</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment">// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment">// See the License for the specific language governing permissions and</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment">// limitations under the License.</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#ifndef AWVIZ_PLUGIN__AUTOWARE_MAP__TRAFFIC_LIGHT_MAP_HPP_</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#define AWVIZ_PLUGIN__AUTOWARE_MAP__TRAFFIC_LIGHT_MAP_HPP_</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &lt;autoware_perception_msgs/msg/traffic_light_element.hpp&gt;</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#include &lt;lanelet2_core/LaneletMap.h&gt;</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#include &lt;lanelet2_core/primitives/Point.h&gt;</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#include &lt;cstdint&gt;</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="preprocessor">#include &lt;memory&gt;</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="preprocessor">#include &lt;unordered_map&gt;</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceawviz__plugin.html">awviz_plugin</a></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>{</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="structawviz__plugin_1_1LightBulb.html">   34</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structawviz__plugin_1_1LightBulb.html">LightBulb</a></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>{</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="structawviz__plugin_1_1LightBulb.html#ace39b840810b3df84225a6418cec00ba">   36</a></span>  uint8_t <a class="code hl_variable" href="structawviz__plugin_1_1LightBulb.html#ace39b840810b3df84225a6418cec00ba">color</a>;  </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="structawviz__plugin_1_1LightBulb.html#aa4ded6c7bf1cfee2a01a8f9514ce820b">   37</a></span>  uint8_t <a class="code hl_variable" href="structawviz__plugin_1_1LightBulb.html#aa4ded6c7bf1cfee2a01a8f9514ce820b">shape</a>;  </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="structawviz__plugin_1_1LightBulb.html#a3a9a5173fc351f48d3d802d9e44fae4a">   38</a></span>  <span class="keywordtype">double</span> <a class="code hl_variable" href="structawviz__plugin_1_1LightBulb.html#a3a9a5173fc351f48d3d802d9e44fae4a">x</a>;       </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="structawviz__plugin_1_1LightBulb.html#aca773c44a7b493743e252c27c15d4454">   39</a></span>  <span class="keywordtype">double</span> <a class="code hl_variable" href="structawviz__plugin_1_1LightBulb.html#aca773c44a7b493743e252c27c15d4454">z</a>;       </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="structawviz__plugin_1_1LightBulb.html#a6bd1dfd8d925479c0ae567af6ce6044f">   41</a></span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="structawviz__plugin_1_1LightBulb.html#a6bd1dfd8d925479c0ae567af6ce6044f">is_circle</a>()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="keyword">  </span>{</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="structawviz__plugin_1_1LightBulb.html#aa4ded6c7bf1cfee2a01a8f9514ce820b">shape</a> == autoware_perception_msgs::msg::TrafficLightElement::CIRCLE;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>  }</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>};</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="structawviz__plugin_1_1TrafficLight.html">   50</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structawviz__plugin_1_1TrafficLight.html">TrafficLight</a></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>{</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="structawviz__plugin_1_1TrafficLight.html#adab0080fff1bee0c2e14362b20879f98">   52</a></span>  lanelet::BasicPoint3d <a class="code hl_variable" href="structawviz__plugin_1_1TrafficLight.html#adab0080fff1bee0c2e14362b20879f98">origin</a>;  </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="structawviz__plugin_1_1TrafficLight.html#ae3836793464a4d10fe581234e05665e0">   53</a></span>  lanelet::BasicPoint3d <a class="code hl_variable" href="structawviz__plugin_1_1TrafficLight.html#ae3836793464a4d10fe581234e05665e0">right</a>;   </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="structawviz__plugin_1_1TrafficLight.html#ae51f743a109f51c24123c0b0b6c24218">   54</a></span>  <span class="keywordtype">double</span> <a class="code hl_variable" href="structawviz__plugin_1_1TrafficLight.html#ae51f743a109f51c24123c0b0b6c24218">width</a>;                  </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="structawviz__plugin_1_1TrafficLight.html#ac8a2ba8a9717c85a1af9018c0ea77f12">   55</a></span>  <span class="keywordtype">double</span> <a class="code hl_variable" href="structawviz__plugin_1_1TrafficLight.html#ac8a2ba8a9717c85a1af9018c0ea77f12">height</a>;                 </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="structawviz__plugin_1_1TrafficLight.html#a0598ffb0b1c151ac95dd7e00359acca6">   56</a></span>  <span class="keywordtype">bool</span> <a class="code hl_variable" href="structawviz__plugin_1_1TrafficLight.html#a0598ffb0b1c151ac95dd7e00359acca6">is_pedestrian</a>;            </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="structawviz__plugin_1_1TrafficLight.html#aa7ff797f3be85e385eee248d506c9c6a">   57</a></span>  std::vector&lt;LightBulb&gt; <a class="code hl_variable" href="structawviz__plugin_1_1TrafficLight.html#aa7ff797f3be85e385eee248d506c9c6a">bulbs</a>;  </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="structawviz__plugin_1_1TrafficLight.html#a881431dadcbb9c2fa2eacb710614a9bd">   62</a></span>  lanelet::BasicPoint3d <a class="code hl_function" href="structawviz__plugin_1_1TrafficLight.html#a881431dadcbb9c2fa2eacb710614a9bd">front</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> {<a class="code hl_variable" href="structawviz__plugin_1_1TrafficLight.html#ae3836793464a4d10fe581234e05665e0">right</a>.y(), -<a class="code hl_variable" href="structawviz__plugin_1_1TrafficLight.html#ae3836793464a4d10fe581234e05665e0">right</a>.x(), 0.0}; }</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="structawviz__plugin_1_1TrafficLight.html#acaa04b5f705b6ff8cbc9340d5df383fd">   67</a></span>  lanelet::BasicPoint3d <a class="code hl_function" href="structawviz__plugin_1_1TrafficLight.html#acaa04b5f705b6ff8cbc9340d5df383fd">center</a>()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="keyword">  </span>{</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="structawviz__plugin_1_1TrafficLight.html#adab0080fff1bee0c2e14362b20879f98">origin</a> + <a class="code hl_variable" href="structawviz__plugin_1_1TrafficLight.html#ae3836793464a4d10fe581234e05665e0">right</a> * (<a class="code hl_variable" href="structawviz__plugin_1_1TrafficLight.html#ae51f743a109f51c24123c0b0b6c24218">width</a> / 2.0) + lanelet::BasicPoint3d(0.0, 0.0, <a class="code hl_variable" href="structawviz__plugin_1_1TrafficLight.html#ac8a2ba8a9717c85a1af9018c0ea77f12">height</a> / 2.0);</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>  }</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>  <span class="keywordtype">void</span> <a class="code hl_function" href="structawviz__plugin_1_1TrafficLight.html#aca1d83201608531c4dccdadc261c62e7">turn_around</a>();</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>};</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno"><a class="line" href="structawviz__plugin_1_1TrafficLightMap.html">   81</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structawviz__plugin_1_1TrafficLightMap.html">TrafficLightMap</a></div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>{</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno"><a class="line" href="structawviz__plugin_1_1TrafficLightMap.html#ab1562563d506498e1bdc6fa9b917ff03">   83</a></span>  std::string <a class="code hl_variable" href="structawviz__plugin_1_1TrafficLightMap.html#ab1562563d506498e1bdc6fa9b917ff03">frame_id</a>;                              </div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno"><a class="line" href="structawviz__plugin_1_1TrafficLightMap.html#aba970278d723cfaeb3b55e6677aeba9d">   84</a></span>  std::unordered_map&lt;int64_t, TrafficLight&gt; <a class="code hl_variable" href="structawviz__plugin_1_1TrafficLightMap.html#aba970278d723cfaeb3b55e6677aeba9d">lights</a>;  </div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span> </div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno"><a class="line" href="structawviz__plugin_1_1TrafficLightMap.html#ab522d81fbf1a6064e238a2c252097888">   87</a></span>  std::unordered_map&lt;int64_t, std::vector&lt;int64_t&gt;&gt; <a class="code hl_variable" href="structawviz__plugin_1_1TrafficLightMap.html#ab522d81fbf1a6064e238a2c252097888">groups</a>;</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>};</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span> </div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span><a class="code hl_struct" href="structawviz__plugin_1_1TrafficLightMap.html">TrafficLightMap</a> <a class="code hl_function" href="namespaceawviz__plugin.html#ac7ec448ebe02b96eb9835403bef6e8b8">convert_traffic_lights</a>(</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>  <span class="keyword">const</span> lanelet::LaneletMap &amp; lanelet_map, <span class="keyword">const</span> std::string &amp; frame_id);</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span> </div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span><span class="keywordtype">void</span> <a class="code hl_function" href="namespaceawviz__plugin.html#aa8ebbbd4169d4ae5d0ee9fa966f04cef">set_traffic_light_map</a>(std::shared_ptr&lt;const TrafficLightMap&gt; map);</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span> </div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>std::shared_ptr&lt;const TrafficLightMap&gt; <a class="code hl_function" href="namespaceawviz__plugin.html#af4e6b1e80f5c2451eac3eaca5d143f10">get_traffic_light_map</a>();</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>}  <span class="comment">// namespace awviz_plugin</span></div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span> </div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span><span class="preprocessor">#endif  </span><span class="comment">// AWVIZ_PLUGIN__AUTOWARE_MAP__TRAFFIC_LIGHT_MAP_HPP_</span></div>
+<div class="ttc" id="anamespaceawviz__plugin_html"><div class="ttname"><a href="namespaceawviz__plugin.html">awviz_plugin</a></div><div class="ttdef"><b>Definition:</b> conversion.hpp:27</div></div>
+<div class="ttc" id="anamespaceawviz__plugin_html_aa8ebbbd4169d4ae5d0ee9fa966f04cef"><div class="ttname"><a href="namespaceawviz__plugin.html#aa8ebbbd4169d4ae5d0ee9fa966f04cef">awviz_plugin::set_traffic_light_map</a></div><div class="ttdeci">void set_traffic_light_map(std::shared_ptr&lt; const TrafficLightMap &gt; map)</div><div class="ttdoc">Share the traffic lights with other displays, because messages of signals have only IDs.</div><div class="ttdef"><b>Definition:</b> traffic_light_map.cpp:377</div></div>
+<div class="ttc" id="anamespaceawviz__plugin_html_ac7ec448ebe02b96eb9835403bef6e8b8"><div class="ttname"><a href="namespaceawviz__plugin.html#ac7ec448ebe02b96eb9835403bef6e8b8">awviz_plugin::convert_traffic_lights</a></div><div class="ttdeci">TrafficLightMap convert_traffic_lights(const lanelet::LaneletMap &amp;lanelet_map, const std::string &amp;frame_id)</div><div class="ttdoc">Extract traffic lights from the lanelet map.</div><div class="ttdef"><b>Definition:</b> traffic_light_map.cpp:354</div></div>
+<div class="ttc" id="anamespaceawviz__plugin_html_af4e6b1e80f5c2451eac3eaca5d143f10"><div class="ttname"><a href="namespaceawviz__plugin.html#af4e6b1e80f5c2451eac3eaca5d143f10">awviz_plugin::get_traffic_light_map</a></div><div class="ttdeci">std::shared_ptr&lt; const TrafficLightMap &gt; get_traffic_light_map()</div><div class="ttdoc">Return the shared traffic lights, or nullptr if the vector map has not been received.</div><div class="ttdef"><b>Definition:</b> traffic_light_map.cpp:383</div></div>
+<div class="ttc" id="astructawviz__plugin_1_1LightBulb_html"><div class="ttname"><a href="structawviz__plugin_1_1LightBulb.html">awviz_plugin::LightBulb</a></div><div class="ttdoc">Light bulb of a traffic light.</div><div class="ttdef"><b>Definition:</b> traffic_light_map.hpp:35</div></div>
+<div class="ttc" id="astructawviz__plugin_1_1LightBulb_html_a3a9a5173fc351f48d3d802d9e44fae4a"><div class="ttname"><a href="structawviz__plugin_1_1LightBulb.html#a3a9a5173fc351f48d3d802d9e44fae4a">awviz_plugin::LightBulb::x</a></div><div class="ttdeci">double x</div><div class="ttdoc">Distance from the left end of the housing [m].</div><div class="ttdef"><b>Definition:</b> traffic_light_map.hpp:38</div></div>
+<div class="ttc" id="astructawviz__plugin_1_1LightBulb_html_a6bd1dfd8d925479c0ae567af6ce6044f"><div class="ttname"><a href="structawviz__plugin_1_1LightBulb.html#a6bd1dfd8d925479c0ae567af6ce6044f">awviz_plugin::LightBulb::is_circle</a></div><div class="ttdeci">bool is_circle() const</div><div class="ttdef"><b>Definition:</b> traffic_light_map.hpp:41</div></div>
+<div class="ttc" id="astructawviz__plugin_1_1LightBulb_html_aa4ded6c7bf1cfee2a01a8f9514ce820b"><div class="ttname"><a href="structawviz__plugin_1_1LightBulb.html#aa4ded6c7bf1cfee2a01a8f9514ce820b">awviz_plugin::LightBulb::shape</a></div><div class="ttdeci">uint8_t shape</div><div class="ttdoc">Shape defined in TrafficLightElement.</div><div class="ttdef"><b>Definition:</b> traffic_light_map.hpp:37</div></div>
+<div class="ttc" id="astructawviz__plugin_1_1LightBulb_html_aca773c44a7b493743e252c27c15d4454"><div class="ttname"><a href="structawviz__plugin_1_1LightBulb.html#aca773c44a7b493743e252c27c15d4454">awviz_plugin::LightBulb::z</a></div><div class="ttdeci">double z</div><div class="ttdoc">Height from the bottom of the housing [m].</div><div class="ttdef"><b>Definition:</b> traffic_light_map.hpp:39</div></div>
+<div class="ttc" id="astructawviz__plugin_1_1LightBulb_html_ace39b840810b3df84225a6418cec00ba"><div class="ttname"><a href="structawviz__plugin_1_1LightBulb.html#ace39b840810b3df84225a6418cec00ba">awviz_plugin::LightBulb::color</a></div><div class="ttdeci">uint8_t color</div><div class="ttdoc">Color defined in TrafficLightElement.</div><div class="ttdef"><b>Definition:</b> traffic_light_map.hpp:36</div></div>
+<div class="ttc" id="astructawviz__plugin_1_1TrafficLightMap_html"><div class="ttname"><a href="structawviz__plugin_1_1TrafficLightMap.html">awviz_plugin::TrafficLightMap</a></div><div class="ttdoc">Traffic lights in the vector map.</div><div class="ttdef"><b>Definition:</b> traffic_light_map.hpp:82</div></div>
+<div class="ttc" id="astructawviz__plugin_1_1TrafficLightMap_html_ab1562563d506498e1bdc6fa9b917ff03"><div class="ttname"><a href="structawviz__plugin_1_1TrafficLightMap.html#ab1562563d506498e1bdc6fa9b917ff03">awviz_plugin::TrafficLightMap::frame_id</a></div><div class="ttdeci">std::string frame_id</div><div class="ttdoc">Frame ID of the map.</div><div class="ttdef"><b>Definition:</b> traffic_light_map.hpp:83</div></div>
+<div class="ttc" id="astructawviz__plugin_1_1TrafficLightMap_html_ab522d81fbf1a6064e238a2c252097888"><div class="ttname"><a href="structawviz__plugin_1_1TrafficLightMap.html#ab522d81fbf1a6064e238a2c252097888">awviz_plugin::TrafficLightMap::groups</a></div><div class="ttdeci">std::unordered_map&lt; int64_t, std::vector&lt; int64_t &gt; &gt; groups</div><div class="ttdoc">IDs of traffic lights showing the same signal. Key is the regulatory element ID.</div><div class="ttdef"><b>Definition:</b> traffic_light_map.hpp:87</div></div>
+<div class="ttc" id="astructawviz__plugin_1_1TrafficLightMap_html_aba970278d723cfaeb3b55e6677aeba9d"><div class="ttname"><a href="structawviz__plugin_1_1TrafficLightMap.html#aba970278d723cfaeb3b55e6677aeba9d">awviz_plugin::TrafficLightMap::lights</a></div><div class="ttdeci">std::unordered_map&lt; int64_t, TrafficLight &gt; lights</div><div class="ttdoc">Key is the ID of the traffic light.</div><div class="ttdef"><b>Definition:</b> traffic_light_map.hpp:84</div></div>
+<div class="ttc" id="astructawviz__plugin_1_1TrafficLight_html"><div class="ttname"><a href="structawviz__plugin_1_1TrafficLight.html">awviz_plugin::TrafficLight</a></div><div class="ttdoc">Housing of a traffic light and its bulbs.</div><div class="ttdef"><b>Definition:</b> traffic_light_map.hpp:51</div></div>
+<div class="ttc" id="astructawviz__plugin_1_1TrafficLight_html_a0598ffb0b1c151ac95dd7e00359acca6"><div class="ttname"><a href="structawviz__plugin_1_1TrafficLight.html#a0598ffb0b1c151ac95dd7e00359acca6">awviz_plugin::TrafficLight::is_pedestrian</a></div><div class="ttdeci">bool is_pedestrian</div><div class="ttdoc">Whether it is for pedestrians.</div><div class="ttdef"><b>Definition:</b> traffic_light_map.hpp:56</div></div>
+<div class="ttc" id="astructawviz__plugin_1_1TrafficLight_html_a881431dadcbb9c2fa2eacb710614a9bd"><div class="ttname"><a href="structawviz__plugin_1_1TrafficLight.html#a881431dadcbb9c2fa2eacb710614a9bd">awviz_plugin::TrafficLight::front</a></div><div class="ttdeci">lanelet::BasicPoint3d front() const</div><div class="ttdoc">Return the horizontal unit vector to the front.</div><div class="ttdef"><b>Definition:</b> traffic_light_map.hpp:62</div></div>
+<div class="ttc" id="astructawviz__plugin_1_1TrafficLight_html_aa7ff797f3be85e385eee248d506c9c6a"><div class="ttname"><a href="structawviz__plugin_1_1TrafficLight.html#aa7ff797f3be85e385eee248d506c9c6a">awviz_plugin::TrafficLight::bulbs</a></div><div class="ttdeci">std::vector&lt; LightBulb &gt; bulbs</div><div class="ttdoc">Bulbs. The standard ones are set if the map doesn't have them.</div><div class="ttdef"><b>Definition:</b> traffic_light_map.hpp:57</div></div>
+<div class="ttc" id="astructawviz__plugin_1_1TrafficLight_html_ac8a2ba8a9717c85a1af9018c0ea77f12"><div class="ttname"><a href="structawviz__plugin_1_1TrafficLight.html#ac8a2ba8a9717c85a1af9018c0ea77f12">awviz_plugin::TrafficLight::height</a></div><div class="ttdeci">double height</div><div class="ttdoc">Height of the housing [m].</div><div class="ttdef"><b>Definition:</b> traffic_light_map.hpp:55</div></div>
+<div class="ttc" id="astructawviz__plugin_1_1TrafficLight_html_aca1d83201608531c4dccdadc261c62e7"><div class="ttname"><a href="structawviz__plugin_1_1TrafficLight.html#aca1d83201608531c4dccdadc261c62e7">awviz_plugin::TrafficLight::turn_around</a></div><div class="ttdeci">void turn_around()</div><div class="ttdoc">Turn the front to the opposite side without moving the housing and bulbs.</div><div class="ttdef"><b>Definition:</b> traffic_light_map.cpp:345</div></div>
+<div class="ttc" id="astructawviz__plugin_1_1TrafficLight_html_acaa04b5f705b6ff8cbc9340d5df383fd"><div class="ttname"><a href="structawviz__plugin_1_1TrafficLight.html#acaa04b5f705b6ff8cbc9340d5df383fd">awviz_plugin::TrafficLight::center</a></div><div class="ttdeci">lanelet::BasicPoint3d center() const</div><div class="ttdoc">Return the center of the housing.</div><div class="ttdef"><b>Definition:</b> traffic_light_map.hpp:67</div></div>
+<div class="ttc" id="astructawviz__plugin_1_1TrafficLight_html_adab0080fff1bee0c2e14362b20879f98"><div class="ttname"><a href="structawviz__plugin_1_1TrafficLight.html#adab0080fff1bee0c2e14362b20879f98">awviz_plugin::TrafficLight::origin</a></div><div class="ttdeci">lanelet::BasicPoint3d origin</div><div class="ttdoc">Left bottom corner of the housing seen from the front.</div><div class="ttdef"><b>Definition:</b> traffic_light_map.hpp:52</div></div>
+<div class="ttc" id="astructawviz__plugin_1_1TrafficLight_html_ae3836793464a4d10fe581234e05665e0"><div class="ttname"><a href="structawviz__plugin_1_1TrafficLight.html#ae3836793464a4d10fe581234e05665e0">awviz_plugin::TrafficLight::right</a></div><div class="ttdeci">lanelet::BasicPoint3d right</div><div class="ttdoc">Horizontal unit vector from the left to the right.</div><div class="ttdef"><b>Definition:</b> traffic_light_map.hpp:53</div></div>
+<div class="ttc" id="astructawviz__plugin_1_1TrafficLight_html_ae51f743a109f51c24123c0b0b6c24218"><div class="ttname"><a href="structawviz__plugin_1_1TrafficLight.html#ae51f743a109f51c24123c0b0b6c24218">awviz_plugin::TrafficLight::width</a></div><div class="ttdeci">double width</div><div class="ttdoc">Width of the housing [m].</div><div class="ttdef"><b>Definition:</b> traffic_light_map.hpp:54</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="dir_48c2e1b4b926a530d8404c6ad0db0424.html">awviz_plugin</a></li><li class="navelem"><a class="el" href="dir_b9e0b77c698ec2d80080feff389f1b44.html">include</a></li><li class="navelem"><a class="el" href="dir_9bcbd514f05f48bb146988f42cad447c.html">awviz_plugin</a></li><li class="navelem"><a class="el" href="dir_401923df065d0817dd61cc304700048c.html">autoware_map</a></li><li class="navelem"><a class="el" href="traffic__light__map_8hpp.html">traffic_light_map.hpp</a></li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
+  </ul>
+</div>
+</body>
+</html>

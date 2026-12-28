@@ -16,6 +16,8 @@
 
 #include <autoware_lanelet2_extension/regulatory_elements/autoware_traffic_light.hpp>
 
+#include <autoware_perception_msgs/msg/traffic_light_element.hpp>
+
 #include <algorithm>
 #include <cmath>
 #include <iterator>
@@ -32,17 +34,44 @@ namespace awviz_plugin
 {
 namespace
 {
+using Element = autoware_perception_msgs::msg::TrafficLightElement;
+
 /**
- * @brief Return the direction of the arrow, or an empty string if the bulb is a circle.
+ * @brief Return the color of the bulb defined in `TrafficLightElement`.
  */
-std::string get_arrow(const lanelet::ConstPoint3d & bulb)
+uint8_t get_color(const lanelet::ConstPoint3d & bulb)
 {
-  const std::string arrow = bulb.attributeOr("arrow", "");
-  if (arrow == "none" || arrow == "circle") {
-    return "";
-  }
-  // Both of them are used in maps
-  return arrow == "straight" ? "up" : arrow;
+  static const std::unordered_map<std::string, uint8_t> colors{
+    {"red", Element::RED},
+    {"yellow", Element::AMBER},
+    {"green", Element::GREEN},
+    {"white", Element::WHITE}};
+  const auto it = colors.find(bulb.attributeOr("color", std::string()));
+  return it == colors.end() ? Element::UNKNOWN : it->second;
+}
+
+/**
+ * @brief Return the shape of the bulb defined in `TrafficLightElement`.
+ */
+uint8_t get_shape(const lanelet::ConstPoint3d & bulb)
+{
+  // Both `up` and `straight` are used in maps
+  static const std::unordered_map<std::string, uint8_t> shapes{
+    {"", Element::CIRCLE},
+    {"none", Element::CIRCLE},
+    {"circle", Element::CIRCLE},
+    {"left", Element::LEFT_ARROW},
+    {"right", Element::RIGHT_ARROW},
+    {"up", Element::UP_ARROW},
+    {"straight", Element::UP_ARROW},
+    {"up_left", Element::UP_LEFT_ARROW},
+    {"up_right", Element::UP_RIGHT_ARROW},
+    {"down", Element::DOWN_ARROW},
+    {"down_left", Element::DOWN_LEFT_ARROW},
+    {"down_right", Element::DOWN_RIGHT_ARROW},
+    {"cross", Element::CROSS}};
+  const auto it = shapes.find(bulb.attributeOr("arrow", std::string()));
+  return it == shapes.end() ? Element::UNKNOWN : it->second;
 }
 
 /**
@@ -110,17 +139,19 @@ void set_standard_bulbs(TrafficLight & light)
   const auto w = light.width;
   const auto h = light.height;
   if (light.is_pedestrian) {
-    light.bulbs = {{"red", "", w / 2.0, h * 0.71}, {"green", "", w / 2.0, h * 0.29}};
+    light.bulbs = {
+      {Element::RED, Element::CIRCLE, w / 2.0, h * 0.71},
+      {Element::GREEN, Element::CIRCLE, w / 2.0, h * 0.29}};
   } else if (w >= h) {
     light.bulbs = {
-      {"green", "", w * 0.18, h / 2.0},
-      {"yellow", "", w * 0.5, h / 2.0},
-      {"red", "", w * 0.82, h / 2.0}};
+      {Element::GREEN, Element::CIRCLE, w * 0.18, h / 2.0},
+      {Element::AMBER, Element::CIRCLE, w * 0.5, h / 2.0},
+      {Element::RED, Element::CIRCLE, w * 0.82, h / 2.0}};
   } else {
     light.bulbs = {
-      {"red", "", w / 2.0, h * 0.82},
-      {"yellow", "", w / 2.0, h * 0.5},
-      {"green", "", w / 2.0, h * 0.18}};
+      {Element::RED, Element::CIRCLE, w / 2.0, h * 0.82},
+      {Element::AMBER, Element::CIRCLE, w / 2.0, h * 0.5},
+      {Element::GREEN, Element::CIRCLE, w / 2.0, h * 0.18}};
   }
 }
 
@@ -144,8 +175,7 @@ void add_bulbs(const lanelet::ConstLineString3d & bulbs, std::vector<TrafficLigh
 
   for (const auto & bulb : bulbs) {
     const lanelet::BasicPoint3d diff = bulb.basicPoint() - light.origin;
-    light.bulbs.push_back(
-      {bulb.attributeOr("color", std::string()), get_arrow(bulb), diff.dot(light.right), diff.z()});
+    light.bulbs.push_back({get_color(bulb), get_shape(bulb), diff.dot(light.right), diff.z()});
   }
 }
 
@@ -161,7 +191,7 @@ void fit_housing(TrafficLight & light)
   std::vector<LightBulb> circles;
   std::copy_if(
     light.bulbs.begin(), light.bulbs.end(), std::back_inserter(circles),
-    [](const auto & bulb) { return bulb.arrow.empty(); });
+    [](const auto & bulb) { return bulb.shape == Element::CIRCLE; });
   if (circles.size() < 2) {
     return;
   }
@@ -179,7 +209,8 @@ void fit_housing(TrafficLight & light)
   for (auto & bulb : light.bulbs) {
     // Some maps have arrows at the same position as circles
     const bool is_overlapped =
-      !bulb.arrow.empty() && std::any_of(circles.begin(), circles.end(), [&](const auto & circle) {
+      bulb.shape != Element::CIRCLE &&
+      std::any_of(circles.begin(), circles.end(), [&](const auto & circle) {
         return std::hypot(circle.x - bulb.x, circle.z - bulb.z) < MARGIN;
       });
     if (is_overlapped) {

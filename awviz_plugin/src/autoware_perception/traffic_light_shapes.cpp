@@ -39,22 +39,6 @@ constexpr int NUM_SEGMENTS = 24;         //!< Number of segments of a circle.
 const rerun::Color HOUSING_COLOR(172, 176, 180);
 const rerun::Color ARROW_LENS_COLOR(18, 20, 22);
 
-std::string get_map_color(uint8_t color)
-{
-  switch (color) {
-    case Element::RED:
-      return "red";
-    case Element::AMBER:
-      return "yellow";
-    case Element::GREEN:
-      return "green";
-    case Element::WHITE:
-      return "white";
-    default:
-      return "";
-  }
-}
-
 rerun::Color get_lit_color(uint8_t color)
 {
   switch (color) {
@@ -69,58 +53,63 @@ rerun::Color get_lit_color(uint8_t color)
   }
 }
 
-rerun::Color get_unlit_color(const std::string & map_color)
+rerun::Color get_unlit_color(uint8_t color)
 {
-  if (map_color == "red") {
-    return rerun::Color(62, 18, 16);
-  }
-  if (map_color == "yellow") {
-    return rerun::Color(62, 46, 10);
-  }
-  if (map_color == "green") {
-    return rerun::Color(10, 52, 42);
-  }
-  return rerun::Color(40, 40, 40);
-}
-
-/**
- * @brief Return the name of the shape in the vector map, or an empty string if it is a circle.
- */
-std::string get_shape_name(uint8_t shape)
-{
-  switch (shape) {
-    case Element::LEFT_ARROW:
-      return "left";
-    case Element::RIGHT_ARROW:
-      return "right";
-    case Element::UP_ARROW:
-      return "up";
-    case Element::UP_LEFT_ARROW:
-      return "up_left";
-    case Element::UP_RIGHT_ARROW:
-      return "up_right";
-    case Element::DOWN_ARROW:
-      return "down";
-    case Element::DOWN_LEFT_ARROW:
-      return "down_left";
-    case Element::DOWN_RIGHT_ARROW:
-      return "down_right";
-    case Element::CROSS:
-      return "cross";
+  switch (color) {
+    case Element::RED:
+      return rerun::Color(62, 18, 16);
+    case Element::AMBER:
+      return rerun::Color(62, 46, 10);
+    case Element::GREEN:
+      return rerun::Color(10, 52, 42);
     default:
-      return "";
+      return rerun::Color(40, 40, 40);
   }
 }
 
 /**
  * @brief Return the clockwise angle of the arrow from the upward direction.
  */
-double get_arrow_angle(const std::string & arrow)
+double get_arrow_angle(uint8_t shape)
 {
-  static const std::array<const char *, 8> directions{"up",   "up_right",  "right", "down_right",
-                                                      "down", "down_left", "left",  "up_left"};
-  const auto it = std::find(directions.begin(), directions.end(), arrow);
-  return it == directions.end() ? 0.0 : M_PI / 4.0 * std::distance(directions.begin(), it);
+  switch (shape) {
+    case Element::UP_RIGHT_ARROW:
+      return M_PI * 0.25;
+    case Element::RIGHT_ARROW:
+      return M_PI * 0.5;
+    case Element::DOWN_RIGHT_ARROW:
+      return M_PI * 0.75;
+    case Element::DOWN_ARROW:
+      return M_PI;
+    case Element::DOWN_LEFT_ARROW:
+      return M_PI * 1.25;
+    case Element::LEFT_ARROW:
+      return M_PI * 1.5;
+    case Element::UP_LEFT_ARROW:
+      return M_PI * 1.75;
+    default:
+      return 0.0;
+  }
+}
+
+/**
+ * @brief Return the horizontal position of a lamp added below the housing as a ratio to its width.
+ * Left and right arrows are placed at each side.
+ */
+double get_added_position(uint8_t shape)
+{
+  switch (shape) {
+    case Element::LEFT_ARROW:
+    case Element::UP_LEFT_ARROW:
+    case Element::DOWN_LEFT_ARROW:
+      return 0.18;
+    case Element::RIGHT_ARROW:
+    case Element::UP_RIGHT_ARROW:
+    case Element::DOWN_RIGHT_ARROW:
+      return 0.82;
+    default:
+      return 0.5;
+  }
 }
 
 /**
@@ -207,8 +196,7 @@ public:
   /**
    * @brief Add an arrow or a cross.
    */
-  void add_symbol(
-    double x, double z, double radius, const std::string & shape, const rerun::Color & color)
+  void add_symbol(double x, double z, double radius, uint8_t shape, const rerun::Color & color)
   {
     const auto bar = [&](double angle, double w, double bottom, double top) {
       add_quad(
@@ -218,7 +206,7 @@ public:
           rotate(x, z, -w * radius, top * radius, angle)}},
         no_shading_, color);
     };
-    if (shape == "cross") {
+    if (shape == Element::CROSS) {
       bar(M_PI / 4.0, 0.14, -0.8, 0.8);
       bar(-M_PI / 4.0, 0.14, -0.8, 0.8);
       return;
@@ -306,10 +294,10 @@ void add_light(
       mesh.add_box(bulb.x - half, bulb.x + half, bulb.z - half, bulb.z + half, HOUSING_COLOR);
     }
 
-    if (!bulb.arrow.empty()) {
+    if (bulb.shape != Element::CIRCLE) {
       mesh.add_disc(bulb.x, bulb.z, radius, ARROW_LENS_COLOR);
       if (is_lit) {
-        mesh.add_symbol(bulb.x, bulb.z, radius, bulb.arrow, get_lit_color(color));
+        mesh.add_symbol(bulb.x, bulb.z, radius, bulb.shape, get_lit_color(color));
       }
     } else {
       const auto lens_color = is_lit ? get_lit_color(color) : get_unlit_color(bulb.color);
@@ -338,13 +326,11 @@ std::vector<TrafficLightLamp> TrafficLightShapes::lamps(int64_t light_id) const
   }
 
   for (const auto & [color, shape] : signals) {
-    const auto map_color = get_map_color(color);
-    const auto arrow = get_shape_name(shape);
-
+    // Arrows are distinguished only by the direction in the same way as RViz
     bool is_found = false;
     for (auto & lamp : output) {
-      // Arrows are distinguished only by the direction in the same way as RViz
-      if (lamp.bulb.arrow == arrow && (!arrow.empty() || lamp.bulb.color == map_color)) {
+      const bool is_same_color = shape != Element::CIRCLE || lamp.bulb.color == color;
+      if (lamp.bulb.shape == shape && is_same_color) {
         lamp.is_lit = true;
         lamp.color = color;
         is_found = true;
@@ -354,14 +340,7 @@ std::vector<TrafficLightLamp> TrafficLightShapes::lamps(int64_t light_id) const
       continue;
     }
 
-    // Add a lamp below the housing. Left and right arrows are placed at each side.
-    double x = 0.5;
-    if (arrow.find("left") != std::string::npos) {
-      x = 0.18;
-    } else if (arrow.find("right") != std::string::npos) {
-      x = 0.82;
-    }
-    LightBulb bulb{map_color, arrow, light->width * x, -ADDED_INTERVAL / 2.0};
+    LightBulb bulb{color, shape, light->width * get_added_position(shape), -ADDED_INTERVAL / 2.0};
     const auto is_occupied = [&](const TrafficLightLamp & lamp) {
       return std::hypot(lamp.bulb.x - bulb.x, lamp.bulb.z - bulb.z) < ADDED_INTERVAL * 0.9;
     };

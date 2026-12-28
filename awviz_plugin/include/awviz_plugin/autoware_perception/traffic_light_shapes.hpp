@@ -68,7 +68,9 @@ public:
       light = &map.lights.at(id);
       for (const auto & element : elements) {
         if (element.status != ElementT::SOLID_OFF && element.color != ElementT::UNKNOWN) {
-          signals.emplace(element.color, element.shape);
+          // Signals are displayed as circles if the shape is unknown
+          signals.emplace(
+            element.color, element.shape == ElementT::UNKNOWN ? ElementT::CIRCLE : element.shape);
         }
       }
     }

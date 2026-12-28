@@ -31,10 +31,10 @@ namespace awviz_plugin
  */
 struct LightBulb
 {
-  std::string color;  //!< Color in the map, i.e. `red`, `yellow` or `green`.
-  std::string arrow;  //!< Direction of the arrow in the map, or empty if it is a circle.
-  double x;           //!< Distance from the left end of the housing [m].
-  double z;           //!< Height from the bottom of the housing [m].
+  uint8_t color;  //!< Color defined in `TrafficLightElement`.
+  uint8_t shape;  //!< Shape defined in `TrafficLightElement`.
+  double x;       //!< Distance from the left end of the housing [m].
+  double z;       //!< Height from the bottom of the housing [m].
 };
 
 /**

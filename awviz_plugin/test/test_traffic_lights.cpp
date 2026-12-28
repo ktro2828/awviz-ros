@@ -50,10 +50,10 @@ awviz_plugin::TrafficLightMap make_map()
   light.height = 0.45;
   light.is_pedestrian = false;
   light.bulbs = {
-    {"green", "", 0.2, 0.2},
-    {"yellow", "", 0.6, 0.2},
-    {"red", "", 1.0, 0.2},
-    {"green", "left", 0.2, -0.2}};
+    {TrafficLightElement::GREEN, TrafficLightElement::CIRCLE, 0.2, 0.2},
+    {TrafficLightElement::AMBER, TrafficLightElement::CIRCLE, 0.6, 0.2},
+    {TrafficLightElement::RED, TrafficLightElement::CIRCLE, 1.0, 0.2},
+    {TrafficLightElement::GREEN, TrafficLightElement::LEFT_ARROW, 0.2, -0.2}};
 
   awviz_plugin::TrafficLightMap map;
   map.frame_id = "map";
@@ -119,12 +119,12 @@ TEST(TrafficLightsTest, ConvertMap)
   EXPECT_NEAR(light.height, 0.9, 1e-6);
   EXPECT_FALSE(light.is_pedestrian);
   ASSERT_EQ(light.bulbs.size(), 3u);
-  EXPECT_EQ(light.bulbs[0].color, "green");
-  EXPECT_TRUE(light.bulbs[0].arrow.empty());
+  EXPECT_EQ(light.bulbs[0].color, TrafficLightElement::GREEN);
+  EXPECT_EQ(light.bulbs[0].shape, TrafficLightElement::CIRCLE);
   EXPECT_NEAR(light.bulbs[0].x, 0.2, 1e-6);
   EXPECT_NEAR(light.bulbs[0].z, 0.7, 1e-6);
-  EXPECT_EQ(light.bulbs[1].arrow, "right");
-  EXPECT_EQ(light.bulbs[2].arrow, "up");
+  EXPECT_EQ(light.bulbs[1].shape, TrafficLightElement::RIGHT_ARROW);
+  EXPECT_EQ(light.bulbs[2].shape, TrafficLightElement::UP_ARROW);
 }
 
 TEST(TrafficLightsTest, FitHousing)
@@ -159,8 +159,8 @@ TEST(TrafficLightsTest, StandardBulbs)
   const auto light = convert_light(lanelet::LineString3d(
     1, {lanelet::Point3d(2, 0.0, 0.0, 5.0), lanelet::Point3d(3, 1.2, 0.0, 5.0)}));
   ASSERT_EQ(light.bulbs.size(), 3u);
-  EXPECT_EQ(light.bulbs[0].color, "green");
-  EXPECT_EQ(light.bulbs[2].color, "red");
+  EXPECT_EQ(light.bulbs[0].color, TrafficLightElement::GREEN);
+  EXPECT_EQ(light.bulbs[2].color, TrafficLightElement::RED);
   EXPECT_LT(light.bulbs[0].x, light.bulbs[2].x);
 
   // Red is above green
@@ -170,7 +170,7 @@ TEST(TrafficLightsTest, StandardBulbs)
   const auto pedestrian = convert_light(line);
   EXPECT_TRUE(pedestrian.is_pedestrian);
   ASSERT_EQ(pedestrian.bulbs.size(), 2u);
-  EXPECT_EQ(pedestrian.bulbs[0].color, "red");
+  EXPECT_EQ(pedestrian.bulbs[0].color, TrafficLightElement::RED);
   EXPECT_GT(pedestrian.bulbs[0].z, pedestrian.bulbs[1].z);
 }
 

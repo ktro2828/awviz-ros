@@ -242,8 +242,14 @@ protected:
   }
 
   /**
+   * @brief Return the QoS profile used to subscribe the topic.
+   * @return `rclcpp::SensorDataQoS` by default.
+   */
+  virtual rclcpp::QoS qos() const { return rclcpp::SensorDataQoS{}; }
+
+  /**
    * @brief Start to subscribing the specified topic.
-   * @todo Currently, `rclcpp::SensorDataQoS` is used for QoS profile setting.
+   * @note QoS profile can be customized by overriding `qos()`.
    */
   virtual void subscribe()
   {
@@ -251,9 +257,8 @@ protected:
       return;
     }
 
-    // TODO(ktro2828): QoS setting
     subscription_ = node_->create_subscription<MsgType>(
-      property_.topic(), rclcpp::SensorDataQoS{},
+      property_.topic(), qos(),
       [this](const typename MsgType::ConstSharedPtr msg) { log_message(msg); });
   };
 

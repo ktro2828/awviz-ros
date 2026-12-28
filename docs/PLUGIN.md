@@ -22,6 +22,7 @@ A display instance follows a simple lifecycle. Implementations should assume the
 
 - Keep heavy initialization out of the constructor.
 - Validate entity paths inside `log_message()` and log a warning if missing.
+- Override `qos()` if the topic needs a QoS profile other than `rclcpp::SensorDataQoS`, e.g. `transient_local` for latched topics.
 
 ## ROS Message Support
 

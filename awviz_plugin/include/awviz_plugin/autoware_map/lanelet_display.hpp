@@ -38,6 +38,11 @@ public:
   LaneletDisplay();
 
 protected:
+  /**
+   * @brief Return the QoS profile to receive the map even if it was published before subscribing.
+   */
+  rclcpp::QoS qos() const override { return rclcpp::QoS{1}.reliable().transient_local(); }
+
   void log_message(typename autoware_map_msgs::msg::LaneletMapBin::ConstSharedPtr msg) override;
 
 private:

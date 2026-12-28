@@ -1,5 +1,8 @@
 var annotated_dup =
 [
+    [ "anonymous_namespace{test_display.cpp}", "namespaceanonymous__namespace_02test__display_8cpp_03.html", [
+      [ "ThrowingDisplay", "classanonymous__namespace_02test__display_8cpp_03_1_1ThrowingDisplay.html", "classanonymous__namespace_02test__display_8cpp_03_1_1ThrowingDisplay" ]
+    ] ],
     [ "awviz_common", "namespaceawviz__common.html", [
       [ "Display", "classawviz__common_1_1Display.html", "classawviz__common_1_1Display" ],
       [ "DisplayFactory", "classawviz__common_1_1DisplayFactory.html", "classawviz__common_1_1DisplayFactory" ],

@@ -3,6 +3,9 @@ var hierarchy =
     [ "rerun::CollectionAdapter< rerun::Position3D, std::vector< Eigen::Vector3f > >", "structrerun_1_1CollectionAdapter_3_01rerun_1_1Position3D_00_01std_1_1vector_3_01Eigen_1_1Vector3f_01_4_01_4.html", null ],
     [ "rerun::CollectionAdapter< TElement, cv::Mat >", "structrerun_1_1CollectionAdapter_3_01TElement_00_01cv_1_1Mat_01_4.html", null ],
     [ "awviz_common::Display", "classawviz__common_1_1Display.html", [
+      [ "awviz_common::RosTopicDisplay< rcl_interfaces::msg::Log >", "classawviz__common_1_1RosTopicDisplay.html", [
+        [ "anonymous_namespace{test_display.cpp}::ThrowingDisplay", "classanonymous__namespace_02test__display_8cpp_03_1_1ThrowingDisplay.html", null ]
+      ] ],
       [ "awviz_common::RosTopicDisplay< sensor_msgs::msg::CameraInfo >", "classawviz__common_1_1RosTopicDisplay.html", [
         [ "awviz_plugin::CameraInfoDisplay", "classawviz__plugin_1_1CameraInfoDisplay.html", null ]
       ] ],

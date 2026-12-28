@@ -5,5 +5,7 @@ var searchData=
   ['navsatfix_5fdisplay_2ecpp_2',['navsatfix_display.cpp',['../navsatfix__display_8cpp.html',1,'']]],
   ['navsatfix_5fdisplay_2ehpp_3',['navsatfix_display.hpp',['../navsatfix__display_8hpp.html',1,'']]],
   ['navsatfixdisplay_4',['NavSatFixDisplay',['../classawviz__plugin_1_1NavSatFixDisplay.html',1,'awviz_plugin::NavSatFixDisplay'],['../classawviz__plugin_1_1NavSatFixDisplay.html#ac0577c47f49a13ac71472f41fa01fc8a',1,'awviz_plugin::NavSatFixDisplay::NavSatFixDisplay()']]],
-  ['node_5f_5',['node_',['../classawviz__common_1_1Display.html#a8c2f6069bdb554a2df1df9c395fb2823',1,'awviz_common::Display']]]
+  ['node_5f_5',['node_',['../classawviz__common_1_1Display.html#a8c2f6069bdb554a2df1df9c395fb2823',1,'awviz_common::Display']]],
+  ['num_5flogged_6',['num_logged',['../classanonymous__namespace_02test__display_8cpp_03_1_1ThrowingDisplay.html#ac43d0e24369668b72332fa766d039e6b',1,'anonymous_namespace{test_display.cpp}::ThrowingDisplay']]],
+  ['num_5freceived_7',['num_received',['../classanonymous__namespace_02test__display_8cpp_03_1_1ThrowingDisplay.html#a43e1a66045ee9ba4edc1618fb9f458f7',1,'anonymous_namespace{test_display.cpp}::ThrowingDisplay']]]
 ];

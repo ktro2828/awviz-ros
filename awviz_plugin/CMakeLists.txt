@@ -40,6 +40,7 @@ ament_target_dependencies(
   lanelet2_core
   autoware_lanelet2_extension
   autoware_map_msgs
+  autoware_object_recognition_utils
   autoware_perception_msgs
   autoware_planning_msgs
 )

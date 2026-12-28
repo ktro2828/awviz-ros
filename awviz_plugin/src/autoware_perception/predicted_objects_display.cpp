@@ -14,6 +14,7 @@
 
 #include "awviz_plugin/autoware_perception/predicted_objects_display.hpp"
 
+#include <autoware/object_recognition_utils/object_classification.hpp>
 #include <rerun.hpp>
 #include <rerun/archetypes/line_strips3d.hpp>
 
@@ -61,9 +62,8 @@ void PredictedObjectsDisplay::log_message(
   std::vector<rerun::LineStrip3D> linestrips;
   std::vector<rerun::components::ClassId> class_ids;
   for (const auto & object : msg->objects) {
-    const uint16_t class_id = object.classification.empty()
-                                ? 0U
-                                : static_cast<uint16_t>(object.classification.front().label);
+    const uint16_t class_id =
+      autoware::object_recognition_utils::getHighestProbLabel(object.classification);
     for (const auto & path : object.kinematics.predicted_paths) {
       if (path.path.empty()) {
         continue;

@@ -14,6 +14,7 @@
 
 #include "awviz_plugin/autoware_perception/tracked_objects_display.hpp"
 
+#include <autoware/object_recognition_utils/object_classification.hpp>
 #include <rerun.hpp>
 
 namespace awviz_plugin
@@ -45,7 +46,8 @@ void TrackedObjectsDisplay::log_message(
     half_sizes.emplace_back(0.5 * dimensions.x, 0.5 * dimensions.y, 0.5 * dimensions.z);
     quaternions.emplace_back(rerun::Quaternion::from_wxyz(
       pose.orientation.w, pose.orientation.x, pose.orientation.y, pose.orientation.z));
-    class_ids.emplace_back(static_cast<uint16_t>(object.classification.front().label));
+    class_ids.emplace_back(
+      autoware::object_recognition_utils::getHighestProbLabel(object.classification));
   }
 
   stream_->log(

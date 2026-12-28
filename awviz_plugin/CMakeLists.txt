@@ -74,9 +74,11 @@ if(BUILD_TESTING)
   ament_auto_add_gtest(test_mesh test/robot_description/test_mesh.cpp)
   target_link_libraries(test_mesh ${PROJECT_NAME})
 
-  # NOTE: The plugin description is found in the install space.
+  # NOTE: Plugins are found in the install space of these packages. Specify them explicitly, because
+  # they can be missing in the environment running tests.
+  get_filename_component(awviz_common_prefix "${awviz_common_DIR}/../../.." ABSOLUTE)
   ament_auto_add_gtest(test_plugin_description test/test_plugin_description.cpp
-    APPEND_ENV AMENT_PREFIX_PATH=${CMAKE_INSTALL_PREFIX})
+    APPEND_ENV "AMENT_PREFIX_PATH=${awviz_common_prefix}:${CMAKE_INSTALL_PREFIX}")
   target_link_libraries(test_plugin_description ${PROJECT_NAME})
 endif()
 

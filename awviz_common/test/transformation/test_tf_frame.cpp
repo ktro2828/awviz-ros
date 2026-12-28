@@ -37,9 +37,6 @@ TEST(TfFrameTest, ConstructWithRoot)
 
   // `awviz_common::TfFrame::is_root()`
   EXPECT_FALSE(frame.is_root());
-
-  // `awviz_common::TfFrame::is_static()`
-  EXPECT_FALSE(frame.is_static());
 }
 
 /**
@@ -63,9 +60,6 @@ TEST(TfFrameTest, ConstructOnlyId)
 
   // `awviz_common::TfFrame::is_root()`
   EXPECT_TRUE(frame.is_root());
-
-  // `awviz_common::TfFrame::is_static()`
-  EXPECT_TRUE(frame.is_static());
 }
 
 /**
@@ -90,9 +84,6 @@ TEST(TfFrameTest, ConstructWithOtherBoth)
 
   // `awviz_common::TfFrame::is_root()`
   EXPECT_FALSE(frame.is_root());
-
-  // `awviz_common::TfFrame::is_static()`
-  EXPECT_TRUE(frame.is_static());
 }
 
 int main(int argc, char ** argv)

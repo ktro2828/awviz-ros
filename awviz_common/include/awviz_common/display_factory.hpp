@@ -56,8 +56,9 @@ public:
   std::optional<std::string> get_class_lookup_name(const std::string & msg_type) const;
 
 public:
-  static constexpr const char * LIBRARY_TAG = "library";            //!< XML tag of library.
-  static constexpr const char * CLASS_TAG = "class";                //!< XML tag of class.
+  static constexpr const char * CLASS_LIBRARIES_TAG = "class_libraries";  //!< XML tag of libraries.
+  static constexpr const char * LIBRARY_TAG = "library";                  //!< XML tag of library.
+  static constexpr const char * CLASS_TAG = "class";                      //!< XML tag of class.
   static constexpr const char * MESSAGE_TYPE_TAG = "message_type";  //!< XML tag of message type.
   static constexpr const char * TYPE_ATTRIBUTE = "type";            //!< XML attribute of type.
   static constexpr const char * NAME_ATTRIBUTE = "name";            //!< XML attribute of name.

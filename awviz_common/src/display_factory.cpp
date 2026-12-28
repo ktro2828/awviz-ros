@@ -14,6 +14,10 @@
 
 #include "awviz_common/display_factory.hpp"
 
+#include <cstring>
+#include <set>
+#include <string>
+
 namespace awviz_common
 {
 DisplayFactory::DisplayFactory() : PluginFactory<Display>("awviz_common", "awviz_common::Display")
@@ -26,11 +30,18 @@ DisplayFactory::DisplayFactory() : PluginFactory<Display>("awviz_common", "awviz
       tinyxml2::XMLDocument document;
       document.LoadFile(xml_path.c_str());
       auto * config = document.RootElement();
-      if (!has_root_node(config) || !has_library_root(config)) {
+      if (!has_root_node(config)) {
         continue;
       }
 
-      auto * library = config;
+      // Multiple libraries can be enclosed by a <class_libraries> tag.
+      auto * library = strcmp(config->Value(), CLASS_LIBRARIES_TAG) == 0
+                         ? config->FirstChildElement(LIBRARY_TAG)
+                         : config;
+      if (!has_root_node(library) || !has_library_root(library)) {
+        continue;
+      }
+
       while (library) {
         cache_classes(library);
         library = library->NextSiblingElement(LIBRARY_TAG);
@@ -71,7 +82,7 @@ bool DisplayFactory::has_library_root(const tinyxml2::XMLElement * element) cons
 
 void DisplayFactory::cache_classes(const tinyxml2::XMLElement * library)
 {
-  auto element = library->FirstChildElement();
+  auto element = library->FirstChildElement(CLASS_TAG);
   while (element) {
     const auto derived = lookup_derived_class(element);
     const auto current = lookup_class_id(element, derived);

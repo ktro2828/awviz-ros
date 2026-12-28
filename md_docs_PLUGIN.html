@@ -270,7 +270,9 @@ Autoware Messages</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyLeft"></td><td class="markdownTableBodyLeft"><code>TrackedObjects</code>   </td><td class="markdownTableBodyLeft"><code><a class="el" href="classawviz__plugin_1_1TrackedObjectsDisplay.html">awviz_plugin::TrackedObjectsDisplay</a></code>    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyLeft"></td><td class="markdownTableBodyLeft"><code>PredictedObjects</code>   </td><td class="markdownTableBodyLeft"><code><a class="el" href="classawviz__plugin_1_1PredictedObjectsDisplay.html" title="Display plugin of autoware_perception_msgs::msg::PredictedObjects.">awviz_plugin::PredictedObjectsDisplay</a></code>   </td></tr>
+<td class="markdownTableBodyLeft"></td><td class="markdownTableBodyLeft"><code>PredictedObjects</code>   </td><td class="markdownTableBodyLeft"><code><a class="el" href="classawviz__plugin_1_1PredictedObjectsDisplay.html" title="Display plugin of autoware_perception_msgs::msg::PredictedObjects.">awviz_plugin::PredictedObjectsDisplay</a></code>    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><code>autoware_planning_msgs</code>   </td><td class="markdownTableBodyLeft"><code>Trajectory</code>   </td><td class="markdownTableBodyLeft"><code><a class="el" href="classawviz__plugin_1_1TrajectoryDisplay.html" title="A display plugin for autoware_planning_msgs::msg::Trajectory.">awviz_plugin::TrajectoryDisplay</a></code>   </td></tr>
 </table>
 <h1><a class="anchor" id="autotoc_md22"></a>
 Custom Plugin Definition</h1>
@@ -332,8 +334,7 @@ Example</h2>
 <div class="line"><span class="keywordtype">void</span> FooDisplay::log_message(my_custom_msgs::msg::Foo::ConstSharedPtr msg)</div>
 <div class="line">{</div>
 <div class="line">    log_timestamp(rclcpp::Time(msg-&gt;stamp.sec, msg-&gt;stamp.nanosec));</div>
-<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> entity_path = resolve_entity_path(msg-&gt;header.frame_id);</div>
-<div class="line">    stream_-&gt;log(property_.entity(), rerun::Scalar(msg-&gt;data));</div>
+<div class="line">    stream_-&gt;log(property_.entity(), rerun::Scalars(<span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(msg-&gt;data)));</div>
 <div class="line">}</div>
 <div class="line">}  <span class="comment">// namespace my_custom_plugin</span></div>
 <div class="line"> </div>
@@ -346,10 +347,10 @@ Example</h2>
 3. Plugin Declaration XML</h3>
 <p>Edit <code>plugin_description.xml</code> with the following code:</p>
 <div class="fragment"><div class="line">&lt;<span class="keywordtype">library</span> <span class="keyword">path</span>=<span class="stringliteral">&quot;my_custom_plugin&quot;</span>&gt;</div>
-<div class="line">    &lt;<span class="keywordtype">class</span> <span class="keyword">name</span>=<span class="stringliteral">&quot;my_custom_plugin/FooDisplay&quot;</span> <span class="keyword">type</span>=<span class="stringliteral">&quot;my_custom_display::FooDisplay&quot;</span></div>
+<div class="line">    &lt;<span class="keywordtype">class</span> <span class="keyword">name</span>=<span class="stringliteral">&quot;my_custom_plugin/FooDisplay&quot;</span> <span class="keyword">type</span>=<span class="stringliteral">&quot;my_custom_plugin::FooDisplay&quot;</span></div>
 <div class="line">        <span class="keyword">base_class_type</span>=<span class="stringliteral">&quot;awviz_common::Display&quot;</span>&gt;</div>
 <div class="line">        &lt;<span class="keywordtype">description</span>&gt;<span class="keyword">Some</span> <span class="keyword">description</span> <span class="keyword">of</span> <span class="keyword">the</span> <span class="keyword">plugin.</span>&lt;/<span class="keywordtype">description</span>&gt;</div>
-<div class="line">        &lt;<span class="keywordtype">message_type</span>&gt;<span class="keyword">my_custom_msgs</span>/<span class="keyword">msg</span>/<span class="keyword">FooDisplay</span>&lt;/<span class="keywordtype">message_type</span>&gt;</div>
+<div class="line">        &lt;<span class="keywordtype">message_type</span>&gt;<span class="keyword">my_custom_msgs</span>/<span class="keyword">msg</span>/<span class="keyword">Foo</span>&lt;/<span class="keywordtype">message_type</span>&gt;</div>
 <div class="line">    &lt;/<span class="keywordtype">class</span>&gt;</div>
 <div class="line">&lt;/<span class="keywordtype">library</span>&gt;</div>
 </div><!-- fragment --><p>XML tag and attribute represent followings:</p>
@@ -372,10 +373,11 @@ Example</h2>
 <div class="line"> </div>
 <div class="line"># -------- find dependencies --------</div>
 <div class="line">find_package(ament_cmake_auto REQUIRED)</div>
+<div class="line">find_package(rerun_sdk REQUIRED)</div>
 <div class="line">ament_auto_find_build_dependencies()</div>
 <div class="line"> </div>
 <div class="line"># -------- link targets --------</div>
-<div class="line">add_library(${PROJECT_NAME} SHARED ${CMAKE_CURRENT_SOURCE_DIR}/src/foo.cpp)</div>
+<div class="line">add_library(${PROJECT_NAME} SHARED ${CMAKE_CURRENT_SOURCE_DIR}/src/foo_display.cpp)</div>
 <div class="line">target_include_directories(${PROJECT_NAME} PUBLIC</div>
 <div class="line">  $&lt;BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include&gt;</div>
 <div class="line">  $&lt;INSTALL_INTERFACE:include&gt;</div>

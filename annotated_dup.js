@@ -31,6 +31,7 @@ var annotated_dup =
       [ "LaneletDisplay", "classawviz__plugin_1_1LaneletDisplay.html", "classawviz__plugin_1_1LaneletDisplay" ],
       [ "LaneletLineStrips", "classawviz__plugin_1_1LaneletLineStrips.html", "classawviz__plugin_1_1LaneletLineStrips" ],
       [ "NavSatFixDisplay", "classawviz__plugin_1_1NavSatFixDisplay.html", "classawviz__plugin_1_1NavSatFixDisplay" ],
+      [ "ObjectShapes", "classawviz__plugin_1_1ObjectShapes.html", "classawviz__plugin_1_1ObjectShapes" ],
       [ "PointCloud2Display", "classawviz__plugin_1_1PointCloud2Display.html", "classawviz__plugin_1_1PointCloud2Display" ],
       [ "PredictedObjectsDisplay", "classawviz__plugin_1_1PredictedObjectsDisplay.html", "classawviz__plugin_1_1PredictedObjectsDisplay" ],
       [ "TrackedObjectsDisplay", "classawviz__plugin_1_1TrackedObjectsDisplay.html", "classawviz__plugin_1_1TrackedObjectsDisplay" ],

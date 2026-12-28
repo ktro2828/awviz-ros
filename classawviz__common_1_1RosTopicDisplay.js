@@ -9,6 +9,7 @@ var classawviz__common_1_1RosTopicDisplay =
     [ "log_timestamp", "classawviz__common_1_1RosTopicDisplay.html#acdbad3e5cf635deda8aaee4abc0a3a4b", null ],
     [ "log_warning_for_missing_entity", "classawviz__common_1_1RosTopicDisplay.html#a4db210590bcf97a8591739420721b8ab", null ],
     [ "log_warning_text", "classawviz__common_1_1RosTopicDisplay.html#a1f85d6f12b60956114154b8f889cf68b", null ],
+    [ "qos", "classawviz__common_1_1RosTopicDisplay.html#aea88604b0f4d827aad8013ba05c1bd66", null ],
     [ "resolve_entity_path", "classawviz__common_1_1RosTopicDisplay.html#a5284b79894ee32f43e5488aecf67c547", null ],
     [ "set_property", "classawviz__common_1_1RosTopicDisplay.html#a3dde0bed95dfd1c37c8c9636b5ec9707", null ],
     [ "start", "classawviz__common_1_1RosTopicDisplay.html#ad1d2bcce0dc594911624a1d384261842", null ],

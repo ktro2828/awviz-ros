@@ -284,6 +284,9 @@ Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
+<tr class="memitem:a68902890955cd2bba623443d4ca99e32"><td class="memItemLeft" align="right" valign="top">rclcpp::QoS&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__plugin_1_1LaneletDisplay.html#a68902890955cd2bba623443d4ca99e32">qos</a> () const override</td></tr>
+<tr class="memdesc:a68902890955cd2bba623443d4ca99e32"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the QoS profile to receive the map even if it was published before subscribing.  <br /></td></tr>
+<tr class="separator:a68902890955cd2bba623443d4ca99e32"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab568a553312e3b88317b99efeefc64d1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__plugin_1_1LaneletDisplay.html#ab568a553312e3b88317b99efeefc64d1">log_message</a> (typename autoware_map_msgs::msg::LaneletMapBin::ConstSharedPtr msg) override</td></tr>
 <tr class="separator:ab568a553312e3b88317b99efeefc64d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pro_methods_classawviz__common_1_1RosTopicDisplay"><td colspan="2" onclick="javascript:toggleInherit('pro_methods_classawviz__common_1_1RosTopicDisplay')"><img src="closed.png" alt="-"/>&#160;Protected Member Functions inherited from <a class="el" href="classawviz__common_1_1RosTopicDisplay.html">awviz_common::RosTopicDisplay&lt; autoware_map_msgs::msg::LaneletMapBin &gt;</a></td></tr>
@@ -299,6 +302,9 @@ Protected Member Functions</h2></td></tr>
 <tr class="memitem:a1f85d6f12b60956114154b8f889cf68b inherit pro_methods_classawviz__common_1_1RosTopicDisplay"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1RosTopicDisplay.html#a1f85d6f12b60956114154b8f889cf68b">log_warning_text</a> (const std::string &amp;message) const</td></tr>
 <tr class="memdesc:a1f85d6f12b60956114154b8f889cf68b inherit pro_methods_classawviz__common_1_1RosTopicDisplay"><td class="mdescLeft">&#160;</td><td class="mdescRight">Log a standard warning for missing entity paths.  <br /></td></tr>
 <tr class="separator:a1f85d6f12b60956114154b8f889cf68b inherit pro_methods_classawviz__common_1_1RosTopicDisplay"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aea88604b0f4d827aad8013ba05c1bd66 inherit pro_methods_classawviz__common_1_1RosTopicDisplay"><td class="memItemLeft" align="right" valign="top">virtual rclcpp::QoS&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1RosTopicDisplay.html#aea88604b0f4d827aad8013ba05c1bd66">qos</a> () const</td></tr>
+<tr class="memdesc:aea88604b0f4d827aad8013ba05c1bd66 inherit pro_methods_classawviz__common_1_1RosTopicDisplay"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the QoS profile used to subscribe the topic.  <br /></td></tr>
+<tr class="separator:aea88604b0f4d827aad8013ba05c1bd66 inherit pro_methods_classawviz__common_1_1RosTopicDisplay"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a26a2bf5e3a7b469dd4d0caf10c0658ee inherit pro_methods_classawviz__common_1_1RosTopicDisplay"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1RosTopicDisplay.html#a26a2bf5e3a7b469dd4d0caf10c0658ee">subscribe</a> ()</td></tr>
 <tr class="memdesc:a26a2bf5e3a7b469dd4d0caf10c0658ee inherit pro_methods_classawviz__common_1_1RosTopicDisplay"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start to subscribing the specified topic.  <br /></td></tr>
 <tr class="separator:a26a2bf5e3a7b469dd4d0caf10c0658ee inherit pro_methods_classawviz__common_1_1RosTopicDisplay"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -384,6 +390,35 @@ Additional Inherited Members</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a68902890955cd2bba623443d4ca99e32" name="a68902890955cd2bba623443d4ca99e32"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a68902890955cd2bba623443d4ca99e32">&#9670;&#160;</a></span>qos()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">rclcpp::QoS awviz_plugin::LaneletDisplay::qos </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">protected</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the QoS profile to receive the map even if it was published before subscribing. </p>
+
+<p>Reimplemented from <a class="el" href="classawviz__common_1_1RosTopicDisplay.html#aea88604b0f4d827aad8013ba05c1bd66">awviz_common::RosTopicDisplay&lt; autoware_map_msgs::msg::LaneletMapBin &gt;</a>.</p>
 
 </div>
 </div>

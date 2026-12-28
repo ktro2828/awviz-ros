@@ -237,6 +237,7 @@ Recommended Pattern</h2>
 <ul>
 <li>Keep heavy initialization out of the constructor.</li>
 <li>Validate entity paths inside <code>log_message()</code> and log a warning if missing.</li>
+<li>Override <code>qos()</code> if the topic needs a QoS profile other than <code>rclcpp::SensorDataQoS</code>, e.g. <code>transient_local</code> for latched topics.</li>
 </ul>
 <h1><a class="anchor" id="autotoc_md19"></a>
 ROS Message Support</h1>

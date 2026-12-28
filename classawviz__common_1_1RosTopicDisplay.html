@@ -293,6 +293,9 @@ Protected Member Functions</h2></td></tr>
 <tr class="memitem:a1f85d6f12b60956114154b8f889cf68b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1RosTopicDisplay.html#a1f85d6f12b60956114154b8f889cf68b">log_warning_text</a> (const std::string &amp;message) const</td></tr>
 <tr class="memdesc:a1f85d6f12b60956114154b8f889cf68b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Log a standard warning for missing entity paths.  <br /></td></tr>
 <tr class="separator:a1f85d6f12b60956114154b8f889cf68b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aea88604b0f4d827aad8013ba05c1bd66"><td class="memItemLeft" align="right" valign="top">virtual rclcpp::QoS&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1RosTopicDisplay.html#aea88604b0f4d827aad8013ba05c1bd66">qos</a> () const</td></tr>
+<tr class="memdesc:aea88604b0f4d827aad8013ba05c1bd66"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the QoS profile used to subscribe the topic.  <br /></td></tr>
+<tr class="separator:aea88604b0f4d827aad8013ba05c1bd66"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a26a2bf5e3a7b469dd4d0caf10c0658ee"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1RosTopicDisplay.html#a26a2bf5e3a7b469dd4d0caf10c0658ee">subscribe</a> ()</td></tr>
 <tr class="memdesc:a26a2bf5e3a7b469dd4d0caf10c0658ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start to subscribing the specified topic.  <br /></td></tr>
 <tr class="separator:a26a2bf5e3a7b469dd4d0caf10c0658ee"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -653,6 +656,38 @@ template&lt;typename MsgType &gt; </div>
 
 </div>
 </div>
+<a id="aea88604b0f4d827aad8013ba05c1bd66" name="aea88604b0f4d827aad8013ba05c1bd66"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea88604b0f4d827aad8013ba05c1bd66">&#9670;&#160;</a></span>qos()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename MsgType &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual rclcpp::QoS <a class="el" href="classawviz__common_1_1RosTopicDisplay.html">awviz_common::RosTopicDisplay</a>&lt; MsgType &gt;::qos </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">protected</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the QoS profile used to subscribe the topic. </p>
+<dl class="section return"><dt>Returns</dt><dd><code>rclcpp::SensorDataQoS</code> by default. </dd></dl>
+
+<p>Reimplemented in <a class="el" href="classawviz__plugin_1_1LaneletDisplay.html#a68902890955cd2bba623443d4ca99e32">awviz_plugin::LaneletDisplay</a>.</p>
+
+</div>
+</div>
 <a id="a5284b79894ee32f43e5488aecf67c547" name="a5284b79894ee32f43e5488aecf67c547"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5284b79894ee32f43e5488aecf67c547">&#9670;&#160;</a></span>resolve_entity_path()</h2>
 
@@ -807,7 +842,7 @@ template&lt;typename MsgType &gt; </div>
 </div><div class="memdoc">
 
 <p>Start to subscribing the specified topic. </p>
-<dl class="todo"><dt><b><a class="el" href="todo.html#_todo000001">Todo:</a></b></dt><dd>Currently, <code>rclcpp::SensorDataQoS</code> is used for QoS profile setting. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>QoS profile can be customized by overriding <code><a class="el" href="classawviz__common_1_1RosTopicDisplay.html#aea88604b0f4d827aad8013ba05c1bd66" title="Return the QoS profile used to subscribe the topic.">qos()</a></code>. </dd></dl>
 
 </div>
 </div>

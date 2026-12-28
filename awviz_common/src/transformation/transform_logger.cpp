@@ -77,7 +77,10 @@ void TransformLogger::log_transform(const TfFrame & frame)
     const auto timestamp =
       rclcpp::Time(tf_stamped.header.stamp.sec, tf_stamped.header.stamp.nanosec).seconds();
 
-    if (last_log_stamps_.count(frame.id()) > 0 && last_log_stamps_.at(frame.id()) == timestamp) {
+    // Log again even if the stamp is the same when the path was changed, e.g. static frames.
+    const auto current_log = std::make_pair(entities_->at(frame.id()), timestamp);
+    const auto last_log = last_logs_.find(frame.id());
+    if (last_log != last_logs_.end() && last_log->second == current_log) {
       return;
     }
 
@@ -89,7 +92,7 @@ void TransformLogger::log_transform(const TfFrame & frame)
       stream_->set_time_duration_secs("timestamp", timestamp);
       stream_->log(entity_path, from_msg(tf_stamped.transform));
     }
-    last_log_stamps_[frame.id()] = timestamp;
+    last_logs_[frame.id()] = current_log;
   } catch (const tf2::TransformException & ex) {
     RCLCPP_ERROR_STREAM(
       node_->get_logger(), "Failed to lookup transform: [source] " << frame.id() << ", [target] "

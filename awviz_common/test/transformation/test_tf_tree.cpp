@@ -202,6 +202,44 @@ TEST(TfTreeTest, CanLinkedTo)
   EXPECT_FALSE(tree.can_link_to(frame2, awviz_common::TF_ROOT));
 }
 
+/**
+ * Test suite for `TfTree` class.
+ *
+ * This test case includes updating the parent of the registered frame.
+ */
+TEST(TfTreeTest, InsertOrAssign)
+{
+  awviz_common::TfTree tree;
+  tree.insert_or_assign("base_link", awviz_common::TF_ROOT);
+  tree.insert_or_assign("lidar", "base_link");
+  EXPECT_EQ(tree.entity_path(tree.get_frame("lidar").value()), "/map/base_link/lidar");
+
+  // Parent is changed
+  tree.insert_or_assign("odom", awviz_common::TF_ROOT);
+  tree.insert_or_assign("base_link", "odom");
+  EXPECT_EQ(tree.entity_path(tree.get_frame("lidar").value()), "/map/odom/base_link/lidar");
+
+  // Root is never changed
+  tree.insert_or_assign(awviz_common::TF_ROOT, "earth");
+  EXPECT_TRUE(tree.get_frame(awviz_common::TF_ROOT)->is_root());
+}
+
+/**
+ * Test suite for `TfTree` class.
+ *
+ * This test case includes checking that cyclic parents don't cause an infinite loop.
+ */
+TEST(TfTreeTest, CyclicParents)
+{
+  awviz_common::TfTree tree;
+  tree.insert_or_assign("a", "b");
+  tree.insert_or_assign("b", "a");
+
+  const auto frame = tree.get_frame("a").value();
+  EXPECT_FALSE(tree.can_link_to(frame, awviz_common::TF_ROOT));
+  EXPECT_FALSE(tree.entity_path(frame).empty());
+}
+
 int main(int argc, char ** argv)
 {
   testing::InitGoogleTest(&argc, argv);

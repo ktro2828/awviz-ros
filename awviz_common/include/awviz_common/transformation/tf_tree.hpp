@@ -134,6 +134,21 @@ public:
   }
 
   /**
+   * @brief Add a new tf frame to the tree, or update its parent if it has been already registered.
+   * @note `TF_ROOT` is always the root of the tree, so that its parent is never updated.
+   *
+   * @param id Frame ID.
+   * @param parent Parent frame ID.
+   */
+  void insert_or_assign(const std::string & id, const std::string & parent)
+  {
+    if (id == TF_ROOT) {
+      return;
+    }
+    frames_.insert_or_assign(id, TfFrame(id, parent));
+  }
+
+  /**
    * @brief Return map of all frames.
    *
    * @return Shared pointer of all frames.
@@ -195,7 +210,11 @@ public:
   {
     auto current = std::make_optional<TfFrame>(frame);
     std::string entity = "/" + current->id();
+    size_t depth = 0;
     while (current && !current->is_root()) {
+      if (++depth > frames_.size()) {
+        break;  // the parents are cyclic
+      }
       current = get_frame(current->parent());
       if (current) {
         entity = "/" + current->id() + entity;
@@ -211,12 +230,17 @@ public:
    *
    * @param frame `TfFrame` object.
    * @param id Frame ID.
-   * @return Return true if the input frame can link to `id`.
+   * @return Return true if the input frame can link to `id`. Return false if any of its ancestors
+   * has not been registered yet, or the parents are cyclic.
    */
   bool can_link_to(const TfFrame & frame, const std::string & id) const
   {
     auto current = std::make_optional<TfFrame>(frame);
+    size_t depth = 0;
     while (current && !current->is_root()) {
+      if (++depth > frames_.size()) {
+        return false;  // the parents are cyclic
+      }
       current = get_frame(current->parent());
     }
     // `current` is empty if an ancestor has not been registered in the tree yet.

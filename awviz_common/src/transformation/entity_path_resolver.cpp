@@ -39,6 +39,7 @@ void EntityPathResolver::update_entity(const TfFrame & frame)
 {
   std::scoped_lock lock(*tf_tree_mtx_, *entities_mtx_);
   if (!tf_tree_ || !tf_tree_->can_link_to(frame, TF_ROOT)) {
+    entities_->erase(frame.id());  // the path is no longer valid if the parent was changed
     return;
   }
   entities_->insert_or_assign(frame.id(), tf_tree_->entity_path(frame));

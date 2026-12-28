@@ -238,6 +238,10 @@ Functions</h2></td></tr>
 <tr class="separator:ab417203fb7cd339a1454ff77d43619dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:acc123b93c4e2718673e40cdb6803783f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="test__tf__tree_8cpp.html#acc123b93c4e2718673e40cdb6803783f">TEST</a> (TfTreeTest, CanLinkedTo)</td></tr>
 <tr class="separator:acc123b93c4e2718673e40cdb6803783f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa28d850798d5670a0e25ef076bfcd430"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="test__tf__tree_8cpp.html#aa28d850798d5670a0e25ef076bfcd430">TEST</a> (TfTreeTest, InsertOrAssign)</td></tr>
+<tr class="separator:aa28d850798d5670a0e25ef076bfcd430"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeecfc6527da82777d5d242f4e6a4bf0a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="test__tf__tree_8cpp.html#aeecfc6527da82777d5d242f4e6a4bf0a">TEST</a> (TfTreeTest, CyclicParents)</td></tr>
+<tr class="separator:aeecfc6527da82777d5d242f4e6a4bf0a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3c04138a5bfe5d72780bb7e82a18e627"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="test__tf__tree_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a> (int argc, char **argv)</td></tr>
 <tr class="separator:a3c04138a5bfe5d72780bb7e82a18e627"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
@@ -271,7 +275,7 @@ Functions</h2></td></tr>
 </div>
 </div>
 <a id="acc123b93c4e2718673e40cdb6803783f" name="acc123b93c4e2718673e40cdb6803783f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acc123b93c4e2718673e40cdb6803783f">&#9670;&#160;</a></span>TEST() <span class="overload">[1/8]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#acc123b93c4e2718673e40cdb6803783f">&#9670;&#160;</a></span>TEST() <span class="overload">[1/10]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -301,7 +305,7 @@ Functions</h2></td></tr>
 </div>
 </div>
 <a id="a6f678683e27b7458a49507a0fea84aaa" name="a6f678683e27b7458a49507a0fea84aaa"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6f678683e27b7458a49507a0fea84aaa">&#9670;&#160;</a></span>TEST() <span class="overload">[2/8]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a6f678683e27b7458a49507a0fea84aaa">&#9670;&#160;</a></span>TEST() <span class="overload">[2/10]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -331,7 +335,7 @@ Functions</h2></td></tr>
 </div>
 </div>
 <a id="a58c1e8ea417995d8718764c9044b94d5" name="a58c1e8ea417995d8718764c9044b94d5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a58c1e8ea417995d8718764c9044b94d5">&#9670;&#160;</a></span>TEST() <span class="overload">[3/8]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a58c1e8ea417995d8718764c9044b94d5">&#9670;&#160;</a></span>TEST() <span class="overload">[3/10]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -363,8 +367,38 @@ When checking the ID, returns true if an item whose key is the same as the ID of
 
 </div>
 </div>
+<a id="aeecfc6527da82777d5d242f4e6a4bf0a" name="aeecfc6527da82777d5d242f4e6a4bf0a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeecfc6527da82777d5d242f4e6a4bf0a">&#9670;&#160;</a></span>TEST() <span class="overload">[4/10]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">TfTreeTest&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CyclicParents&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Test suite for <code>TfTree</code> class.</p>
+<p>This test case includes checking that cyclic parents don't cause an infinite loop. </p>
+
+</div>
+</div>
 <a id="a918b71414e89a9e7265296b29d43befb" name="a918b71414e89a9e7265296b29d43befb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a918b71414e89a9e7265296b29d43befb">&#9670;&#160;</a></span>TEST() <span class="overload">[4/8]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a918b71414e89a9e7265296b29d43befb">&#9670;&#160;</a></span>TEST() <span class="overload">[5/10]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -394,7 +428,7 @@ When checking the ID, returns true if an item whose key is the same as the ID of
 </div>
 </div>
 <a id="ab417203fb7cd339a1454ff77d43619dc" name="ab417203fb7cd339a1454ff77d43619dc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab417203fb7cd339a1454ff77d43619dc">&#9670;&#160;</a></span>TEST() <span class="overload">[5/8]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ab417203fb7cd339a1454ff77d43619dc">&#9670;&#160;</a></span>TEST() <span class="overload">[6/10]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -425,7 +459,7 @@ When checking the ID, returns true if an item whose key is the same as the ID of
 </div>
 </div>
 <a id="a1ae80a12ad6a3ebd67de4c7ba81cd230" name="a1ae80a12ad6a3ebd67de4c7ba81cd230"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1ae80a12ad6a3ebd67de4c7ba81cd230">&#9670;&#160;</a></span>TEST() <span class="overload">[6/8]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a1ae80a12ad6a3ebd67de4c7ba81cd230">&#9670;&#160;</a></span>TEST() <span class="overload">[7/10]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -455,7 +489,7 @@ When checking the ID, returns true if an item whose key is the same as the ID of
 </div>
 </div>
 <a id="ae6f42479d263694f1d868b6961a61bf0" name="ae6f42479d263694f1d868b6961a61bf0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae6f42479d263694f1d868b6961a61bf0">&#9670;&#160;</a></span>TEST() <span class="overload">[7/8]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ae6f42479d263694f1d868b6961a61bf0">&#9670;&#160;</a></span>TEST() <span class="overload">[8/10]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -485,7 +519,7 @@ When checking the ID, returns true if an item whose key is the same as the ID of
 </div>
 </div>
 <a id="a4466617b60168644b39bc2318621db3d" name="a4466617b60168644b39bc2318621db3d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4466617b60168644b39bc2318621db3d">&#9670;&#160;</a></span>TEST() <span class="overload">[8/8]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a4466617b60168644b39bc2318621db3d">&#9670;&#160;</a></span>TEST() <span class="overload">[9/10]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -511,6 +545,36 @@ When checking the ID, returns true if an item whose key is the same as the ID of
 </div><div class="memdoc">
 <p>Test suite for the <code>TfTree</code> class.</p>
 <p>This test case includes retrieving the parent of the specified frame from the tree. If the corresponding parent frame doesn't exist returns <code>std::nullopt</code>. </p>
+
+</div>
+</div>
+<a id="aa28d850798d5670a0e25ef076bfcd430" name="aa28d850798d5670a0e25ef076bfcd430"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa28d850798d5670a0e25ef076bfcd430">&#9670;&#160;</a></span>TEST() <span class="overload">[10/10]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">TfTreeTest&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">InsertOrAssign&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Test suite for <code>TfTree</code> class.</p>
+<p>This test case includes updating the parent of the registered frame. </p>
 
 </div>
 </div>

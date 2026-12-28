@@ -234,6 +234,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a1d36cb0971211ac49ab0a57e4bca9409"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1TfTree.html#a1d36cb0971211ac49ab0a57e4bca9409">emplace</a> (std::string &amp;&amp;id, std::string &amp;&amp;parent)</td></tr>
 <tr class="memdesc:a1d36cb0971211ac49ab0a57e4bca9409"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a new tf frame to the tree.  <br /></td></tr>
 <tr class="separator:a1d36cb0971211ac49ab0a57e4bca9409"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a175186c6f1116dd8c24afc03f333ab72"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1TfTree.html#a175186c6f1116dd8c24afc03f333ab72">insert_or_assign</a> (const std::string &amp;id, const std::string &amp;parent)</td></tr>
+<tr class="memdesc:a175186c6f1116dd8c24afc03f333ab72"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a new tf frame to the tree, or update its parent if it has been already registered.  <br /></td></tr>
+<tr class="separator:a175186c6f1116dd8c24afc03f333ab72"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a64b3ae21ccc152091e94115808d27aa6"><td class="memItemLeft" align="right" valign="top">const std::unordered_map&lt; std::string, <a class="el" href="classawviz__common_1_1TfFrame.html">TfFrame</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1TfTree.html#a64b3ae21ccc152091e94115808d27aa6">get_frames</a> () const</td></tr>
 <tr class="memdesc:a64b3ae21ccc152091e94115808d27aa6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return map of all frames.  <br /></td></tr>
 <tr class="separator:a64b3ae21ccc152091e94115808d27aa6"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -327,7 +330,7 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Return true if the input frame can link to <code>id</code>. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Return true if the input frame can link to <code>id</code>. Return false if any of its ancestors has not been registered yet, or the parents are cyclic. </dd></dl>
 
 </div>
 </div>
@@ -655,6 +658,52 @@ Public Member Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Parent <code><a class="el" href="classawviz__common_1_1TfFrame.html" title="A class to represent a TF frame information.">TfFrame</a></code> object. If there is no parent, returns <code>nullptr</code>. </dd></dl>
+
+</div>
+</div>
+<a id="a175186c6f1116dd8c24afc03f333ab72" name="a175186c6f1116dd8c24afc03f333ab72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a175186c6f1116dd8c24afc03f333ab72">&#9670;&#160;</a></span>insert_or_assign()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void awviz_common::TfTree::insert_or_assign </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>parent</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Add a new tf frame to the tree, or update its parent if it has been already registered. </p>
+<dl class="section note"><dt>Note</dt><dd><code>TF_ROOT</code> is always the root of the tree, so that its parent is never updated.</dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>Frame ID. </td></tr>
+    <tr><td class="paramname">parent</td><td>Parent frame ID. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

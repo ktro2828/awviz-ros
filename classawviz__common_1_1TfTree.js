@@ -10,5 +10,6 @@ var classawviz__common_1_1TfTree =
     [ "entity_path", "classawviz__common_1_1TfTree.html#ade07b0e6472fb186a07f1f6eabb27ab7", null ],
     [ "get_frame", "classawviz__common_1_1TfTree.html#adfa05fe186c01b830b3daa1c2781953d", null ],
     [ "get_frames", "classawviz__common_1_1TfTree.html#a64b3ae21ccc152091e94115808d27aa6", null ],
-    [ "get_parent", "classawviz__common_1_1TfTree.html#a425c7304b46fac6663bf396ac9abcb14", null ]
+    [ "get_parent", "classawviz__common_1_1TfTree.html#a425c7304b46fac6663bf396ac9abcb14", null ],
+    [ "insert_or_assign", "classawviz__common_1_1TfTree.html#a175186c6f1116dd8c24afc03f333ab72", null ]
 ];

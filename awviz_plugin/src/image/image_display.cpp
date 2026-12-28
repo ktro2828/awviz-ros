@@ -38,7 +38,13 @@ void ImageDisplay::log_message(sensor_msgs::msg::Image::ConstSharedPtr msg)
 
   // NOTE: Depth image is not supported yet.
   try {
-    const auto & rgb = cv_bridge::toCvCopy(msg, "rgb8")->image;
+    // Hold the pointer: `image` is owned by it and must outlive the logging below.
+    const auto cv_image = cv_bridge::toCvCopy(msg, "rgb8");
+    if (!cv_image) {
+      log_warning_text(property_.topic() + " could not be decoded");
+      return;
+    }
+    const auto & rgb = cv_image->image;
 
     if (rgb.empty() || rgb.cols == 0 || rgb.rows == 0) {
       log_warning_text(property_.topic() + " decoded to an empty image");

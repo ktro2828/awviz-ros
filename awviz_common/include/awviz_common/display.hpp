@@ -27,7 +27,6 @@
 #include <memory>
 #include <optional>
 #include <string>
-#include <unordered_map>
 #include <utility>
 
 namespace awviz_common
@@ -48,7 +47,7 @@ enum class DisplayState : uint8_t {
  * Lifecycle expectations:
  * - Created: constructor runs (do not access ROS/Rerun resources here).
  * - Initialized: initialize(node, stream) is called.
- * - Configured: set_property(topic, entity_roots) is called.
+ * - Configured: set_property(topic) is called.
  * - Running: start() is called and subscriptions should be active.
  * - After end(): end() is called, subscriptions should be released, and the display returns to the
  *   Configured phase (ready to be started again).
@@ -81,11 +80,8 @@ public:
   /**
    * @brief Set attributes of property.
    * @param topic Name of topic.
-   * @param entity Entity path of the record.
    */
-  virtual void set_property(
-    const std::string & topic,
-    const std::shared_ptr<std::unordered_map<std::string, std::string>> entity_roots) = 0;
+  virtual void set_property(const std::string & topic) = 0;
 
   /**
    * @brief Start to display.
@@ -154,14 +150,10 @@ public:
   /**
    * @brief Set status of attributes.
    * @param topic Name of topic.
-   * @param entity Entity path of the record.
    */
-  void set_property(
-    const std::string & topic,
-    const std::shared_ptr<std::unordered_map<std::string, std::string>> entity_roots) override
+  void set_property(const std::string & topic) override
   {
     property_.set_topic(topic);
-    property_.set_entity_roots(entity_roots);
     set_state(DisplayState::kConfigured);
   }
 
@@ -237,15 +229,17 @@ protected:
   }
 
   /**
-   * @brief Resolve an entity path from the given frame ID.
-   * @param frame_id Frame ID to resolve.
-   * @param include_topic If true, append the topic name to the entity root.
-   * @return Resolved entity path or std::nullopt if not found.
+   * @brief Return the entity path of the topic after specifying the frame of its data.
+   * @deprecated Use `entity_in_frame()` or `image_entity_in_frame()` instead.
+   * @param frame_id Frame ID of the data.
+   * @param include_topic Set false for images.
+   * @return Entity path or std::nullopt if the frame ID is empty.
    */
-  std::optional<std::string> resolve_entity_path(
-    const std::string & frame_id, bool include_topic = true) const
+  [[deprecated(
+    "use entity_in_frame() or image_entity_in_frame() instead")]] std::optional<std::string>
+  resolve_entity_path(const std::string & frame_id, bool include_topic = true) const
   {
-    return include_topic ? property_.entity(frame_id) : property_.entity_without_topic(frame_id);
+    return include_topic ? entity_in_frame(frame_id) : image_entity_in_frame(frame_id);
   }
 
   /**
@@ -322,7 +316,6 @@ protected:
   /**
    * @brief Log subscribed ROS message to recording stream.
    * @param msg Constant shared pointer of ROS message.
-   * @note Currently, if the corresponding entity path doesn't exist this just logs warning as text.
    */
   virtual void log_message(typename MsgType::ConstSharedPtr msg) = 0;
 

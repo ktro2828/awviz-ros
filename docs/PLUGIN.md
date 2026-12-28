@@ -8,7 +8,7 @@ A display instance follows a simple lifecycle. Implementations should assume the
 
 1. **Created**: Constructor runs. Do not access ROS or Rerun resources here.
 2. **Initialized**: `initialize(node, stream)` is called. You may store the node/stream.
-3. **Configured**: `set_property(topic, entity_roots)` is called. Topic/entity settings are ready.
+3. **Configured**: `set_property(topic)` is called. The topic name is ready.
 4. **Running**: `start()` is called. Subscriptions should be created here.
 5. **Stopped (back to Configured)**: `end()` is called. Subscriptions should be released, but the display remains configured and may be started again.
 
@@ -21,8 +21,22 @@ A display instance follows a simple lifecycle. Implementations should assume the
 ### Recommended Pattern
 
 - Keep heavy initialization out of the constructor.
-- Validate entity paths inside `log_message()` and log a warning if missing.
+- Call `log_timestamp()` first in `log_message()`, and log data to the entity path returned by `entity_in_frame(frame_id)`.
+  - Use `image_entity_in_frame(frame_id)` for images, and `frame_logger_->set_pinhole(frame_id, pinhole)` for camera parameters.
 - Override `qos()` if the topic needs a QoS profile other than `rclcpp::SensorDataQoS`, e.g. `transient_local` for latched topics.
+
+## Entity Paths and Coordinate Frames
+
+Data of each topic is logged to the entity path with the same name as the topic, e.g. `/sensing/points`.
+The entity path doesn't depend on the TF tree. Instead, the frame ID of the data is logged as `rerun::CoordinateFrame`.
+
+Transforms are logged to `/tf/<FrameID>` with the names of their parent and child, and Rerun resolves the tree.
+
+The origin of the view is the fixed frame, which is the root of the TF tree containing `map`, or the root of the first tree if there is no `map`.
+Data is not displayed while its frame is not connected to the fixed frame.
+
+Images are logged with the pinhole of the camera whose frame ID is the same.
+They are displayed only in a 2D view until `CameraInfo` is received.
 
 ## ROS Message Support
 

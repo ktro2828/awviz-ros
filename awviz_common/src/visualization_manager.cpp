@@ -25,8 +25,7 @@ VisualizationManager::VisualizationManager(
   stream_(std::move(stream)),
   tf_manager_(std::make_unique<TransformationManager>(node_, stream_)),
   topic_scanner_(std::make_unique<TopicScanner>(node_)),
-  display_spawner_(std::make_unique<DisplaySpawner>(
-    node_, stream_, tf_manager_->entities(), tf_manager_->frame_logger()))
+  display_spawner_(std::make_unique<DisplaySpawner>(node_, stream_, tf_manager_->frame_logger()))
 {
   using std::chrono_literals::operator""ms;
   stream_->log_static("/", rerun::ViewCoordinates::RIGHT_HAND_Z_UP);

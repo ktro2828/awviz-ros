@@ -38,11 +38,10 @@ add_library(${PROJECT_NAME} SHARED ${awviz_common_SOURCES})
 target_include_directories(
   ${PROJECT_NAME} PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
                          $<INSTALL_INTERFACE:include>)
-target_link_libraries(${PROJECT_NAME} rerun_sdk yaml-cpp)
+target_link_libraries(${PROJECT_NAME} rerun_sdk)
 # NOTE: ament_target_dependencies ensures that all dependency include
 # directories are ordered correctly when using an overlay workspace
-ament_target_dependencies(${PROJECT_NAME} rclcpp pluginlib tf2 tf2_ros geometry_msgs
-                          tf2_msgs)
+ament_target_dependencies(${PROJECT_NAME} rclcpp pluginlib geometry_msgs tf2_msgs)
 
 # -------- install targets --------
 install(
@@ -79,11 +78,6 @@ install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Config.cmake
 if(BUILD_TESTING)
   set(test_files
       test/transformation/test_frame_logger.cpp
-      test/transformation/test_tf_frame.cpp
-      test/transformation/test_tf_tree.cpp
-      test/transformation/test_entity_path_resolver.cpp
-      test/transformation/test_tf_tree_updater.cpp
-      test/transformation/test_transform_logger.cpp
       test/test_display.cpp
       test/test_property.cpp)
   foreach(test_file IN LISTS test_files)

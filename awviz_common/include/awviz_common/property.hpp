@@ -15,10 +15,7 @@
 #ifndef AWVIZ_COMMON__PROPERTY_HPP_
 #define AWVIZ_COMMON__PROPERTY_HPP_
 
-#include <memory>
-#include <optional>
 #include <string>
-#include <unordered_map>
 
 namespace awviz_common
 {
@@ -34,12 +31,8 @@ public:
    * @brief Construct instance.
    * @param type ROS msg type.
    * @param topic Name of topic.
-   * @param entity_roots Root entity paths to recording.
    */
-  RosTopicProperty(
-    const std::string & type, const std::string & topic,
-    const std::shared_ptr<std::unordered_map<std::string, std::string>> entity_roots)
-  : type_(type), topic_(topic), entity_roots_(entity_roots)
+  RosTopicProperty(const std::string & type, const std::string & topic) : type_(type), topic_(topic)
   {
   }
 
@@ -54,16 +47,6 @@ public:
    * @param topic Name of topic.
    */
   void set_topic(const std::string & topic) { topic_ = topic; }
-
-  /**
-   * @brief Set entity path of record.
-   * @param entity Entity path of record.
-   */
-  void set_entity_roots(
-    const std::shared_ptr<std::unordered_map<std::string, std::string>> entity_roots)
-  {
-    entity_roots_ = entity_roots;
-  }
 
   /**
    * @brief Get ROS message type.
@@ -83,45 +66,11 @@ public:
    */
   const std::string & entity() const noexcept { return topic_; }
 
-  /**
-   * @brief Return the entity path using the corresponding root and its frame ID with its topic.
-   *
-   * @param frame_id Frame ID.
-   * @return Return "/<Root>/<FrameID>/<Topic>" if the corresponding root exists, otherwise return
-   * `std::nullopt`.
-   */
-  std::optional<std::string> entity(const std::string & frame_id) const noexcept
-  {
-    if (entity_roots_ && entity_roots_->count(frame_id) > 0) {
-      return entity_roots_->at(frame_id) + topic_;
-    } else {
-      return std::nullopt;
-    }
-  }
-
-  /**
-   * @brief Return the entity path using the corresponding root and its frame ID without its topic.
-   *
-   * @param frame_id Frame ID.
-   * @return Return "/<Root>/<FrameID>" if the corresponding root exists, otherwise return
-   * `std::nullopt`.
-   */
-  std::optional<std::string> entity_without_topic(const std::string & frame_id) const noexcept
-  {
-    if (entity_roots_ && entity_roots_->count(frame_id) > 0) {
-      return entity_roots_->at(frame_id);
-    } else {
-      return std::nullopt;
-    }
-  }
-
-  bool is_initialized() const { return !type_.empty() && !topic_.empty() && entity_roots_; }
+  bool is_initialized() const { return !type_.empty() && !topic_.empty(); }
 
 private:
   std::string type_;   //!< Type of ROS message.
   std::string topic_;  //!< Name of topic.
-  std::shared_ptr<std::unordered_map<std::string, std::string>>
-    entity_roots_;  //!< Entity root paths of recording.
 };
 }  // namespace awviz_common
 

@@ -16,8 +16,6 @@
 
 #include <autoware_lanelet2_extension/regulatory_elements/autoware_traffic_light.hpp>
 
-#include <autoware_perception_msgs/msg/traffic_light_element.hpp>
-
 #include <algorithm>
 #include <cmath>
 #include <iterator>
@@ -35,6 +33,10 @@ namespace awviz_plugin
 namespace
 {
 using Element = autoware_perception_msgs::msg::TrafficLightElement;
+using lanelet::BasicPoint3d;
+using lanelet::autoware::AutowareTrafficLight;
+
+constexpr double MIN_LENGTH = 1e-3;  //!< Minimum length regarded as valid [m].
 
 /**
  * @brief Convert the color in the map to the one defined in `TrafficLightElement`.
@@ -75,11 +77,20 @@ uint8_t to_shape(const std::string & arrow)
 }
 
 /**
- * @brief Return the housing of the traffic light without bulbs.
+ * @brief Return the subtype of the traffic light, or an empty string if it is not specified.
  */
-std::optional<TrafficLight> convert_housing(const lanelet::ConstLineStringOrPolygon3d & primitive)
+std::string get_subtype(const lanelet::ConstLineStringOrPolygon3d & primitive)
 {
-  std::vector<lanelet::BasicPoint3d> points;
+  const auto it = primitive.attributes().find("subtype");
+  return it == primitive.attributes().end() ? "" : it->second.value();
+}
+
+/**
+ * @brief Return the points of the traffic light. The first one is the left bottom.
+ */
+std::vector<BasicPoint3d> get_points(const lanelet::ConstLineStringOrPolygon3d & primitive)
+{
+  std::vector<BasicPoint3d> points;
   if (const auto line = primitive.lineString()) {
     // The line string is the bottom edge from the left to the right
     if (!line->empty()) {
@@ -90,69 +101,82 @@ std::optional<TrafficLight> convert_housing(const lanelet::ConstLineStringOrPoly
       points.push_back(point.basicPoint());
     }
   }
+  return points;
+}
+
+/**
+ * @brief Return the height of the traffic light, or std::nullopt if it is not valid.
+ */
+std::optional<double> get_height(
+  const lanelet::ConstLineStringOrPolygon3d & primitive, const std::vector<BasicPoint3d> & points)
+{
+  double height = 0.0;
+  const auto it = primitive.attributes().find("height");
+  if (it != primitive.attributes().end()) {
+    height = it->second.asDouble().value_or(0.0);
+  } else if (primitive.isPolygon()) {
+    const auto [bottom, top] = std::minmax_element(
+      points.begin(), points.end(), [](const auto & a, const auto & b) { return a.z() < b.z(); });
+    height = top->z() - bottom->z();
+  }
+  return std::isfinite(height) && height > MIN_LENGTH ? std::make_optional(height) : std::nullopt;
+}
+
+/**
+ * @brief Convert the traffic light in the map without bulbs.
+ */
+std::optional<TrafficLight> convert_housing(const lanelet::ConstLineStringOrPolygon3d & primitive)
+{
+  const auto points = get_points(primitive);
   if (points.empty()) {
     return std::nullopt;
   }
 
+  // Use the standard size and direction unless the map has valid ones
   TrafficLight light;
-  const auto & attributes = primitive.attributes();
-  const auto subtype = attributes.find("subtype");
-  light.is_pedestrian = subtype != attributes.end() && subtype->second.value() == "red_green";
+  light.is_pedestrian = get_subtype(primitive) == "red_green";
   light.width = light.is_pedestrian ? 0.45 : 1.25;
-  light.height = light.is_pedestrian ? 0.85 : 0.45;
-  light.right = lanelet::BasicPoint3d(1.0, 0.0, 0.0);
+  light.height = get_height(primitive, points).value_or(light.is_pedestrian ? 0.85 : 0.45);
+  light.right = BasicPoint3d(1.0, 0.0, 0.0);
+  light.origin = points.front();
 
-  // The other end is the farthest point in the horizontal direction
-  const auto & start = points.front();
-  double max_distance = 1e-3;
-  double min_z = start.z();
-  double max_z = start.z();
+  // The right end is the farthest point in the horizontal direction
+  double max_distance = MIN_LENGTH;
   for (const auto & point : points) {
-    const lanelet::BasicPoint3d diff(point.x() - start.x(), point.y() - start.y(), 0.0);
+    BasicPoint3d diff = point - points.front();
+    diff.z() = 0.0;
     if (diff.norm() > max_distance) {
       max_distance = diff.norm();
       light.width = max_distance;
       light.right = diff / max_distance;
     }
-    min_z = std::min(min_z, point.z());
-    max_z = std::max(max_z, point.z());
-  }
-  light.origin = lanelet::BasicPoint3d(start.x(), start.y(), min_z);
-
-  double height = max_z - min_z;
-  if (const auto it = attributes.find("height"); it != attributes.end()) {
-    height = it->second.asDouble().value_or(0.0);
-  } else if (!primitive.isPolygon()) {
-    height = 0.0;
-  }
-  if (std::isfinite(height) && height > 1e-3) {
-    light.height = height;
+    light.origin.z() = std::min(light.origin.z(), point.z());
   }
   return light;
 }
 
 /**
- * @brief Set the bulbs at the standard positions in Japan.
+ * @brief Return the bulbs at the standard positions in Japan.
  */
-void set_standard_bulbs(TrafficLight & light)
+std::vector<LightBulb> create_standard_bulbs(const TrafficLight & light)
 {
   const auto w = light.width;
   const auto h = light.height;
   if (light.is_pedestrian) {
-    light.bulbs = {
-      {Element::RED, Element::CIRCLE, w / 2.0, h * 0.71},
-      {Element::GREEN, Element::CIRCLE, w / 2.0, h * 0.29}};
-  } else if (w >= h) {
-    light.bulbs = {
-      {Element::GREEN, Element::CIRCLE, w * 0.18, h / 2.0},
-      {Element::AMBER, Element::CIRCLE, w * 0.5, h / 2.0},
-      {Element::RED, Element::CIRCLE, w * 0.82, h / 2.0}};
-  } else {
-    light.bulbs = {
-      {Element::RED, Element::CIRCLE, w / 2.0, h * 0.82},
-      {Element::AMBER, Element::CIRCLE, w / 2.0, h * 0.5},
-      {Element::GREEN, Element::CIRCLE, w / 2.0, h * 0.18}};
+    return {
+      {Element::RED, Element::CIRCLE, w * 0.5, h * 0.71},
+      {Element::GREEN, Element::CIRCLE, w * 0.5, h * 0.29}};
   }
+  if (w >= h) {
+    return {
+      {Element::GREEN, Element::CIRCLE, w * 0.18, h * 0.5},
+      {Element::AMBER, Element::CIRCLE, w * 0.5, h * 0.5},
+      {Element::RED, Element::CIRCLE, w * 0.82, h * 0.5}};
+  }
+  return {
+    {Element::RED, Element::CIRCLE, w * 0.5, h * 0.82},
+    {Element::AMBER, Element::CIRCLE, w * 0.5, h * 0.5},
+    {Element::GREEN, Element::CIRCLE, w * 0.5, h * 0.18}};
 }
 
 /**
@@ -165,19 +189,17 @@ void add_bulbs(const lanelet::ConstLineString3d & bulbs, std::vector<TrafficLigh
     return;
   }
   const auto distance = [&](const TrafficLight & light) {
-    const lanelet::BasicPoint3d up(0.0, 0.0, light.height / 2.0);
-    const lanelet::BasicPoint3d center = light.origin + light.right * (light.width / 2.0) + up;
-    return (bulbs.front().basicPoint() - center).norm();
+    return (bulbs.front().basicPoint() - light.center()).norm();
   };
   auto & light = *std::min_element(
     lights.begin(), lights.end(),
     [&](const auto & a, const auto & b) { return distance(a) < distance(b); });
 
   for (const auto & bulb : bulbs) {
-    const lanelet::BasicPoint3d diff = bulb.basicPoint() - light.origin;
-    light.bulbs.push_back(
-      {to_color(bulb.attributeOr("color", std::string())),
-       to_shape(bulb.attributeOr("arrow", std::string())), diff.dot(light.right), diff.z()});
+    const BasicPoint3d diff = bulb.basicPoint() - light.origin;
+    const auto color = to_color(bulb.attributeOr("color", std::string()));
+    const auto shape = to_shape(bulb.attributeOr("arrow", std::string()));
+    light.bulbs.push_back({color, shape, diff.dot(light.right), diff.z()});
   }
 }
 
@@ -193,34 +215,71 @@ void fit_housing(TrafficLight & light)
   std::vector<LightBulb> circles;
   std::copy_if(
     light.bulbs.begin(), light.bulbs.end(), std::back_inserter(circles),
-    [](const auto & bulb) { return bulb.shape == Element::CIRCLE; });
+    [](const auto & bulb) { return bulb.is_circle(); });
   if (circles.size() < 2) {
     return;
   }
 
-  const auto [min_x, max_x] = std::minmax_element(
-    circles.begin(), circles.end(), [](const auto & a, const auto & b) { return a.x < b.x; });
-  const auto [min_z, max_z] = std::minmax_element(
+  // Some maps have arrows at the same position as circles. Move them below the circles.
+  const auto [lowest, highest] = std::minmax_element(
     circles.begin(), circles.end(), [](const auto & a, const auto & b) { return a.z < b.z; });
-  const auto left = min_x->x - MARGIN;
-  const auto bottom = min_z->z - MARGIN;
-  light.width = max_x->x - min_x->x + 2.0 * MARGIN;
-  light.height = max_z->z - min_z->z + 2.0 * MARGIN;
-  light.origin += light.right * left + lanelet::BasicPoint3d(0.0, 0.0, bottom);
-
   for (auto & bulb : light.bulbs) {
-    // Some maps have arrows at the same position as circles
-    const bool is_overlapped =
-      bulb.shape != Element::CIRCLE &&
-      std::any_of(circles.begin(), circles.end(), [&](const auto & circle) {
-        return std::hypot(circle.x - bulb.x, circle.z - bulb.z) < MARGIN;
-      });
-    if (is_overlapped) {
-      bulb.z = min_z->z - ARROW_INTERVAL;
+    const auto is_overlapped = [&bulb](const LightBulb & circle) {
+      return std::hypot(circle.x - bulb.x, circle.z - bulb.z) < MARGIN;
+    };
+    if (!bulb.is_circle() && std::any_of(circles.begin(), circles.end(), is_overlapped)) {
+      bulb.z = lowest->z - ARROW_INTERVAL;
     }
+  }
+
+  const auto [leftmost, rightmost] = std::minmax_element(
+    circles.begin(), circles.end(), [](const auto & a, const auto & b) { return a.x < b.x; });
+  const double left = leftmost->x - MARGIN;
+  const double bottom = lowest->z - MARGIN;
+  light.width = rightmost->x - leftmost->x + 2.0 * MARGIN;
+  light.height = highest->z - lowest->z + 2.0 * MARGIN;
+  light.origin += light.right * left + BasicPoint3d(0.0, 0.0, bottom);
+
+  // Positions of bulbs are relative to the housing
+  for (auto & bulb : light.bulbs) {
     bulb.x -= left;
     bulb.z -= bottom;
   }
+}
+
+/**
+ * @brief Return the center of the lanelet, or std::nullopt if it doesn't have points.
+ */
+std::optional<BasicPoint3d> get_center(const lanelet::ConstLanelet & lanelet)
+{
+  BasicPoint3d sum(0.0, 0.0, 0.0);
+  size_t num_points = 0;
+  for (const auto & bound : {lanelet.leftBound(), lanelet.rightBound()}) {
+    for (const auto & point : bound) {
+      sum += point.basicPoint();
+      ++num_points;
+    }
+  }
+  if (num_points == 0) {
+    return std::nullopt;
+  }
+  return sum / static_cast<double>(num_points);
+}
+
+/**
+ * @brief Return IDs of traffic lights of the crosswalk except for ones for vehicles.
+ */
+std::vector<int64_t> get_crosswalk_light_ids(const lanelet::ConstLanelet & crosswalk)
+{
+  std::vector<int64_t> ids;
+  for (const auto & element : crosswalk.regulatoryElementsAs<const AutowareTrafficLight>()) {
+    for (const auto & primitive : element->trafficLights()) {
+      if (get_subtype(primitive) != "red_yellow_green") {
+        ids.push_back(primitive.id());
+      }
+    }
+  }
+  return ids;
 }
 
 /**
@@ -230,56 +289,67 @@ void fit_housing(TrafficLight & light)
 void set_pedestrian_lights(
   const lanelet::LaneletMap & lanelet_map, std::unordered_map<int64_t, TrafficLight> & lights)
 {
-  std::set<int64_t> done;
+  std::set<int64_t> done;  // Use the first crosswalk if some of them share the same traffic light
   for (const auto & lanelet : lanelet_map.laneletLayer) {
     if (lanelet.attributeOr("subtype", std::string()) != "crosswalk") {
       continue;
     }
 
-    lanelet::BasicPoint3d crosswalk(0.0, 0.0, 0.0);
-    double num_points = 0.0;
-    for (const auto & bound : {lanelet.leftBound(), lanelet.rightBound()}) {
-      for (const auto & point : bound) {
-        crosswalk += point.basicPoint();
-        num_points += 1.0;
+    const auto crosswalk_center = get_center(lanelet);
+    for (const auto id : get_crosswalk_light_ids(lanelet)) {
+      const auto it = lights.find(id);
+      if (it == lights.end() || !done.insert(id).second) {
+        continue;
       }
-    }
-
-    const auto elements =
-      lanelet.regulatoryElementsAs<const lanelet::autoware::AutowareTrafficLight>();
-    for (const auto & element : elements) {
-      for (const auto & primitive : element->trafficLights()) {
-        const auto & attributes = primitive.attributes();
-        const auto subtype = attributes.find("subtype");
-        const bool is_vehicle =
-          subtype != attributes.end() && subtype->second.value() == "red_yellow_green";
-        const auto it = lights.find(primitive.id());
-        if (is_vehicle || it == lights.end() || !done.insert(primitive.id()).second) {
-          continue;
-        }
-
-        auto & light = it->second;
-        light.is_pedestrian = true;
-        if (num_points < 1.0) {
-          continue;
-        }
-        const lanelet::BasicPoint3d front(light.right.y(), -light.right.x(), 0.0);
-        const lanelet::BasicPoint3d center = light.origin + light.right * (light.width / 2.0);
-        if ((crosswalk / num_points - center).dot(front) < 0.0) {
-          light.origin += light.right * light.width;
-          light.right = -light.right;
-          for (auto & bulb : light.bulbs) {
-            bulb.x = light.width - bulb.x;
-          }
-        }
+      auto & light = it->second;
+      light.is_pedestrian = true;
+      if (
+        crosswalk_center && (crosswalk_center.value() - light.center()).dot(light.front()) < 0.0) {
+        light.turn_around();
       }
     }
   }
 }
 
+/**
+ * @brief Add traffic lights of the regulatory element to the map.
+ */
+void add_group(const AutowareTrafficLight & element, TrafficLightMap & map)
+{
+  std::vector<int64_t> ids;
+  std::vector<TrafficLight> lights;
+  for (const auto & primitive : element.trafficLights()) {
+    if (const auto light = convert_housing(primitive)) {
+      ids.push_back(primitive.id());
+      lights.push_back(light.value());
+    }
+  }
+  for (const auto & bulbs : element.lightBulbs()) {
+    add_bulbs(bulbs, lights);
+  }
+
+  // Groups can share the same traffic light, and some of them may not have bulbs
+  for (size_t i = 0; i < ids.size(); ++i) {
+    auto & light = map.lights.try_emplace(ids[i], lights[i]).first->second;
+    if (light.bulbs.empty()) {
+      light.bulbs = lights[i].bulbs;
+    }
+  }
+  map.groups.emplace(element.id(), std::move(ids));
+}
+
 std::mutex shared_map_mutex;
 std::shared_ptr<const TrafficLightMap> shared_map;
 }  // namespace
+
+void TrafficLight::turn_around()
+{
+  origin += right * width;
+  right = -right;
+  for (auto & bulb : bulbs) {
+    bulb.x = width - bulb.x;
+  }
+}
 
 TrafficLightMap convert_traffic_lights(
   const lanelet::LaneletMap & lanelet_map, const std::string & frame_id)
@@ -288,39 +358,15 @@ TrafficLightMap convert_traffic_lights(
   output.frame_id = frame_id;
 
   for (const auto & element : lanelet_map.regulatoryElementLayer) {
-    const auto traffic_light =
-      std::dynamic_pointer_cast<const lanelet::autoware::AutowareTrafficLight>(element);
-    if (!traffic_light) {
-      continue;
+    if (const auto group = std::dynamic_pointer_cast<const AutowareTrafficLight>(element)) {
+      add_group(*group, output);
     }
-
-    std::vector<int64_t> ids;
-    std::vector<TrafficLight> lights;
-    for (const auto & primitive : traffic_light->trafficLights()) {
-      if (auto light = convert_housing(primitive)) {
-        ids.push_back(primitive.id());
-        lights.push_back(std::move(light.value()));
-      }
-    }
-    for (const auto & bulbs : traffic_light->lightBulbs()) {
-      add_bulbs(bulbs, lights);
-    }
-
-    // Groups can share the same traffic light, and some of them may not have bulbs
-    for (size_t i = 0; i < ids.size(); ++i) {
-      auto & light = output.lights.try_emplace(ids[i], lights[i]).first->second;
-      if (light.bulbs.empty()) {
-        light.bulbs = lights[i].bulbs;
-      }
-    }
-    output.groups.emplace(traffic_light->id(), std::move(ids));
   }
-
   set_pedestrian_lights(lanelet_map, output.lights);
 
   for (auto & [id, light] : output.lights) {
     if (light.bulbs.empty()) {
-      set_standard_bulbs(light);
+      light.bulbs = create_standard_bulbs(light);
     } else {
       fit_housing(light);
     }

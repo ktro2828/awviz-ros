@@ -16,6 +16,7 @@
 #define AWVIZ_PLUGIN__AUTOWARE_PERCEPTION__TRAFFIC_LIGHT_SHAPES_HPP_
 
 #include "awviz_plugin/autoware_map/traffic_light_map.hpp"
+#include "awviz_plugin/autoware_perception/traffic_light_mesh.hpp"
 
 #include <rerun.hpp>
 
@@ -26,19 +27,23 @@
 #include <map>
 #include <set>
 #include <string>
-#include <utility>
+#include <tuple>
 #include <vector>
 
 namespace awviz_plugin
 {
 /**
- * @brief Lamp of a traffic light.
+ * @brief Signal of a traffic light.
  */
-struct TrafficLightLamp
+struct TrafficLightSignal
 {
-  LightBulb bulb;  //!< Position and shape of the lamp.
-  bool is_lit;     //!< Whether the lamp is lit.
-  uint8_t color;   //!< Color of the signal if the lamp is lit.
+  uint8_t color;  //!< Color defined in `TrafficLightElement`.
+  uint8_t shape;  //!< Shape defined in `TrafficLightElement`.
+
+  bool operator<(const TrafficLightSignal & other) const
+  {
+    return std::tie(color, shape) < std::tie(other.color, other.shape);
+  }
 };
 
 /**
@@ -64,14 +69,15 @@ public:
       return false;
     }
     for (const auto id : group->second) {
-      auto & [light, signals] = signals_[id];
+      auto & [light, signals] = lights_[id];
       light = &map.lights.at(id);
       for (const auto & element : elements) {
-        if (element.status != ElementT::SOLID_OFF && element.color != ElementT::UNKNOWN) {
-          // Signals are displayed as circles if the shape is unknown
-          signals.emplace(
-            element.color, element.shape == ElementT::UNKNOWN ? ElementT::CIRCLE : element.shape);
+        if (element.status == ElementT::SOLID_OFF || element.color == ElementT::UNKNOWN) {
+          continue;
         }
+        // Signals are displayed as circles if the shape is unknown
+        const bool is_unknown_shape = element.shape == ElementT::UNKNOWN;
+        signals.insert({element.color, is_unknown_shape ? ElementT::CIRCLE : element.shape});
       }
     }
     return true;
@@ -90,10 +96,16 @@ public:
   void log(const rerun::RecordingStream & stream, const std::string & entity_path) const;
 
 private:
-  using Signals = std::set<std::pair<uint8_t, uint8_t>>;  //!< Pairs of the color and shape.
+  /**
+   * @brief Traffic light in the map and its signals.
+   */
+  struct SignaledLight
+  {
+    const TrafficLight * light;
+    std::set<TrafficLightSignal> signals;
+  };
 
-  //! Traffic lights and their signals. Key is the ID of the traffic light.
-  std::map<int64_t, std::pair<const TrafficLight *, Signals>> signals_;
+  std::map<int64_t, SignaledLight> lights_;  //!< Key is the ID of the traffic light.
 };
 }  // namespace awviz_plugin
 

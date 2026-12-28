@@ -15,6 +15,8 @@
 #ifndef AWVIZ_PLUGIN__AUTOWARE_MAP__TRAFFIC_LIGHT_MAP_HPP_
 #define AWVIZ_PLUGIN__AUTOWARE_MAP__TRAFFIC_LIGHT_MAP_HPP_
 
+#include <autoware_perception_msgs/msg/traffic_light_element.hpp>
+
 #include <lanelet2_core/LaneletMap.h>
 #include <lanelet2_core/primitives/Point.h>
 
@@ -35,6 +37,11 @@ struct LightBulb
   uint8_t shape;  //!< Shape defined in `TrafficLightElement`.
   double x;       //!< Distance from the left end of the housing [m].
   double z;       //!< Height from the bottom of the housing [m].
+
+  bool is_circle() const
+  {
+    return shape == autoware_perception_msgs::msg::TrafficLightElement::CIRCLE;
+  }
 };
 
 /**
@@ -48,6 +55,24 @@ struct TrafficLight
   double height;                 //!< Height of the housing [m].
   bool is_pedestrian;            //!< Whether it is for pedestrians.
   std::vector<LightBulb> bulbs;  //!< Bulbs. The standard ones are set if the map doesn't have them.
+
+  /**
+   * @brief Return the horizontal unit vector to the front.
+   */
+  lanelet::BasicPoint3d front() const { return {right.y(), -right.x(), 0.0}; }
+
+  /**
+   * @brief Return the center of the housing.
+   */
+  lanelet::BasicPoint3d center() const
+  {
+    return origin + right * (width / 2.0) + lanelet::BasicPoint3d(0.0, 0.0, height / 2.0);
+  }
+
+  /**
+   * @brief Turn the front to the opposite side without moving the housing and bulbs.
+   */
+  void turn_around();
 };
 
 /**

@@ -43,11 +43,13 @@ public:
     const std::string & topic, const std::string & topic_type) = 0;
 
   /**
-   * @brief Resolve a plugin lookup name for the given message type.
+   * @brief Resolve a plugin lookup name for the given topic and message type.
+   * @param topic Topic name.
    * @param topic_type ROS message type name.
    * @return Lookup name if a plugin is registered, otherwise std::nullopt.
    */
-  virtual std::optional<std::string> resolve_lookup_name(const std::string & topic_type) const = 0;
+  virtual std::optional<std::string> resolve_lookup_name(
+    const std::string & topic, const std::string & topic_type) const = 0;
 };
 
 /**
@@ -63,7 +65,8 @@ public:
   std::shared_ptr<Display> spawn(
     const std::string & topic, const std::string & topic_type) override;
 
-  std::optional<std::string> resolve_lookup_name(const std::string & topic_type) const override;
+  std::optional<std::string> resolve_lookup_name(
+    const std::string & topic, const std::string & topic_type) const override;
 
 private:
   rclcpp::Node::SharedPtr node_;

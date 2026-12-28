@@ -43,7 +43,7 @@ The origin of the 3D view is the fixed frame, which is selected in the following
 
 1. The root of the TF tree containing `map`.
 2. The root of the first TF tree if there is no `map`.
-3. The frame of the first data if there is no transform.
+3. The frame of the first data if there is no transform. Links of `robot_description` are used only if there is no other data.
 
 Data is not displayed in the 3D view while its frame is not connected to the fixed frame.
 
@@ -52,6 +52,17 @@ Data is not displayed in the 3D view while its frame is not connected to the fix
 Images are logged to their own topics together with the pinhole of the camera, which is the latest `CameraInfo` with the same frame ID.
 They are displayed only in the 2D view until `CameraInfo` is received, and the 3D view shows an error icon for them.
 
+### Robot Description
+
+URDF is displayed if the name of the topic is `robot_description`, in any namespace.
+Visual geometries are logged to `<topic>/<link>/<type>_<index>`, e.g. `/robot_description/base_link/mesh_0`, in the frame of the link.
+If a mesh file has multiple textures, it is split into `mesh_0`, `mesh_0_1` and so on.
+
+- The poses of links are received from TF, so that `robot_state_publisher` is needed.
+- Meshes are loaded in the same way as RViz. `package://` is resolved on the machine running `awviz`, so that the package needs to be sourced there.
+- The color of the material in URDF is used for the whole mesh if it is specified, otherwise colors and textures in the mesh file are used.
+- Collision geometries, textures of materials in URDF and `frame_prefix` of `robot_state_publisher` are not supported.
+
 ## ROS Message Support
 
 `awviz_plugin` exports built-in display plugins.
@@ -59,13 +70,14 @@ Even if there are ROS messages that are not supported by built-in plugins, we ca
 
 ### ROS Built-in Messages
 
-| ROS Package   | Message Type      | Plugin Type                            |
-| :------------ | :---------------- | :------------------------------------- |
-| `sensor_msgs` | `CameraInfo`      | `awviz_plugin::CameraInfoDisplay`      |
-|               | `CompressedImage` | `awviz_plugin::CompressedImageDisplay` |
-|               | `Image`           | `awviz_plugin::ImageDisplay`           |
-|               | `PointCloud2`     | `awviz_plugin::PointCloud2Display`     |
-|               | `NavSatFix`       | `awviz_plugin::NavSatFixDisplay`       |
+| ROS Package   | Message Type      | Plugin Type                             |
+| :------------ | :---------------- | :-------------------------------------- |
+| `sensor_msgs` | `CameraInfo`      | `awviz_plugin::CameraInfoDisplay`       |
+|               | `CompressedImage` | `awviz_plugin::CompressedImageDisplay`  |
+|               | `Image`           | `awviz_plugin::ImageDisplay`            |
+|               | `PointCloud2`     | `awviz_plugin::PointCloud2Display`      |
+|               | `NavSatFix`       | `awviz_plugin::NavSatFixDisplay`        |
+| `std_msgs`    | `String` (URDF)   | `awviz_plugin::RobotDescriptionDisplay` |
 
 ### Autoware Messages
 
@@ -203,6 +215,7 @@ XML tag and attribute represent followings:
   - `base_class_type`: The fully qualified base class type for the plugin. Use `awviz_common::Display`.
   - `description`: A description of the plugin and what it does.
   - `message_type`: A ROS message type that the plugin displays. Now, that is `my_custom_msgs/msg/Foo`.
+  - `topic_name`: (Optional) The plugin is used only for topics with this name in any namespace, and preferred to other plugins of the same message type. It is useful for general message types, e.g. `robot_description` of `std_msgs/msg/String`.
 
 #### 4. CMake Plugin Declaration
 

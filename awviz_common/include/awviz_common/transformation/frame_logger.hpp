@@ -64,9 +64,11 @@ public:
    *
    * @param entity_path Entity path of the data.
    * @param frame_id Frame ID of the data.
+   * @param is_static Indicate whether the data is static, i.e. logged by `log_static()`.
    * @return Return false if the frame ID is empty.
    */
-  bool log_frame(const std::string & entity_path, const std::string & frame_id);
+  bool log_frame(
+    const std::string & entity_path, const std::string & frame_id, bool is_static = false);
 
   /**
    * @brief Specify the frame of the image logged to the entity.
@@ -119,7 +121,7 @@ private:
   /**
    * @brief Add the frame of data, and update the fixed frame.
    */
-  void add_data_frame(const std::string & frame);
+  void add_data_frame(const std::string & frame, bool is_static = false);
 
   /**
    * @brief Implementation of `set_time()` without locking the mutex.
@@ -137,11 +139,12 @@ private:
   std::unordered_map<std::string, rerun::Pinhole> pinholes_;  //!< Pinholes of camera frames.
   std::string first_frame_;                                   //!< Frame of the first transform.
   std::string first_data_frame_;  //!< Frame of the first data, used if there is no transform.
-  bool has_map_{false};           //!< Indicate whether `map` has been received.
+  std::string first_static_data_frame_;  //!< Used if there are neither transforms nor other data.
+  bool has_map_{false};                  //!< Indicate whether `map` has been received.
   std::optional<std::string> fixed_frame_;   //!< Current fixed frame.
   std::optional<std::string> linked_frame_;  //!< Frame connected to the origin in the recording.
   std::optional<double> current_time_;       //!< Current time of the timeline.
-  double linked_time_{0.0};                  //!< The earliest time when it is connected.
+  std::optional<double> linked_time_;        //!< The earliest time when it is connected.
 };
 }  // namespace awviz_common
 

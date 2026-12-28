@@ -60,14 +60,27 @@ const std::set<std::string> & DisplayFactory::get_message_types(const std::strin
   return msg_type_buffer_[lookup_name];
 }
 
-std::optional<std::string> DisplayFactory::get_class_lookup_name(const std::string & msg_type) const
+std::optional<std::string> DisplayFactory::get_class_lookup_name(
+  const std::string & msg_type, const std::string & topic) const
 {
+  const auto topic_name = topic.substr(topic.rfind('/') + 1);
+
+  std::optional<std::string> output;
   for (const auto & [class_id, msg_types] : msg_type_buffer_) {
-    if (msg_types.find(msg_type) != msg_types.cend()) {
-      return class_id;
+    if (msg_types.find(msg_type) == msg_types.cend()) {
+      continue;
+    }
+
+    const auto topic_names = topic_name_buffer_.find(class_id);
+    if (topic_names != topic_name_buffer_.cend()) {
+      if (topic_names->second.count(topic_name) > 0) {
+        return class_id;
+      }
+    } else if (!output) {
+      output = class_id;
     }
   }
-  return {};
+  return output;
 }
 
 bool DisplayFactory::has_root_node(const tinyxml2::XMLElement * element) const
@@ -87,28 +100,31 @@ void DisplayFactory::cache_classes(const tinyxml2::XMLElement * library)
     const auto derived = lookup_derived_class(element);
     const auto current = lookup_class_id(element, derived);
 
-    msg_type_buffer_[current] = parse_message_types(element);
+    msg_type_buffer_[current] = parse_texts(element, MESSAGE_TYPE_TAG);
+    const auto topic_names = parse_texts(element, TOPIC_NAME_TAG);
+    if (!topic_names.empty()) {
+      topic_name_buffer_[current] = topic_names;
+    }
 
     // search child element
     element = element->NextSiblingElement(CLASS_TAG);
   }
 }
 
-std::set<std::string> DisplayFactory::parse_message_types(
-  const tinyxml2::XMLElement * element) const
+std::set<std::string> DisplayFactory::parse_texts(
+  const tinyxml2::XMLElement * element, const char * tag) const
 {
   std::set<std::string> output;
 
-  auto msg_type = element->FirstChildElement(MESSAGE_TYPE_TAG);
+  auto child = element->FirstChildElement(tag);
 
-  while (msg_type) {
-    if (msg_type->GetText()) {
-      const auto msg_type_name = msg_type->GetText();
-      output.insert(msg_type_name);
+  while (child) {
+    if (child->GetText()) {
+      output.insert(child->GetText());
     }
 
     // search child element
-    msg_type = msg_type->NextSiblingElement(MESSAGE_TYPE_TAG);
+    child = child->NextSiblingElement(tag);
   }
 
   return output;

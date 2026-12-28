@@ -16,6 +16,11 @@
 
 #include "autoware_lanelet2_extension/utility/query.hpp"
 
+#include <algorithm>
+#include <set>
+#include <string>
+#include <vector>
+
 namespace awviz_plugin
 {
 bool has_attribute(
@@ -32,53 +37,46 @@ bool has_attribute(
 LaneletLineStrips convert_road_lanelets(
   const lanelet::LaneletLayer & layer, const lanelet::ConstLanelets & lanelets)
 {
-  static const std::set<std::string> attributes{"dashed", "solid", "dashed_dashed", "virtual"};
+  // NOTE: "solid" and "dashed" are not types but subtypes of the following lane markings.
+  static const std::set<std::string> marking_types{"line_thin", "line_thick"};
+  static const std::set<std::string> virtual_types{"virtual"};
 
   LaneletLineStrips output;
+  std::set<lanelet::Id> converted_ids;  // a bound can be shared by multiple lanelets
 
   const auto road_lanelets = lanelet::utils::query::roadLanelets(lanelets);
   for (const auto & lanelet : road_lanelets) {
     const auto left_bound = lanelet.leftBound();
     const auto right_bound = lanelet.rightBound();
 
-    const auto left_candidates = layer.findUsages(left_bound);
-    for (const auto & candidate : left_candidates) {
-      if (candidate == lanelet) {
-        continue;  // exclude self lanelet
-      } else if (candidate.leftBound() != right_bound && candidate.rightBound() != left_bound) {
-        continue;  // exclude unshared lanelet
+    // Check whether the bound is shared with an adjacent lanelet.
+    const auto is_shared = [&](const lanelet::ConstLineString3d & bound) {
+      const auto candidates = layer.findUsages(bound);
+      return std::any_of(candidates.begin(), candidates.end(), [&](const auto & candidate) {
+        return candidate != lanelet &&
+               (candidate.leftBound() == right_bound || candidate.rightBound() == left_bound);
+      });
+    };
+
+    for (const auto & bound : {left_bound, right_bound}) {
+      if (bound.empty() || converted_ids.count(bound.id()) > 0) {
+        continue;
       }
 
-      if (has_attribute(left_bound, attributes)) {
-        std::vector<rerun::Position3D> points;
-        points.reserve(left_bound.size());
-        for (const auto & bound : left_bound) {
-          points.emplace_back(rerun::Position3D(bound.x(), bound.y(), bound.z()));
-        }
-        if (!points.empty()) {
-          output.emplace_back(points);
-        }
-      }
-    }
-
-    const auto right_candidates = layer.findUsages(right_bound);
-    for (const auto & candidate : right_candidates) {
-      if (candidate == lanelet) {
-        continue;  // exclude self lanelet
-      } else if (candidate.leftBound() != right_bound && candidate.rightBound() != left_bound) {
-        continue;  // exclude unshared lanelet
+      // Virtual lines don't exist on the road, so that only ones separating lanes are converted.
+      if (
+        !has_attribute(bound, marking_types) &&
+        !(has_attribute(bound, virtual_types) && is_shared(bound))) {
+        continue;
       }
 
-      if (has_attribute(right_bound, attributes)) {
-        std::vector<rerun::Position3D> points;
-        points.reserve(right_bound.size());
-        for (const auto & bound : right_bound) {
-          points.emplace_back(rerun::Position3D(bound.x(), bound.y(), bound.z()));
-        }
-        if (!points.empty()) {
-          output.emplace_back(points);
-        }
+      std::vector<rerun::Position3D> points;
+      points.reserve(bound.size());
+      for (const auto & point : bound) {
+        points.emplace_back(rerun::Position3D(point.x(), point.y(), point.z()));
       }
+      output.emplace_back(points);
+      converted_ids.insert(bound.id());
     }
   }
   return output;

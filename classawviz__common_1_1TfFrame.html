@@ -240,9 +240,6 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a01a85bf399096af13b9a690349fb8170"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1TfFrame.html#a01a85bf399096af13b9a690349fb8170">is_root</a> () const</td></tr>
 <tr class="memdesc:a01a85bf399096af13b9a690349fb8170"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indicate whether the frame is root by checking if <code>parent_</code> is empty.  <br /></td></tr>
 <tr class="separator:a01a85bf399096af13b9a690349fb8170"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac54710816f9e5af7ba8de46245dc588a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1TfFrame.html#ac54710816f9e5af7ba8de46245dc588a">is_static</a> () const</td></tr>
-<tr class="memdesc:ac54710816f9e5af7ba8de46245dc588a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return whether the tf frame is static or not.  <br /></td></tr>
-<tr class="separator:ac54710816f9e5af7ba8de46245dc588a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8b0bca30c0fc93d8760bdcb92006b7c0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1TfFrame.html#a8b0bca30c0fc93d8760bdcb92006b7c0">operator==</a> (const <a class="el" href="classawviz__common_1_1TfFrame.html">TfFrame</a> &amp;other) const</td></tr>
 <tr class="memdesc:a8b0bca30c0fc93d8760bdcb92006b7c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compare with an another object.  <br /></td></tr>
 <tr class="separator:a8b0bca30c0fc93d8760bdcb92006b7c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -383,35 +380,6 @@ Public Member Functions</h2></td></tr>
 
 <p>Indicate whether the frame is root by checking if <code>parent_</code> is empty. </p>
 <dl class="section return"><dt>Returns</dt><dd>Return true, if the <code>parent_</code> is empty. </dd></dl>
-
-</div>
-</div>
-<a id="ac54710816f9e5af7ba8de46245dc588a" name="ac54710816f9e5af7ba8de46245dc588a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac54710816f9e5af7ba8de46245dc588a">&#9670;&#160;</a></span>is_static()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool awviz_common::TfFrame::is_static </td>
-          <td>(</td>
-          <td class="paramname"></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Return whether the tf frame is static or not. </p>
-<dl class="section note"><dt>Note</dt><dd>Currently, this returns true if the parent id is not <code>TF_ROOT</code> or is empty.</dd></dl>
-<dl class="section return"><dt>Returns</dt><dd>Return true if the parent id is not <code>TF_ROOT</code> or is empty. </dd></dl>
 
 </div>
 </div>

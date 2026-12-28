@@ -1,7 +1,5 @@
 var NAVTREEINDEX2 =
 {
-"structawviz__common_1_1PluginInfo.html":[4,0,1,10],
-"structawviz__common_1_1PluginInfo.html":[5,0,0,10],
 "structawviz__common_1_1PluginInfo.html#a12b8bc4defde0b5e22f9c96c2afbfca7":[4,0,1,10,4],
 "structawviz__common_1_1PluginInfo.html#a12b8bc4defde0b5e22f9c96c2afbfca7":[5,0,0,10,4],
 "structawviz__common_1_1PluginInfo.html#a452e448cb33c5383c8935198a12c5a78":[5,0,0,10,3],

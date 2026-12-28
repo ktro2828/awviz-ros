@@ -89,8 +89,8 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"classawviz__common_1_1ViewerApp.html#ab5fb7f9b26ca92008ca99d76b6a47b1b",
-"structawviz__common_1_1PluginInfo.html"
+"classawviz__common_1_1VisualizationManager.html",
+"structawviz__common_1_1PluginInfo.html#a12b8bc4defde0b5e22f9c96c2afbfca7"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

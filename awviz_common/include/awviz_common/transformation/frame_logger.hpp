@@ -69,6 +69,26 @@ public:
   bool log_frame(const std::string & entity_path, const std::string & frame_id);
 
   /**
+   * @brief Specify the frame of the image logged to the entity.
+   *
+   * The pinhole of the camera is also logged to the entity if it has been set.
+   *
+   * @param entity_path Entity path of the image.
+   * @param camera_frame Frame ID of the camera.
+   * @return Return false if the frame ID is empty.
+   */
+  bool log_image_frame(const std::string & entity_path, const std::string & camera_frame);
+
+  /**
+   * @brief Set the intrinsic parameters of a camera, which are used by `log_image_frame()`.
+   *
+   * @param camera_frame Frame ID of the camera.
+   * @param pinhole Intrinsic parameters.
+   * @return Return false if the frame ID is empty.
+   */
+  bool set_pinhole(const std::string & camera_frame, rerun::Pinhole pinhole);
+
+  /**
    * @brief Set the time of the timeline, and connect the fixed frame to the origin at that time.
    *
    * @param seconds Time in seconds.
@@ -97,6 +117,11 @@ private:
   std::optional<std::string> find_fixed_frame() const;
 
   /**
+   * @brief Add the frame of data, and update the fixed frame.
+   */
+  void add_data_frame(const std::string & frame);
+
+  /**
    * @brief Implementation of `set_time()` without locking the mutex.
    */
   void set_time_impl(double seconds);
@@ -109,7 +134,8 @@ private:
   std::shared_ptr<rerun::RecordingStream> stream_;        //!< RecordingStream shared pointer.
   mutable std::mutex mutex_;                              //!< Mutex for the states of this class.
   std::unordered_map<std::string, std::string> parents_;  //!< Parents of frames.
-  std::string first_frame_;                               //!< Frame of the first transform.
+  std::unordered_map<std::string, rerun::Pinhole> pinholes_;  //!< Pinholes of camera frames.
+  std::string first_frame_;                                   //!< Frame of the first transform.
   std::string first_data_frame_;  //!< Frame of the first data, used if there is no transform.
   bool has_map_{false};           //!< Indicate whether `map` has been received.
   std::optional<std::string> fixed_frame_;   //!< Current fixed frame.

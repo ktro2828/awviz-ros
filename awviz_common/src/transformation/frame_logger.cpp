@@ -106,15 +106,58 @@ bool FrameLogger::log_frame(const std::string & entity_path, const std::string &
   }
 
   std::lock_guard<std::mutex> lock(mutex_);
+  add_data_frame(frame);
+
+  stream_->log(entity_path, rerun::CoordinateFrame(frame));
+  return true;
+}
+
+bool FrameLogger::log_image_frame(const std::string & entity_path, const std::string & camera_frame)
+{
+  const auto frame = normalize(camera_frame);
+  if (frame.empty()) {
+    return false;
+  }
+
+  std::lock_guard<std::mutex> lock(mutex_);
+  add_data_frame(frame);
+
+  const auto pinhole = pinholes_.find(frame);
+  if (pinhole == pinholes_.end()) {
+    // NOTE: Images are not displayed if their frame is not connected to anything, so that the frame
+    // can't be specified until the pinhole is received.
+    return true;
+  }
+
+  // NOTE: Each image needs its own frame, because the pinhole must be logged to the entity of the
+  // image to display it in its own view, while a frame can be the child at only one entity.
+  const auto image_frame = frame + "#" + entity_path;
+  stream_->log(
+    entity_path, rerun::CoordinateFrame(image_frame),
+    rerun::Pinhole(pinhole->second).with_parent_frame(frame).with_child_frame(image_frame));
+  return true;
+}
+
+bool FrameLogger::set_pinhole(const std::string & camera_frame, rerun::Pinhole pinhole)
+{
+  const auto frame = normalize(camera_frame);
+  if (frame.empty()) {
+    return false;
+  }
+
+  std::lock_guard<std::mutex> lock(mutex_);
+  pinholes_.insert_or_assign(frame, std::move(pinhole));
+  return true;
+}
+
+void FrameLogger::add_data_frame(const std::string & frame)
+{
   if (first_data_frame_.empty()) {
     first_data_frame_ = frame;
   }
   has_map_ = has_map_ || frame == MAP_FRAME;
   fixed_frame_ = find_fixed_frame();
   connect_fixed_frame();
-
-  stream_->log(entity_path, rerun::CoordinateFrame(frame));
-  return true;
 }
 
 void FrameLogger::set_time(double seconds)

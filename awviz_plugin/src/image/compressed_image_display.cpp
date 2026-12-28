@@ -21,6 +21,7 @@
 #include <cv_bridge/cv_bridge.h>
 
 #include <cstdint>
+#include <exception>
 #include <iostream>
 
 namespace awviz_plugin
@@ -57,7 +58,8 @@ void CompressedImageDisplay::log_message(sensor_msgs::msg::CompressedImage::Cons
 
     stream_->log(
       entity_path.value(), rerun::Image::from_rgb24(rgb, rerun::WidthHeight(rgb.cols, rgb.rows)));
-  } catch (const cv_bridge::Exception & e) {
+  } catch (const std::exception & e) {
+    // NOTE: cv::Exception can also be thrown, e.g. by corrupted data.
     log_warning_text(e.what());
     return;
   }

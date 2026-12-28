@@ -68,7 +68,7 @@ rerun::Mesh3D to_ribbon_mesh(
 
   // light purple, note that alpha=0x00 makes the mesh fully transparent
   return rerun::Mesh3D(vertices).with_triangle_indices(triangles).with_albedo_factor(
-    rerun::components::AlbedoFactor(rerun::datatypes::Rgba32(0x50, 0x3C, 0xC8, 0xFF)));
+    rerun::components::AlbedoFactor(rerun::Rgba32(0x50, 0x3C, 0xC8, 0xFF)));
 }
 }  // namespace
 

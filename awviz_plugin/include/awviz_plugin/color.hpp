@@ -18,6 +18,8 @@
 #include <rerun.hpp>
 
 #include <algorithm>
+#include <cmath>
+#include <limits>
 #include <vector>
 
 namespace awviz_plugin
@@ -69,17 +71,29 @@ constexpr float TurboBytes[256][3] = {
 
 /**
  * @brief Return a color map as a list of rerun::Color.
- * @param values List of colors.
+ * @param values List of values. Non-finite values are ignored to determine the value range, and
+ * mapped to the first color.
  */
 inline std::vector<rerun::Color> colormap(const std::vector<float> & values)
 {
-  float min_value = *std::min_element(values.cbegin(), values.cend());
-  float max_value = *std::max_element(values.cbegin(), values.cend());
+  float min_value = std::numeric_limits<float>::max();
+  float max_value = std::numeric_limits<float>::lowest();
+  for (const auto & value : values) {
+    if (std::isfinite(value)) {
+      min_value = std::min(min_value, value);
+      max_value = std::max(max_value, value);
+    }
+  }
+  // Use double so that the range doesn't overflow.
+  const double range = static_cast<double>(max_value) - min_value;
 
   std::vector<rerun::Color> colors;
+  colors.reserve(values.size());
 
   for (const auto & value : values) {
-    auto idx = static_cast<size_t>(255 * (value - min_value) / (max_value - min_value));
+    const double ratio =
+      std::isfinite(value) && range > 0.0 ? (static_cast<double>(value) - min_value) / range : 0.0;
+    const auto idx = static_cast<size_t>(255 * std::clamp(ratio, 0.0, 1.0));
     colors.emplace_back(rerun::Color(TurboBytes[idx][0], TurboBytes[idx][1], TurboBytes[idx][2]));
   }
   return colors;

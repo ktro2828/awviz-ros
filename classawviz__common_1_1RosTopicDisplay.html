@@ -246,9 +246,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a445cf44644e500d5283fb6d844c1cf52"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1RosTopicDisplay.html#a445cf44644e500d5283fb6d844c1cf52">initialize</a> (rclcpp::Node::SharedPtr node, std::shared_ptr&lt; rerun::RecordingStream &gt; stream) override</td></tr>
 <tr class="memdesc:a445cf44644e500d5283fb6d844c1cf52"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the instance specifying the root ROS node and recording stream.  <br /></td></tr>
 <tr class="separator:a445cf44644e500d5283fb6d844c1cf52"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3dde0bed95dfd1c37c8c9636b5ec9707"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1RosTopicDisplay.html#a3dde0bed95dfd1c37c8c9636b5ec9707">set_property</a> (const std::string &amp;topic, const std::shared_ptr&lt; std::unordered_map&lt; std::string, std::string &gt; &gt; entity_roots) override</td></tr>
-<tr class="memdesc:a3dde0bed95dfd1c37c8c9636b5ec9707"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set status of attributes.  <br /></td></tr>
-<tr class="separator:a3dde0bed95dfd1c37c8c9636b5ec9707"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af3fdf6092389653ecf3baf009fb11989"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1RosTopicDisplay.html#af3fdf6092389653ecf3baf009fb11989">set_property</a> (const std::string &amp;topic) override</td></tr>
+<tr class="memdesc:af3fdf6092389653ecf3baf009fb11989"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set status of attributes.  <br /></td></tr>
+<tr class="separator:af3fdf6092389653ecf3baf009fb11989"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad1d2bcce0dc594911624a1d384261842"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1RosTopicDisplay.html#ad1d2bcce0dc594911624a1d384261842">start</a> () override</td></tr>
 <tr class="memdesc:ad1d2bcce0dc594911624a1d384261842"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start to display.  <br /></td></tr>
 <tr class="separator:ad1d2bcce0dc594911624a1d384261842"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -266,9 +266,12 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a7d17157dfb51ba0a7bf3760fd4551568 inherit pub_methods_classawviz__common_1_1Display"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1Display.html#a7d17157dfb51ba0a7bf3760fd4551568">initialize</a> (rclcpp::Node::SharedPtr node, std::shared_ptr&lt; rerun::RecordingStream &gt; stream)=0</td></tr>
 <tr class="memdesc:a7d17157dfb51ba0a7bf3760fd4551568 inherit pub_methods_classawviz__common_1_1Display"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize attributes.  <br /></td></tr>
 <tr class="separator:a7d17157dfb51ba0a7bf3760fd4551568 inherit pub_methods_classawviz__common_1_1Display"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad78889fbe3e20f9f535831d75120880b inherit pub_methods_classawviz__common_1_1Display"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1Display.html#ad78889fbe3e20f9f535831d75120880b">set_property</a> (const std::string &amp;topic, const std::shared_ptr&lt; std::unordered_map&lt; std::string, std::string &gt; &gt; entity_roots)=0</td></tr>
-<tr class="memdesc:ad78889fbe3e20f9f535831d75120880b inherit pub_methods_classawviz__common_1_1Display"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set attributes of property.  <br /></td></tr>
-<tr class="separator:ad78889fbe3e20f9f535831d75120880b inherit pub_methods_classawviz__common_1_1Display"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3c68ef096a60a5037f51d28be04641db inherit pub_methods_classawviz__common_1_1Display"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1Display.html#a3c68ef096a60a5037f51d28be04641db">set_frame_logger</a> (std::shared_ptr&lt; <a class="el" href="classawviz__common_1_1FrameLogger.html">FrameLogger</a> &gt; frame_logger)</td></tr>
+<tr class="memdesc:a3c68ef096a60a5037f51d28be04641db inherit pub_methods_classawviz__common_1_1Display"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the logger of coordinate frames shared with other displays.  <br /></td></tr>
+<tr class="separator:a3c68ef096a60a5037f51d28be04641db inherit pub_methods_classawviz__common_1_1Display"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a359a7d6c10cd7cfc8c605a14d00640ec inherit pub_methods_classawviz__common_1_1Display"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1Display.html#a359a7d6c10cd7cfc8c605a14d00640ec">set_property</a> (const std::string &amp;topic)=0</td></tr>
+<tr class="memdesc:a359a7d6c10cd7cfc8c605a14d00640ec inherit pub_methods_classawviz__common_1_1Display"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set attributes of property.  <br /></td></tr>
+<tr class="separator:a359a7d6c10cd7cfc8c605a14d00640ec inherit pub_methods_classawviz__common_1_1Display"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a33a9266fe8006b765e092acb9cb4a1c3 inherit pub_methods_classawviz__common_1_1Display"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1Display.html#a33a9266fe8006b765e092acb9cb4a1c3">start</a> ()=0</td></tr>
 <tr class="memdesc:a33a9266fe8006b765e092acb9cb4a1c3 inherit pub_methods_classawviz__common_1_1Display"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start to display.  <br /></td></tr>
 <tr class="separator:a33a9266fe8006b765e092acb9cb4a1c3 inherit pub_methods_classawviz__common_1_1Display"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -284,8 +287,14 @@ Protected Member Functions</h2></td></tr>
 <tr class="memitem:acdbad3e5cf635deda8aaee4abc0a3a4b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1RosTopicDisplay.html#acdbad3e5cf635deda8aaee4abc0a3a4b">log_timestamp</a> (const rclcpp::Time &amp;stamp)</td></tr>
 <tr class="memdesc:acdbad3e5cf635deda8aaee4abc0a3a4b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the timeline time for this message.  <br /></td></tr>
 <tr class="separator:acdbad3e5cf635deda8aaee4abc0a3a4b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a592b66923bb67314da92dd873950565f"><td class="memItemLeft" align="right" valign="top">std::optional&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1RosTopicDisplay.html#a592b66923bb67314da92dd873950565f">entity_in_frame</a> (const std::string &amp;frame_id) const</td></tr>
+<tr class="memdesc:a592b66923bb67314da92dd873950565f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the entity path of the topic after specifying the frame of its data.  <br /></td></tr>
+<tr class="separator:a592b66923bb67314da92dd873950565f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adc87c049f0a5675431d040507aae5545"><td class="memItemLeft" align="right" valign="top">std::optional&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1RosTopicDisplay.html#adc87c049f0a5675431d040507aae5545">image_entity_in_frame</a> (const std::string &amp;camera_frame) const</td></tr>
+<tr class="memdesc:adc87c049f0a5675431d040507aae5545"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the entity path of the topic after specifying the frame of its image.  <br /></td></tr>
+<tr class="separator:adc87c049f0a5675431d040507aae5545"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5284b79894ee32f43e5488aecf67c547"><td class="memItemLeft" align="right" valign="top">std::optional&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1RosTopicDisplay.html#a5284b79894ee32f43e5488aecf67c547">resolve_entity_path</a> (const std::string &amp;frame_id, bool include_topic=true) const</td></tr>
-<tr class="memdesc:a5284b79894ee32f43e5488aecf67c547"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolve an entity path from the given frame ID.  <br /></td></tr>
+<tr class="memdesc:a5284b79894ee32f43e5488aecf67c547"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the entity path of the topic after specifying the frame of its data.  <br /></td></tr>
 <tr class="separator:a5284b79894ee32f43e5488aecf67c547"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4db210590bcf97a8591739420721b8ab"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1RosTopicDisplay.html#a4db210590bcf97a8591739420721b8ab">log_warning_for_missing_entity</a> (const std::string &amp;frame_id) const</td></tr>
 <tr class="memdesc:a4db210590bcf97a8591739420721b8ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Log a standard warning for missing entity paths.  <br /></td></tr>
@@ -326,13 +335,16 @@ Protected Attributes</h2></td></tr>
 <tr class="memitem:ac9433f0d3e4d925158c72a134b512735 inherit pro_attribs_classawviz__common_1_1Display"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; rerun::RecordingStream &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1Display.html#ac9433f0d3e4d925158c72a134b512735">stream_</a></td></tr>
 <tr class="memdesc:ac9433f0d3e4d925158c72a134b512735 inherit pro_attribs_classawviz__common_1_1Display"><td class="mdescLeft">&#160;</td><td class="mdescRight">RecordingStream shared pointer.  <br /></td></tr>
 <tr class="separator:ac9433f0d3e4d925158c72a134b512735 inherit pro_attribs_classawviz__common_1_1Display"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aae0d77091033ba6f8316d301c5fb0814 inherit pro_attribs_classawviz__common_1_1Display"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classawviz__common_1_1FrameLogger.html">FrameLogger</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1Display.html#aae0d77091033ba6f8316d301c5fb0814">frame_logger_</a></td></tr>
+<tr class="memdesc:aae0d77091033ba6f8316d301c5fb0814 inherit pro_attribs_classawviz__common_1_1Display"><td class="mdescLeft">&#160;</td><td class="mdescRight">Logger of coordinate frames.  <br /></td></tr>
+<tr class="separator:aae0d77091033ba6f8316d301c5fb0814 inherit pro_attribs_classawviz__common_1_1Display"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af6c0b90907b68b1b2d11250fda2c8269 inherit pro_attribs_classawviz__common_1_1Display"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceawviz__common.html#a1a0afbd654d117657d6e03d560aada9f">DisplayState</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1Display.html#af6c0b90907b68b1b2d11250fda2c8269">state_</a> {<a class="el" href="namespaceawviz__common.html#a1a0afbd654d117657d6e03d560aada9fae75fb02c187cb6490fda53bb08795cc0">DisplayState::kCreated</a>}</td></tr>
 <tr class="memdesc:af6c0b90907b68b1b2d11250fda2c8269 inherit pro_attribs_classawviz__common_1_1Display"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lifecycle state of the display.  <br /></td></tr>
 <tr class="separator:af6c0b90907b68b1b2d11250fda2c8269 inherit pro_attribs_classawviz__common_1_1Display"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-static-attribs" name="pro-static-attribs"></a>
 Static Protected Attributes</h2></td></tr>
-<tr class="memitem:a119465e661c65570366e5fdcc55e461f"><td class="memItemLeft" align="right" valign="top">static constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1RosTopicDisplay.html#a119465e661c65570366e5fdcc55e461f">TIMELINE_NAME</a> = &quot;timestamp&quot;</td></tr>
+<tr class="memitem:a119465e661c65570366e5fdcc55e461f"><td class="memItemLeft" align="right" valign="top">static constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1RosTopicDisplay.html#a119465e661c65570366e5fdcc55e461f">TIMELINE_NAME</a></td></tr>
 <tr class="memdesc:a119465e661c65570366e5fdcc55e461f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Entity name of timeline record.  <br /></td></tr>
 <tr class="separator:a119465e661c65570366e5fdcc55e461f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
@@ -427,6 +439,81 @@ template&lt;typename MsgType &gt; </div>
 <p>End to display. </p>
 
 <p>Implements <a class="el" href="classawviz__common_1_1Display.html#a593a232df77047ca16a8b164dbbd0899">awviz_common::Display</a>.</p>
+
+</div>
+</div>
+<a id="a592b66923bb67314da92dd873950565f" name="a592b66923bb67314da92dd873950565f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a592b66923bb67314da92dd873950565f">&#9670;&#160;</a></span>entity_in_frame()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename MsgType &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; std::string &gt; <a class="el" href="classawviz__common_1_1RosTopicDisplay.html">awviz_common::RosTopicDisplay</a>&lt; MsgType &gt;::entity_in_frame </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>frame_id</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the entity path of the topic after specifying the frame of its data. </p>
+<dl class="section note"><dt>Note</dt><dd>The entity path only depends on the topic. The data is displayed once its frame is connected to the fixed frame, even if the transform is received later. </dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">frame_id</td><td>Frame ID of the data. Call <code><a class="el" href="classawviz__common_1_1RosTopicDisplay.html#acdbad3e5cf635deda8aaee4abc0a3a4b" title="Set the timeline time for this message.">log_timestamp()</a></code> before this. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Entity path or std::nullopt if the frame ID is empty. </dd></dl>
+
+</div>
+</div>
+<a id="adc87c049f0a5675431d040507aae5545" name="adc87c049f0a5675431d040507aae5545"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc87c049f0a5675431d040507aae5545">&#9670;&#160;</a></span>image_entity_in_frame()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename MsgType &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; std::string &gt; <a class="el" href="classawviz__common_1_1RosTopicDisplay.html">awviz_common::RosTopicDisplay</a>&lt; MsgType &gt;::image_entity_in_frame </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>camera_frame</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the entity path of the topic after specifying the frame of its image. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">camera_frame</td><td>Frame ID of the camera. Call <code><a class="el" href="classawviz__common_1_1RosTopicDisplay.html#acdbad3e5cf635deda8aaee4abc0a3a4b" title="Set the timeline time for this message.">log_timestamp()</a></code> before this. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Entity path or std::nullopt if the frame ID is empty. </dd></dl>
 
 </div>
 </div>
@@ -544,7 +631,6 @@ template&lt;typename MsgType &gt; </div>
   </table>
   </dd>
 </dl>
-<dl class="section note"><dt>Note</dt><dd>Currently, if the corresponding entity path doesn't exist this just logs warning as text. </dd></dl>
 
 </div>
 </div>
@@ -724,20 +810,21 @@ template&lt;typename MsgType &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Resolve an entity path from the given frame ID. </p>
+<p>Return the entity path of the topic after specifying the frame of its data. </p>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000001">Deprecated:</a></b></dt><dd>Use <code><a class="el" href="classawviz__common_1_1RosTopicDisplay.html#a592b66923bb67314da92dd873950565f" title="Return the entity path of the topic after specifying the frame of its data.">entity_in_frame()</a></code> or <code><a class="el" href="classawviz__common_1_1RosTopicDisplay.html#adc87c049f0a5675431d040507aae5545" title="Return the entity path of the topic after specifying the frame of its image.">image_entity_in_frame()</a></code> instead. </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">frame_id</td><td>Frame ID to resolve. </td></tr>
-    <tr><td class="paramname">include_topic</td><td>If true, append the topic name to the entity root. </td></tr>
+    <tr><td class="paramname">frame_id</td><td>Frame ID of the data. </td></tr>
+    <tr><td class="paramname">include_topic</td><td>Set false for images. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Resolved entity path or std::nullopt if not found. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Entity path or std::nullopt if the frame ID is empty. </dd></dl>
 
 </div>
 </div>
-<a id="a3dde0bed95dfd1c37c8c9636b5ec9707" name="a3dde0bed95dfd1c37c8c9636b5ec9707"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3dde0bed95dfd1c37c8c9636b5ec9707">&#9670;&#160;</a></span>set_property()</h2>
+<a id="af3fdf6092389653ecf3baf009fb11989" name="af3fdf6092389653ecf3baf009fb11989"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af3fdf6092389653ecf3baf009fb11989">&#9670;&#160;</a></span>set_property()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -751,18 +838,8 @@ template&lt;typename MsgType &gt; </div>
           <td class="memname">void <a class="el" href="classawviz__common_1_1RosTopicDisplay.html">awviz_common::RosTopicDisplay</a>&lt; MsgType &gt;::set_property </td>
           <td>(</td>
           <td class="paramtype">const std::string &amp;&#160;</td>
-          <td class="paramname"><em>topic</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
+          <td class="paramname"><em>topic</em></td><td>)</td>
           <td></td>
-          <td class="paramtype">const std::shared_ptr&lt; std::unordered_map&lt; std::string, std::string &gt; &gt;&#160;</td>
-          <td class="paramname"><em>entity_roots</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
         </tr>
       </table>
   </td>
@@ -776,12 +853,11 @@ template&lt;typename MsgType &gt; </div>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">topic</td><td>Name of topic. </td></tr>
-    <tr><td class="paramname">entity</td><td>Entity path of the record. </td></tr>
   </table>
   </dd>
 </dl>
 
-<p>Implements <a class="el" href="classawviz__common_1_1Display.html#ad78889fbe3e20f9f535831d75120880b">awviz_common::Display</a>.</p>
+<p>Implements <a class="el" href="classawviz__common_1_1Display.html#a359a7d6c10cd7cfc8c605a14d00640ec">awviz_common::Display</a>.</p>
 
 </div>
 </div>
@@ -940,7 +1016,7 @@ template&lt;typename MsgType &gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">constexpr const char* <a class="el" href="classawviz__common_1_1RosTopicDisplay.html">awviz_common::RosTopicDisplay</a>&lt; MsgType &gt;::TIMELINE_NAME = &quot;timestamp&quot;</td>
+          <td class="memname">constexpr const char* <a class="el" href="classawviz__common_1_1RosTopicDisplay.html">awviz_common::RosTopicDisplay</a>&lt; MsgType &gt;::TIMELINE_NAME</td>
         </tr>
       </table>
   </td>
@@ -949,7 +1025,10 @@ template&lt;typename MsgType &gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-
+<b>Initial value:</b><div class="fragment"><div class="line">=</div>
+<div class="line">    <a class="code hl_variable" href="namespaceawviz__common.html#ab6dc39125e13bf499645d9b2ca13379a">awviz_common::TIMELINE_NAME</a></div>
+<div class="ttc" id="anamespaceawviz__common_html_ab6dc39125e13bf499645d9b2ca13379a"><div class="ttname"><a href="namespaceawviz__common.html#ab6dc39125e13bf499645d9b2ca13379a">awviz_common::TIMELINE_NAME</a></div><div class="ttdeci">constexpr const char * TIMELINE_NAME</div><div class="ttdoc">Name of the timeline of message stamps.</div><div class="ttdef"><b>Definition:</b> frame_logger.hpp:30</div></div>
+</div><!-- fragment -->
 <p>Entity name of timeline record. </p>
 
 </div>

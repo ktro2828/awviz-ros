@@ -31,7 +31,7 @@
       content="Custom CSS theme for doxygen html-documentation with lots of customization parameters."
     />
     <!-- END twitter metadata -->
-    <title>AWViz-ROS: awviz_common::EntityPathResolver Class Reference</title>
+    <title>AWViz-ROS: awviz_common/src/transformation/frame_logger.cpp File Reference</title>
     <link href="tabs.css" rel="stylesheet" type="text/css" />
     <link rel="icon" type="image/svg+xml" href="logo.drawio.svg" />
     <script type="text/javascript" src="jquery.js"></script>
@@ -185,7 +185,7 @@ $(function() {
 </div>
 <script type="text/javascript">
 /* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(document).ready(function(){initNavTree('classawviz__common_1_1EntityPathResolver.html',''); initResizable(); });
+$(document).ready(function(){initNavTree('frame__logger_8cpp.html',''); initResizable(); });
 /* @license-end */
 </script>
 <div id="doc-content">
@@ -212,109 +212,53 @@ $(document).ready(function(){initNavTree('classawviz__common_1_1EntityPathResolv
 
 <div class="header">
   <div class="summary">
-<a href="#pub-methods">Public Member Functions</a> &#124;
-<a href="classawviz__common_1_1EntityPathResolver-members.html">List of all members</a>  </div>
-  <div class="headertitle"><div class="title">awviz_common::EntityPathResolver Class Reference<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+<a href="#namespaces">Namespaces</a> &#124;
+<a href="#func-members">Functions</a> &#124;
+<a href="#var-members">Variables</a>  </div>
+  <div class="headertitle"><div class="title">frame_logger.cpp File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Default resolver that uses <a class="el" href="classawviz__common_1_1TfTree.html">TfTree</a> to build entity paths.  
- <a href="classawviz__common_1_1EntityPathResolver.html#details">More...</a></p>
-
-<p><code>#include &lt;<a class="el" href="entity__path__resolver_8hpp_source.html">entity_path_resolver.hpp</a>&gt;</code></p>
-<table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
-Public Member Functions</h2></td></tr>
-<tr class="memitem:aeebbc3a82f99ae4362b112a45331efee"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1EntityPathResolver.html#aeebbc3a82f99ae4362b112a45331efee">EntityPathResolver</a> (std::shared_ptr&lt; <a class="el" href="classawviz__common_1_1TfTree.html">TfTree</a> &gt; tf_tree, std::shared_ptr&lt; std::mutex &gt; tf_tree_mtx, std::shared_ptr&lt; std::mutex &gt; entities_mtx)</td></tr>
-<tr class="separator:aeebbc3a82f99ae4362b112a45331efee"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a60787ef8a690346b951db84ff38b2813"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1EntityPathResolver.html#a60787ef8a690346b951db84ff38b2813">update_entity</a> (const <a class="el" href="classawviz__common_1_1TfFrame.html">TfFrame</a> &amp;frame)</td></tr>
-<tr class="separator:a60787ef8a690346b951db84ff38b2813"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a97372372faa8a145249da9dc1d59b26d"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; std::unordered_map&lt; std::string, std::string &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1EntityPathResolver.html#a97372372faa8a145249da9dc1d59b26d">entities</a> () const</td></tr>
-<tr class="separator:a97372372faa8a145249da9dc1d59b26d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<div class="textblock"><code>#include &quot;<a class="el" href="frame__logger_8hpp_source.html">awviz_common/transformation/frame_logger.hpp</a>&quot;</code><br />
+<code>#include &lt;rclcpp/time.hpp&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;memory&gt;</code><br />
+<code>#include &lt;mutex&gt;</code><br />
+<code>#include &lt;optional&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &lt;utility&gt;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespaceawviz__common"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceawviz__common.html">awviz_common</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceawviz__common_1_1anonymous__namespace_02frame__logger_8cpp_03"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceawviz__common_1_1anonymous__namespace_02frame__logger_8cpp_03.html">awviz_common::anonymous_namespace{frame_logger.cpp}</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:a5369da6a912bda33e60f3d4248d68a0b"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceawviz__common_1_1anonymous__namespace_02frame__logger_8cpp_03.html#a5369da6a912bda33e60f3d4248d68a0b">awviz_common::anonymous_namespace{frame_logger.cpp}::transform_entity</a> (const std::string &amp;frame_id)</td></tr>
+<tr class="memdesc:a5369da6a912bda33e60f3d4248d68a0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the entity path to log the transform of the frame.  <br /></td></tr>
+<tr class="separator:a5369da6a912bda33e60f3d4248d68a0b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab6b742c645311d4c73c1471f829c2d1c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceawviz__common_1_1anonymous__namespace_02frame__logger_8cpp_03.html#ab6b742c645311d4c73c1471f829c2d1c">awviz_common::anonymous_namespace{frame_logger.cpp}::is_valid</a> (const geometry_msgs::msg::Transform &amp;transform)</td></tr>
+<tr class="memdesc:ab6b742c645311d4c73c1471f829c2d1c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check whether the transform consists of finite values and a normalized quaternion.  <br /></td></tr>
+<tr class="separator:ab6b742c645311d4c73c1471f829c2d1c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:ae77aadb5cda1b11dce1f00f93e9ca83e"><td class="memItemLeft" align="right" valign="top">constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceawviz__common_1_1anonymous__namespace_02frame__logger_8cpp_03.html#ae77aadb5cda1b11dce1f00f93e9ca83e">awviz_common::anonymous_namespace{frame_logger.cpp}::ORIGIN_FRAME</a> = &quot;tf#/&quot;</td></tr>
+<tr class="separator:ae77aadb5cda1b11dce1f00f93e9ca83e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac2fa9464e8c23f2411f3a88213fd7d30"><td class="memItemLeft" align="right" valign="top">constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceawviz__common_1_1anonymous__namespace_02frame__logger_8cpp_03.html#ac2fa9464e8c23f2411f3a88213fd7d30">awviz_common::anonymous_namespace{frame_logger.cpp}::DISCONNECTED_FRAME</a> = &quot;awviz#disconnected&quot;</td></tr>
+<tr class="separator:ac2fa9464e8c23f2411f3a88213fd7d30"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aed138b7dc115c76de61cff8ca30a835a"><td class="memItemLeft" align="right" valign="top">constexpr double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceawviz__common_1_1anonymous__namespace_02frame__logger_8cpp_03.html#aed138b7dc115c76de61cff8ca30a835a">awviz_common::anonymous_namespace{frame_logger.cpp}::QUATERNION_TOLERANCE</a> = 1e-2</td></tr>
+<tr class="memdesc:aed138b7dc115c76de61cff8ca30a835a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same tolerance of the norm as tf2.  <br /></td></tr>
+<tr class="separator:aed138b7dc115c76de61cff8ca30a835a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Default resolver that uses <a class="el" href="classawviz__common_1_1TfTree.html">TfTree</a> to build entity paths. </p>
-</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="aeebbc3a82f99ae4362b112a45331efee" name="aeebbc3a82f99ae4362b112a45331efee"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aeebbc3a82f99ae4362b112a45331efee">&#9670;&#160;</a></span>EntityPathResolver()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">awviz_common::EntityPathResolver::EntityPathResolver </td>
-          <td>(</td>
-          <td class="paramtype">std::shared_ptr&lt; <a class="el" href="classawviz__common_1_1TfTree.html">TfTree</a> &gt;&#160;</td>
-          <td class="paramname"><em>tf_tree</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::shared_ptr&lt; std::mutex &gt;&#160;</td>
-          <td class="paramname"><em>tf_tree_mtx</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::shared_ptr&lt; std::mutex &gt;&#160;</td>
-          <td class="paramname"><em>entities_mtx</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<h2 class="groupheader">Member Function Documentation</h2>
-<a id="a97372372faa8a145249da9dc1d59b26d" name="a97372372faa8a145249da9dc1d59b26d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a97372372faa8a145249da9dc1d59b26d">&#9670;&#160;</a></span>entities()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::shared_ptr&lt; std::unordered_map&lt; std::string, std::string &gt; &gt; awviz_common::EntityPathResolver::entities </td>
-          <td>(</td>
-          <td class="paramname"></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a60787ef8a690346b951db84ff38b2813" name="a60787ef8a690346b951db84ff38b2813"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a60787ef8a690346b951db84ff38b2813">&#9670;&#160;</a></span>update_entity()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void awviz_common::EntityPathResolver::update_entity </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="classawviz__common_1_1TfFrame.html">TfFrame</a> &amp;&#160;</td>
-          <td class="paramname"><em>frame</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<hr/>The documentation for this class was generated from the following files:<ul>
-<li>awviz_common/include/awviz_common/transformation/<a class="el" href="entity__path__resolver_8hpp_source.html">entity_path_resolver.hpp</a></li>
-<li>awviz_common/src/transformation/<a class="el" href="entity__path__resolver_8cpp.html">entity_path_resolver.cpp</a></li>
-</ul>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a class="el" href="namespaceawviz__common.html">awviz_common</a></li><li class="navelem"><a class="el" href="classawviz__common_1_1EntityPathResolver.html">EntityPathResolver</a></li>
+    <li class="navelem"><a class="el" href="dir_204b4ebccba61396150c9d62c27e54a0.html">awviz_common</a></li><li class="navelem"><a class="el" href="dir_52ddcfa2083b444d8fded4508c5b1886.html">src</a></li><li class="navelem"><a class="el" href="dir_bcae69b6879c890baa4796ba1882626d.html">transformation</a></li><li class="navelem"><a class="el" href="frame__logger_8cpp.html">frame_logger.cpp</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
   </ul>
 </div>

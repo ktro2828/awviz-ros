@@ -42,19 +42,21 @@ var NAVTREE =
         [ "Key Rules", "md_docs_PLUGIN.html#autotoc_md17", null ],
         [ "Recommended Pattern", "md_docs_PLUGIN.html#autotoc_md18", null ]
       ] ],
-      [ "ROS Message Support", "md_docs_PLUGIN.html#autotoc_md19", [
-        [ "ROS Built-in Messages", "md_docs_PLUGIN.html#autotoc_md20", null ],
-        [ "Autoware Messages", "md_docs_PLUGIN.html#autotoc_md21", null ]
+      [ "Entity Paths and Coordinate Frames", "md_docs_PLUGIN.html#autotoc_md19", null ],
+      [ "ROS Message Support", "md_docs_PLUGIN.html#autotoc_md20", [
+        [ "ROS Built-in Messages", "md_docs_PLUGIN.html#autotoc_md21", null ],
+        [ "Autoware Messages", "md_docs_PLUGIN.html#autotoc_md22", null ]
       ] ],
-      [ "Custom Plugin Definition", "md_docs_PLUGIN.html#autotoc_md22", [
-        [ "Example", "md_docs_PLUGIN.html#autotoc_md23", [
-          [ "1. Package Configuration", "md_docs_PLUGIN.html#autotoc_md24", null ],
-          [ "2. Plugin Implementation", "md_docs_PLUGIN.html#autotoc_md25", null ],
-          [ "3. Plugin Declaration XML", "md_docs_PLUGIN.html#autotoc_md26", null ],
-          [ "4. CMake Plugin Declaration", "md_docs_PLUGIN.html#autotoc_md27", null ]
+      [ "Custom Plugin Definition", "md_docs_PLUGIN.html#autotoc_md23", [
+        [ "Example", "md_docs_PLUGIN.html#autotoc_md24", [
+          [ "1. Package Configuration", "md_docs_PLUGIN.html#autotoc_md25", null ],
+          [ "2. Plugin Implementation", "md_docs_PLUGIN.html#autotoc_md26", null ],
+          [ "3. Plugin Declaration XML", "md_docs_PLUGIN.html#autotoc_md27", null ],
+          [ "4. CMake Plugin Declaration", "md_docs_PLUGIN.html#autotoc_md28", null ]
         ] ]
       ] ]
     ] ],
+    [ "Deprecated List", "deprecated.html", null ],
     [ "Todo List", "todo.html", null ],
     [ "Namespaces", "namespaces.html", [
       [ "Namespace List", "namespaces.html", "namespaces_dup" ],
@@ -89,8 +91,8 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"classawviz__common_1_1ViewerApp.html",
-"object__shapes_8hpp.html"
+"classawviz__plugin_1_1LaneletLineStrips.html#ac5e85bd9db5e0023c13b79edc89bd3c7",
+"structrerun_1_1CollectionAdapter_3_01rerun_1_1Position3D_00_01std_1_1vector_3_01Eigen_1_1Vector3f_01_4_01_4.html#a96f02fe460df0df10af85f3b02e4c28c"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

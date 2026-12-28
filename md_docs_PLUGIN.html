@@ -221,7 +221,7 @@ Display Lifecycle (Plugin Developers)</h1>
 <ol type="1">
 <li><b>Created</b>: Constructor runs. Do not access ROS or Rerun resources here.</li>
 <li><b>Initialized</b>: <code>initialize(node, stream)</code> is called. You may store the node/stream.</li>
-<li><b>Configured</b>: <code>set_property(topic, entity_roots)</code> is called. Topic/entity settings are ready.</li>
+<li><b>Configured</b>: <code>set_property(topic)</code> is called. The topic name is ready.</li>
 <li><b>Running</b>: <code>start()</code> is called. Subscriptions should be created here.</li>
 <li><b>Stopped (back to Configured)</b>: <code>end()</code> is called. Subscriptions should be released, but the display remains configured and may be started again.</li>
 </ol>
@@ -236,13 +236,22 @@ Key Rules</h2>
 Recommended Pattern</h2>
 <ul>
 <li>Keep heavy initialization out of the constructor.</li>
-<li>Validate entity paths inside <code>log_message()</code> and log a warning if missing.</li>
+<li>Call <code>log_timestamp()</code> first in <code>log_message()</code>, and log data to the entity path returned by <code>entity_in_frame(frame_id)</code>.<ul>
+<li>Use <code>image_entity_in_frame(frame_id)</code> for images, and <code>frame_logger_-&gt;set_pinhole(frame_id, pinhole)</code> for camera parameters.</li>
+</ul>
+</li>
 <li>Override <code>qos()</code> if the topic needs a QoS profile other than <code>rclcpp::SensorDataQoS</code>, e.g. <code>transient_local</code> for latched topics.</li>
 </ul>
 <h1><a class="anchor" id="autotoc_md19"></a>
+Entity Paths and Coordinate Frames</h1>
+<p>Data of each topic is logged to the entity path with the same name as the topic, e.g. <code>/sensing/points</code>. The entity path doesn't depend on the TF tree. Instead, the frame ID of the data is logged as <code>rerun::CoordinateFrame</code>.</p>
+<p>Transforms are logged to <code>/tf/&lt;FrameID&gt;</code> with the names of their parent and child, and Rerun resolves the tree.</p>
+<p>The origin of the view is the fixed frame, which is the root of the TF tree containing <code>map</code>, or the root of the first tree if there is no <code>map</code>. Data is not displayed while its frame is not connected to the fixed frame.</p>
+<p>Images are logged with the pinhole of the camera whose frame ID is the same. They are displayed only in a 2D view until <code>CameraInfo</code> is received.</p>
+<h1><a class="anchor" id="autotoc_md20"></a>
 ROS Message Support</h1>
 <p><code><a class="el" href="namespaceawviz__plugin.html">awviz_plugin</a></code> exports built-in display plugins. Even if there are ROS messages that are not supported by built-in plugins, we can define custom plugins.</p>
-<h2><a class="anchor" id="autotoc_md20"></a>
+<h2><a class="anchor" id="autotoc_md21"></a>
 ROS Built-in Messages</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -258,7 +267,7 @@ ROS Built-in Messages</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyLeft"></td><td class="markdownTableBodyLeft"><code>NavSatFix</code>   </td><td class="markdownTableBodyLeft"><code><a class="el" href="classawviz__plugin_1_1NavSatFixDisplay.html" title="Display plugin of sensor_msgs::msg::NavSatFix.">awviz_plugin::NavSatFixDisplay</a></code>   </td></tr>
 </table>
-<h2><a class="anchor" id="autotoc_md21"></a>
+<h2><a class="anchor" id="autotoc_md22"></a>
 Autoware Messages</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -274,16 +283,16 @@ Autoware Messages</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyLeft"><code>autoware_planning_msgs</code>   </td><td class="markdownTableBodyLeft"><code>Trajectory</code>   </td><td class="markdownTableBodyLeft"><code><a class="el" href="classawviz__plugin_1_1TrajectoryDisplay.html" title="A display plugin for autoware_planning_msgs::msg::Trajectory.">awviz_plugin::TrajectoryDisplay</a></code>   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md22"></a>
+<h1><a class="anchor" id="autotoc_md23"></a>
 Custom Plugin Definition</h1>
 <p><code>awviz</code> allows us to define custom display plugins powered by <code>pluginlib</code>. <br  />
  <code>pluginlib</code> is a C++ library for loading and unloading plugins from within a ROS package. Plugins are dynamically loadable classes that are loaded from a runtime library.</p>
-<h2><a class="anchor" id="autotoc_md23"></a>
+<h2><a class="anchor" id="autotoc_md24"></a>
 Example</h2>
 <p>As an example, let's create a plugin to display a custom ROS message <code>my_custom_msgs::msg::Foo</code> as below:</p>
 <div class="fragment"><div class="line">builtin_interfaces/Time stamp</div>
 <div class="line">float32 data</div>
-</div><!-- fragment --><h3><a class="anchor" id="autotoc_md24"></a>
+</div><!-- fragment --><h3><a class="anchor" id="autotoc_md25"></a>
 1. Package Configuration</h3>
 <p>Then create your ROS packages named <code>my_custom_plugin</code>. <br  />
  The package structure is as follows:</p>
@@ -296,7 +305,7 @@ Example</h2>
 <div class="line">├── plugin_description.xml</div>
 <div class="line">└── src</div>
 <div class="line">    └── foo_display.cpp</div>
-</div><!-- fragment --><h3><a class="anchor" id="autotoc_md25"></a>
+</div><!-- fragment --><h3><a class="anchor" id="autotoc_md26"></a>
 2. Plugin Implementation</h3>
 <p>Edit <code>include/my_custom_plugin/foo_display.hpp</code> and declare the inheritance of <code><a class="el" href="classawviz__common_1_1RosTopicDisplay.html" title="Inherited plugin class to display ROS topics.">awviz_common::RosTopicDisplay</a></code>:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#ifndef MY_CUSTOM_PLUGIN__FOO_DISPLAY_HPP_</span></div>
@@ -320,7 +329,7 @@ Example</h2>
 <div class="line">}  <span class="comment">// namespace my_custom_plugin</span></div>
 <div class="line"> </div>
 <div class="line"><span class="preprocessor">#endif  </span><span class="comment">// MY_CUSTOM_PLUGIN__FOO_DISPLAY_HPP_</span></div>
-<div class="ttc" id="aclassawviz__common_1_1RosTopicDisplay_html"><div class="ttname"><a href="classawviz__common_1_1RosTopicDisplay.html">awviz_common::RosTopicDisplay</a></div><div class="ttdoc">Inherited plugin class to display ROS topics.</div><div class="ttdef"><b>Definition:</b> display.hpp:110</div></div>
+<div class="ttc" id="aclassawviz__common_1_1RosTopicDisplay_html"><div class="ttname"><a href="classawviz__common_1_1RosTopicDisplay.html">awviz_common::RosTopicDisplay</a></div><div class="ttdoc">Inherited plugin class to display ROS topics.</div><div class="ttdef"><b>Definition:</b> display.hpp:118</div></div>
 <div class="ttc" id="adisplay_8hpp_html"><div class="ttname"><a href="display_8hpp.html">display.hpp</a></div></div>
 </div><!-- fragment --><p>Edit <code>src/foo_display.cpp</code> and write implementations:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &quot;my_custom_plugin/foo_display.hpp&quot;</span></div>
@@ -343,7 +352,7 @@ Example</h2>
 <div class="ttc" id="aclassawviz__common_1_1Display_html"><div class="ttname"><a href="classawviz__common_1_1Display.html">awviz_common::Display</a></div><div class="ttdoc">Intermediate class for display items.</div><div class="ttdef"><b>Definition:</b> display.hpp:56</div></div>
 <div class="ttc" id="alanelet__display_8cpp_html_a11ba98d5ae17376ff2b2fcc1c2428c66"><div class="ttname"><a href="lanelet__display_8cpp.html#a11ba98d5ae17376ff2b2fcc1c2428c66">PLUGINLIB_EXPORT_CLASS</a></div><div class="ttdeci">PLUGINLIB_EXPORT_CLASS(awviz_plugin::LaneletDisplay, awviz_common::Display)</div></div>
 <div class="ttc" id="anamespaceawviz__common_html"><div class="ttname"><a href="namespaceawviz__common.html">awviz_common</a></div><div class="ttdef"><b>Definition:</b> display.hpp:33</div></div>
-</div><!-- fragment --><h3><a class="anchor" id="autotoc_md26"></a>
+</div><!-- fragment --><h3><a class="anchor" id="autotoc_md27"></a>
 3. Plugin Declaration XML</h3>
 <p>Edit <code>plugin_description.xml</code> with the following code:</p>
 <div class="fragment"><div class="line">&lt;<span class="keywordtype">library</span> <span class="keyword">path</span>=<span class="stringliteral">&quot;my_custom_plugin&quot;</span>&gt;</div>
@@ -365,7 +374,7 @@ Example</h2>
 </ul>
 </li>
 </ul>
-<h3><a class="anchor" id="autotoc_md27"></a>
+<h3><a class="anchor" id="autotoc_md28"></a>
 4. CMake Plugin Declaration</h3>
 <p>Edit <code>CMakeLists.txt</code> to export the plugin and its description:</p>
 <div class="fragment"><div class="line">cmake_minimum_required(VERSION 3.14)</div>

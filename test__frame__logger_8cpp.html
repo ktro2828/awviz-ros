@@ -31,7 +31,7 @@
       content="Custom CSS theme for doxygen html-documentation with lots of customization parameters."
     />
     <!-- END twitter metadata -->
-    <title>AWViz-ROS: awviz_common/test/transformation/test_tf_tree.cpp File Reference</title>
+    <title>AWViz-ROS: awviz_common/test/transformation/test_frame_logger.cpp File Reference</title>
     <link href="tabs.css" rel="stylesheet" type="text/css" />
     <link rel="icon" type="image/svg+xml" href="logo.drawio.svg" />
     <script type="text/javascript" src="jquery.js"></script>
@@ -185,7 +185,7 @@ $(function() {
 </div>
 <script type="text/javascript">
 /* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(document).ready(function(){initNavTree('test__tf__tree_8cpp.html',''); initResizable(); });
+$(document).ready(function(){initNavTree('test__frame__logger_8cpp.html',''); initResizable(); });
 /* @license-end */
 </script>
 <div id="doc-content">
@@ -212,37 +212,45 @@ $(document).ready(function(){initNavTree('test__tf__tree_8cpp.html',''); initRes
 
 <div class="header">
   <div class="summary">
+<a href="#namespaces">Namespaces</a> &#124;
 <a href="#func-members">Functions</a>  </div>
-  <div class="headertitle"><div class="title">test_tf_tree.cpp File Reference</div></div>
+  <div class="headertitle"><div class="title">test_frame_logger.cpp File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &lt;<a class="el" href="tf__tree_8hpp_source.html">awviz_common/transformation/tf_tree.hpp</a>&gt;</code><br />
+<div class="textblock"><code>#include &quot;<a class="el" href="test__utility_8hpp_source.html">test_utility.hpp</a>&quot;</code><br />
+<code>#include &lt;<a class="el" href="frame__logger_8hpp_source.html">awviz_common/transformation/frame_logger.hpp</a>&gt;</code><br />
+<code>#include &lt;rerun.hpp&gt;</code><br />
 <code>#include &lt;gtest/gtest.h&gt;</code><br />
-<code>#include &lt;optional&gt;</code><br />
+<code>#include &lt;limits&gt;</code><br />
+<code>#include &lt;memory&gt;</code><br />
 </div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespaceanonymous__namespace_02test__frame__logger_8cpp_03"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceanonymous__namespace_02test__frame__logger_8cpp_03.html">anonymous_namespace{test_frame_logger.cpp}</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a6f678683e27b7458a49507a0fea84aaa"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="test__tf__tree_8cpp.html#a6f678683e27b7458a49507a0fea84aaa">TEST</a> (TfTreeTest, Construct)</td></tr>
-<tr class="separator:a6f678683e27b7458a49507a0fea84aaa"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a918b71414e89a9e7265296b29d43befb"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="test__tf__tree_8cpp.html#a918b71414e89a9e7265296b29d43befb">TEST</a> (TfTreeTest, Emplace)</td></tr>
-<tr class="separator:a918b71414e89a9e7265296b29d43befb"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae6f42479d263694f1d868b6961a61bf0"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="test__tf__tree_8cpp.html#ae6f42479d263694f1d868b6961a61bf0">TEST</a> (TfTreeTest, GetFrames)</td></tr>
-<tr class="separator:ae6f42479d263694f1d868b6961a61bf0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1ae80a12ad6a3ebd67de4c7ba81cd230"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="test__tf__tree_8cpp.html#a1ae80a12ad6a3ebd67de4c7ba81cd230">TEST</a> (TfTreeTest, GetFrame)</td></tr>
-<tr class="separator:a1ae80a12ad6a3ebd67de4c7ba81cd230"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4466617b60168644b39bc2318621db3d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="test__tf__tree_8cpp.html#a4466617b60168644b39bc2318621db3d">TEST</a> (TfTreeTest, GetParent)</td></tr>
-<tr class="separator:a4466617b60168644b39bc2318621db3d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a58c1e8ea417995d8718764c9044b94d5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="test__tf__tree_8cpp.html#a58c1e8ea417995d8718764c9044b94d5">TEST</a> (TfTreeTest, ContainsFrame)</td></tr>
-<tr class="separator:a58c1e8ea417995d8718764c9044b94d5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab417203fb7cd339a1454ff77d43619dc"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="test__tf__tree_8cpp.html#ab417203fb7cd339a1454ff77d43619dc">TEST</a> (TfTreeTest, EntityPath)</td></tr>
-<tr class="separator:ab417203fb7cd339a1454ff77d43619dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:acc123b93c4e2718673e40cdb6803783f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="test__tf__tree_8cpp.html#acc123b93c4e2718673e40cdb6803783f">TEST</a> (TfTreeTest, CanLinkedTo)</td></tr>
-<tr class="separator:acc123b93c4e2718673e40cdb6803783f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa28d850798d5670a0e25ef076bfcd430"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="test__tf__tree_8cpp.html#aa28d850798d5670a0e25ef076bfcd430">TEST</a> (TfTreeTest, InsertOrAssign)</td></tr>
-<tr class="separator:aa28d850798d5670a0e25ef076bfcd430"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aeecfc6527da82777d5d242f4e6a4bf0a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="test__tf__tree_8cpp.html#aeecfc6527da82777d5d242f4e6a4bf0a">TEST</a> (TfTreeTest, CyclicParents)</td></tr>
-<tr class="separator:aeecfc6527da82777d5d242f4e6a4bf0a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3c04138a5bfe5d72780bb7e82a18e627"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="test__tf__tree_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a> (int argc, char **argv)</td></tr>
+<tr class="memitem:ae0a3bdd3028c870342f8b35308babfcf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classawviz__common_1_1FrameLogger.html">awviz_common::FrameLogger</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceanonymous__namespace_02test__frame__logger_8cpp_03.html#ae0a3bdd3028c870342f8b35308babfcf">anonymous_namespace{test_frame_logger.cpp}::make_logger</a> ()</td></tr>
+<tr class="memdesc:ae0a3bdd3028c870342f8b35308babfcf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return a logger whose data is not sent to anywhere.  <br /></td></tr>
+<tr class="separator:ae0a3bdd3028c870342f8b35308babfcf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1872f65e4aa4d0d377f67a42ddc3dd9f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="test__frame__logger_8cpp.html#a1872f65e4aa4d0d377f67a42ddc3dd9f">TEST</a> (FrameLoggerTest, Normalize)</td></tr>
+<tr class="separator:a1872f65e4aa4d0d377f67a42ddc3dd9f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acc2296d6ddaf154f923fa06a5ba823ea"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="test__frame__logger_8cpp.html#acc2296d6ddaf154f923fa06a5ba823ea">TEST</a> (FrameLoggerTest, LogTransform)</td></tr>
+<tr class="separator:acc2296d6ddaf154f923fa06a5ba823ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af04b2d8d23aa56b46ca0635ae5a27a05"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="test__frame__logger_8cpp.html#af04b2d8d23aa56b46ca0635ae5a27a05">TEST</a> (FrameLoggerTest, RejectInvalidTransform)</td></tr>
+<tr class="separator:af04b2d8d23aa56b46ca0635ae5a27a05"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8e26fc740c1a39418685a7bec8fb43b3"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="test__frame__logger_8cpp.html#a8e26fc740c1a39418685a7bec8fb43b3">TEST</a> (FrameLoggerTest, FixedFrameWithoutMap)</td></tr>
+<tr class="separator:a8e26fc740c1a39418685a7bec8fb43b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a74c5c901452676cb3220b1984b579f6e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="test__frame__logger_8cpp.html#a74c5c901452676cb3220b1984b579f6e">TEST</a> (FrameLoggerTest, FixedFrameWithMap)</td></tr>
+<tr class="separator:a74c5c901452676cb3220b1984b579f6e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab088e5697f07e9320e353cd130596033"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="test__frame__logger_8cpp.html#ab088e5697f07e9320e353cd130596033">TEST</a> (FrameLoggerTest, FixedFrameWithCyclicParents)</td></tr>
+<tr class="separator:ab088e5697f07e9320e353cd130596033"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a90be3560e4a36f755d57a5b9b0d4d5b7"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="test__frame__logger_8cpp.html#a90be3560e4a36f755d57a5b9b0d4d5b7">TEST</a> (FrameLoggerTest, FixedFrameOfData)</td></tr>
+<tr class="separator:a90be3560e4a36f755d57a5b9b0d4d5b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae1170b23a1295b64da4517b322646a62"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="test__frame__logger_8cpp.html#ae1170b23a1295b64da4517b322646a62">TEST</a> (FrameLoggerTest, LogImageFrame)</td></tr>
+<tr class="separator:ae1170b23a1295b64da4517b322646a62"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3c04138a5bfe5d72780bb7e82a18e627"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="test__frame__logger_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a> (int argc, char **argv)</td></tr>
 <tr class="separator:a3c04138a5bfe5d72780bb7e82a18e627"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Function Documentation</h2>
@@ -274,8 +282,8 @@ Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="acc123b93c4e2718673e40cdb6803783f" name="acc123b93c4e2718673e40cdb6803783f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acc123b93c4e2718673e40cdb6803783f">&#9670;&#160;</a></span>TEST() <span class="overload">[1/10]</span></h2>
+<a id="a90be3560e4a36f755d57a5b9b0d4d5b7" name="a90be3560e4a36f755d57a5b9b0d4d5b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a90be3560e4a36f755d57a5b9b0d4d5b7">&#9670;&#160;</a></span>TEST() <span class="overload">[1/8]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -283,13 +291,13 @@ Functions</h2></td></tr>
         <tr>
           <td class="memname">TEST </td>
           <td>(</td>
-          <td class="paramtype">TfTreeTest&#160;</td>
+          <td class="paramtype">FrameLoggerTest&#160;</td>
           <td class="paramname">, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">CanLinkedTo&#160;</td>
+          <td class="paramtype">FixedFrameOfData&#160;</td>
           <td class="paramname">&#160;</td>
         </tr>
         <tr>
@@ -299,13 +307,11 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Test suite for <code>TfTree</code> class.</p>
-<p>This test case includes checking if the input frame can link to the specified frame ID. </p>
 
 </div>
 </div>
-<a id="a6f678683e27b7458a49507a0fea84aaa" name="a6f678683e27b7458a49507a0fea84aaa"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6f678683e27b7458a49507a0fea84aaa">&#9670;&#160;</a></span>TEST() <span class="overload">[2/10]</span></h2>
+<a id="ab088e5697f07e9320e353cd130596033" name="ab088e5697f07e9320e353cd130596033"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab088e5697f07e9320e353cd130596033">&#9670;&#160;</a></span>TEST() <span class="overload">[2/8]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -313,13 +319,13 @@ Functions</h2></td></tr>
         <tr>
           <td class="memname">TEST </td>
           <td>(</td>
-          <td class="paramtype">TfTreeTest&#160;</td>
+          <td class="paramtype">FrameLoggerTest&#160;</td>
           <td class="paramname">, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">Construct&#160;</td>
+          <td class="paramtype">FixedFrameWithCyclicParents&#160;</td>
           <td class="paramname">&#160;</td>
         </tr>
         <tr>
@@ -329,13 +335,11 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Test suite for the <code>TfTree</code> class.</p>
-<p>This test case includes constructing a new <code>TfTree</code> object. </p>
 
 </div>
 </div>
-<a id="a58c1e8ea417995d8718764c9044b94d5" name="a58c1e8ea417995d8718764c9044b94d5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a58c1e8ea417995d8718764c9044b94d5">&#9670;&#160;</a></span>TEST() <span class="overload">[3/10]</span></h2>
+<a id="a74c5c901452676cb3220b1984b579f6e" name="a74c5c901452676cb3220b1984b579f6e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a74c5c901452676cb3220b1984b579f6e">&#9670;&#160;</a></span>TEST() <span class="overload">[3/8]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -343,13 +347,13 @@ Functions</h2></td></tr>
         <tr>
           <td class="memname">TEST </td>
           <td>(</td>
-          <td class="paramtype">TfTreeTest&#160;</td>
+          <td class="paramtype">FrameLoggerTest&#160;</td>
           <td class="paramname">, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">ContainsFrame&#160;</td>
+          <td class="paramtype">FixedFrameWithMap&#160;</td>
           <td class="paramname">&#160;</td>
         </tr>
         <tr>
@@ -359,16 +363,11 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Test suite for <code>TfTree</code> class.</p>
-<p>This test case includes checking if the specified frame or ID is contained in the tree.</p>
-<dl class="section note"><dt>Note</dt><dd>When checking the frame, returns true if an item whose key and value both are the same as the input frame is contained in the tree. </dd>
-<dd>
-When checking the ID, returns true if an item whose key is the same as the ID of the input frame is contained in the tree. </dd></dl>
 
 </div>
 </div>
-<a id="aeecfc6527da82777d5d242f4e6a4bf0a" name="aeecfc6527da82777d5d242f4e6a4bf0a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aeecfc6527da82777d5d242f4e6a4bf0a">&#9670;&#160;</a></span>TEST() <span class="overload">[4/10]</span></h2>
+<a id="a8e26fc740c1a39418685a7bec8fb43b3" name="a8e26fc740c1a39418685a7bec8fb43b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e26fc740c1a39418685a7bec8fb43b3">&#9670;&#160;</a></span>TEST() <span class="overload">[4/8]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -376,13 +375,13 @@ When checking the ID, returns true if an item whose key is the same as the ID of
         <tr>
           <td class="memname">TEST </td>
           <td>(</td>
-          <td class="paramtype">TfTreeTest&#160;</td>
+          <td class="paramtype">FrameLoggerTest&#160;</td>
           <td class="paramname">, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">CyclicParents&#160;</td>
+          <td class="paramtype">FixedFrameWithoutMap&#160;</td>
           <td class="paramname">&#160;</td>
         </tr>
         <tr>
@@ -392,13 +391,11 @@ When checking the ID, returns true if an item whose key is the same as the ID of
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Test suite for <code>TfTree</code> class.</p>
-<p>This test case includes checking that cyclic parents don't cause an infinite loop. </p>
 
 </div>
 </div>
-<a id="a918b71414e89a9e7265296b29d43befb" name="a918b71414e89a9e7265296b29d43befb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a918b71414e89a9e7265296b29d43befb">&#9670;&#160;</a></span>TEST() <span class="overload">[5/10]</span></h2>
+<a id="ae1170b23a1295b64da4517b322646a62" name="ae1170b23a1295b64da4517b322646a62"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1170b23a1295b64da4517b322646a62">&#9670;&#160;</a></span>TEST() <span class="overload">[5/8]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -406,13 +403,13 @@ When checking the ID, returns true if an item whose key is the same as the ID of
         <tr>
           <td class="memname">TEST </td>
           <td>(</td>
-          <td class="paramtype">TfTreeTest&#160;</td>
+          <td class="paramtype">FrameLoggerTest&#160;</td>
           <td class="paramname">, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">Emplace&#160;</td>
+          <td class="paramtype">LogImageFrame&#160;</td>
           <td class="paramname">&#160;</td>
         </tr>
         <tr>
@@ -422,13 +419,11 @@ When checking the ID, returns true if an item whose key is the same as the ID of
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Test suite for the <code>TfTree</code> class.</p>
-<p>This test case includes emplacing a another <code>TfFrame</code> object. </p>
 
 </div>
 </div>
-<a id="ab417203fb7cd339a1454ff77d43619dc" name="ab417203fb7cd339a1454ff77d43619dc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab417203fb7cd339a1454ff77d43619dc">&#9670;&#160;</a></span>TEST() <span class="overload">[6/10]</span></h2>
+<a id="acc2296d6ddaf154f923fa06a5ba823ea" name="acc2296d6ddaf154f923fa06a5ba823ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acc2296d6ddaf154f923fa06a5ba823ea">&#9670;&#160;</a></span>TEST() <span class="overload">[6/8]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -436,13 +431,13 @@ When checking the ID, returns true if an item whose key is the same as the ID of
         <tr>
           <td class="memname">TEST </td>
           <td>(</td>
-          <td class="paramtype">TfTreeTest&#160;</td>
+          <td class="paramtype">FrameLoggerTest&#160;</td>
           <td class="paramname">, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">EntityPath&#160;</td>
+          <td class="paramtype">LogTransform&#160;</td>
           <td class="paramname">&#160;</td>
         </tr>
         <tr>
@@ -452,14 +447,11 @@ When checking the ID, returns true if an item whose key is the same as the ID of
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Test suite for <code>TfTree</code> class.</p>
-<p>This test case includes retrieving a entity path of the specified frame.</p>
-<dl class="section note"><dt>Note</dt><dd>The entity path will be in the format <code>"/&lt;Parent0&gt;/&lt;Parent1&gt;/.../&lt;FrameID&gt;"</code>, where <code>"&lt;Parent0&gt;"</code> represents the deepest parent frame. </dd></dl>
 
 </div>
 </div>
-<a id="a1ae80a12ad6a3ebd67de4c7ba81cd230" name="a1ae80a12ad6a3ebd67de4c7ba81cd230"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1ae80a12ad6a3ebd67de4c7ba81cd230">&#9670;&#160;</a></span>TEST() <span class="overload">[7/10]</span></h2>
+<a id="a1872f65e4aa4d0d377f67a42ddc3dd9f" name="a1872f65e4aa4d0d377f67a42ddc3dd9f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1872f65e4aa4d0d377f67a42ddc3dd9f">&#9670;&#160;</a></span>TEST() <span class="overload">[7/8]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -467,13 +459,13 @@ When checking the ID, returns true if an item whose key is the same as the ID of
         <tr>
           <td class="memname">TEST </td>
           <td>(</td>
-          <td class="paramtype">TfTreeTest&#160;</td>
+          <td class="paramtype">FrameLoggerTest&#160;</td>
           <td class="paramname">, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">GetFrame&#160;</td>
+          <td class="paramtype">Normalize&#160;</td>
           <td class="paramname">&#160;</td>
         </tr>
         <tr>
@@ -483,13 +475,11 @@ When checking the ID, returns true if an item whose key is the same as the ID of
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Test suite for the <code>TfTree</code> class.</p>
-<p>This test case includes retrieving the specified frame from the tree. If the corresponding frame doesn't exist returns <code>std::nullopt</code>. </p>
 
 </div>
 </div>
-<a id="ae6f42479d263694f1d868b6961a61bf0" name="ae6f42479d263694f1d868b6961a61bf0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae6f42479d263694f1d868b6961a61bf0">&#9670;&#160;</a></span>TEST() <span class="overload">[8/10]</span></h2>
+<a id="af04b2d8d23aa56b46ca0635ae5a27a05" name="af04b2d8d23aa56b46ca0635ae5a27a05"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af04b2d8d23aa56b46ca0635ae5a27a05">&#9670;&#160;</a></span>TEST() <span class="overload">[8/8]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -497,13 +487,13 @@ When checking the ID, returns true if an item whose key is the same as the ID of
         <tr>
           <td class="memname">TEST </td>
           <td>(</td>
-          <td class="paramtype">TfTreeTest&#160;</td>
+          <td class="paramtype">FrameLoggerTest&#160;</td>
           <td class="paramname">, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">GetFrames&#160;</td>
+          <td class="paramtype">RejectInvalidTransform&#160;</td>
           <td class="paramname">&#160;</td>
         </tr>
         <tr>
@@ -513,68 +503,6 @@ When checking the ID, returns true if an item whose key is the same as the ID of
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Test suite for the <code>TfTree</code> class.</p>
-<p>This test case includes retrieving all frames in the tree. </p>
-
-</div>
-</div>
-<a id="a4466617b60168644b39bc2318621db3d" name="a4466617b60168644b39bc2318621db3d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4466617b60168644b39bc2318621db3d">&#9670;&#160;</a></span>TEST() <span class="overload">[9/10]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">TEST </td>
-          <td>(</td>
-          <td class="paramtype">TfTreeTest&#160;</td>
-          <td class="paramname">, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">GetParent&#160;</td>
-          <td class="paramname">&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<p>Test suite for the <code>TfTree</code> class.</p>
-<p>This test case includes retrieving the parent of the specified frame from the tree. If the corresponding parent frame doesn't exist returns <code>std::nullopt</code>. </p>
-
-</div>
-</div>
-<a id="aa28d850798d5670a0e25ef076bfcd430" name="aa28d850798d5670a0e25ef076bfcd430"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa28d850798d5670a0e25ef076bfcd430">&#9670;&#160;</a></span>TEST() <span class="overload">[10/10]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">TEST </td>
-          <td>(</td>
-          <td class="paramtype">TfTreeTest&#160;</td>
-          <td class="paramname">, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">InsertOrAssign&#160;</td>
-          <td class="paramname">&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<p>Test suite for <code>TfTree</code> class.</p>
-<p>This test case includes updating the parent of the registered frame. </p>
 
 </div>
 </div>
@@ -583,7 +511,7 @@ When checking the ID, returns true if an item whose key is the same as the ID of
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a class="el" href="dir_204b4ebccba61396150c9d62c27e54a0.html">awviz_common</a></li><li class="navelem"><a class="el" href="dir_21a7ae1321961a4bcac8308dda84bd9d.html">test</a></li><li class="navelem"><a class="el" href="dir_adadfd0e77330ed291268d48d9a09cd6.html">transformation</a></li><li class="navelem"><a class="el" href="test__tf__tree_8cpp.html">test_tf_tree.cpp</a></li>
+    <li class="navelem"><a class="el" href="dir_204b4ebccba61396150c9d62c27e54a0.html">awviz_common</a></li><li class="navelem"><a class="el" href="dir_21a7ae1321961a4bcac8308dda84bd9d.html">test</a></li><li class="navelem"><a class="el" href="dir_adadfd0e77330ed291268d48d9a09cd6.html">transformation</a></li><li class="navelem"><a class="el" href="test__frame__logger_8cpp.html">test_frame_logger.cpp</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
   </ul>
 </div>

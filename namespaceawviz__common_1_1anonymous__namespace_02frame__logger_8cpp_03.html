@@ -31,7 +31,7 @@
       content="Custom CSS theme for doxygen html-documentation with lots of customization parameters."
     />
     <!-- END twitter metadata -->
-    <title>AWViz-ROS: awviz_common::TransformLogger Class Reference</title>
+    <title>AWViz-ROS: awviz_common::anonymous_namespace{frame_logger.cpp} Namespace Reference</title>
     <link href="tabs.css" rel="stylesheet" type="text/css" />
     <link rel="icon" type="image/svg+xml" href="logo.drawio.svg" />
     <script type="text/javascript" src="jquery.js"></script>
@@ -185,7 +185,7 @@ $(function() {
 </div>
 <script type="text/javascript">
 /* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(document).ready(function(){initNavTree('classawviz__common_1_1TransformLogger.html',''); initResizable(); });
+$(document).ready(function(){initNavTree('namespaceawviz__common_1_1anonymous__namespace_02frame__logger_8cpp_03.html',''); initResizable(); });
 /* @license-end */
 </script>
 <div id="doc-content">
@@ -212,92 +212,75 @@ $(document).ready(function(){initNavTree('classawviz__common_1_1TransformLogger.
 
 <div class="header">
   <div class="summary">
-<a href="#pub-methods">Public Member Functions</a> &#124;
-<a href="classawviz__common_1_1TransformLogger-members.html">List of all members</a>  </div>
-  <div class="headertitle"><div class="title">awviz_common::TransformLogger Class Reference<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+<a href="#func-members">Functions</a> &#124;
+<a href="#var-members">Variables</a>  </div>
+  <div class="headertitle"><div class="title">awviz_common::anonymous_namespace{frame_logger.cpp} Namespace Reference</div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Default transform logger that uses TF buffer and entity paths.  
- <a href="classawviz__common_1_1TransformLogger.html#details">More...</a></p>
-
-<p><code>#include &lt;<a class="el" href="transform__logger_8hpp_source.html">transform_logger.hpp</a>&gt;</code></p>
-<div class="dynheader">
-Inheritance diagram for awviz_common::TransformLogger:</div>
-<div class="dyncontent">
- <div class="center">
-  <img src="classawviz__common_1_1TransformLogger.png" usemap="#awviz_5Fcommon::TransformLogger_map" alt=""/>
-  <map id="awviz_5Fcommon::TransformLogger_map" name="awviz_5Fcommon::TransformLogger_map">
-<area href="classawviz__common_1_1ITransformLogger.html" title="Interface for logging transforms to a recording stream." alt="awviz_common::ITransformLogger" shape="rect" coords="0,0,203,24"/>
-  </map>
-</div></div>
 <table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
-Public Member Functions</h2></td></tr>
-<tr class="memitem:a3b542cf6d99b8590d491bef4f06406e5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1TransformLogger.html#a3b542cf6d99b8590d491bef4f06406e5">TransformLogger</a> (rclcpp::Node::SharedPtr node, std::shared_ptr&lt; rerun::RecordingStream &gt; stream, std::shared_ptr&lt; tf2_ros::Buffer &gt; tf_buffer, std::shared_ptr&lt; std::unordered_map&lt; std::string, std::string &gt; &gt; entities, std::shared_ptr&lt; std::mutex &gt; entities_mtx)</td></tr>
-<tr class="separator:a3b542cf6d99b8590d491bef4f06406e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aae5dbe774c219c26227cb69398559fcb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1TransformLogger.html#aae5dbe774c219c26227cb69398559fcb">log_transform</a> (const <a class="el" href="classawviz__common_1_1TfFrame.html">TfFrame</a> &amp;frame) override</td></tr>
-<tr class="memdesc:aae5dbe774c219c26227cb69398559fcb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Log a transform for the given frame.  <br /></td></tr>
-<tr class="separator:aae5dbe774c219c26227cb69398559fcb"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="inherit_header pub_methods_classawviz__common_1_1ITransformLogger"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classawviz__common_1_1ITransformLogger')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classawviz__common_1_1ITransformLogger.html">awviz_common::ITransformLogger</a></td></tr>
-<tr class="memitem:a70555966d9a0c9a723a3f00f51f3fd1a inherit pub_methods_classawviz__common_1_1ITransformLogger"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1ITransformLogger.html#a70555966d9a0c9a723a3f00f51f3fd1a">~ITransformLogger</a> ()=default</td></tr>
-<tr class="separator:a70555966d9a0c9a723a3f00f51f3fd1a inherit pub_methods_classawviz__common_1_1ITransformLogger"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae56396a11f6a7cf3814f326e8590af7e inherit pub_methods_classawviz__common_1_1ITransformLogger"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1ITransformLogger.html#ae56396a11f6a7cf3814f326e8590af7e">log_transform</a> (const <a class="el" href="classawviz__common_1_1TfFrame.html">TfFrame</a> &amp;frame)=0</td></tr>
-<tr class="memdesc:ae56396a11f6a7cf3814f326e8590af7e inherit pub_methods_classawviz__common_1_1ITransformLogger"><td class="mdescLeft">&#160;</td><td class="mdescRight">Log a transform for the given frame.  <br /></td></tr>
-<tr class="separator:ae56396a11f6a7cf3814f326e8590af7e inherit pub_methods_classawviz__common_1_1ITransformLogger"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:a5369da6a912bda33e60f3d4248d68a0b"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceawviz__common_1_1anonymous__namespace_02frame__logger_8cpp_03.html#a5369da6a912bda33e60f3d4248d68a0b">transform_entity</a> (const std::string &amp;frame_id)</td></tr>
+<tr class="memdesc:a5369da6a912bda33e60f3d4248d68a0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the entity path to log the transform of the frame.  <br /></td></tr>
+<tr class="separator:a5369da6a912bda33e60f3d4248d68a0b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab6b742c645311d4c73c1471f829c2d1c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceawviz__common_1_1anonymous__namespace_02frame__logger_8cpp_03.html#ab6b742c645311d4c73c1471f829c2d1c">is_valid</a> (const geometry_msgs::msg::Transform &amp;transform)</td></tr>
+<tr class="memdesc:ab6b742c645311d4c73c1471f829c2d1c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check whether the transform consists of finite values and a normalized quaternion.  <br /></td></tr>
+<tr class="separator:ab6b742c645311d4c73c1471f829c2d1c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:ae77aadb5cda1b11dce1f00f93e9ca83e"><td class="memItemLeft" align="right" valign="top">constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceawviz__common_1_1anonymous__namespace_02frame__logger_8cpp_03.html#ae77aadb5cda1b11dce1f00f93e9ca83e">ORIGIN_FRAME</a> = &quot;tf#/&quot;</td></tr>
+<tr class="separator:ae77aadb5cda1b11dce1f00f93e9ca83e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac2fa9464e8c23f2411f3a88213fd7d30"><td class="memItemLeft" align="right" valign="top">constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceawviz__common_1_1anonymous__namespace_02frame__logger_8cpp_03.html#ac2fa9464e8c23f2411f3a88213fd7d30">DISCONNECTED_FRAME</a> = &quot;awviz#disconnected&quot;</td></tr>
+<tr class="separator:ac2fa9464e8c23f2411f3a88213fd7d30"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aed138b7dc115c76de61cff8ca30a835a"><td class="memItemLeft" align="right" valign="top">constexpr double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceawviz__common_1_1anonymous__namespace_02frame__logger_8cpp_03.html#aed138b7dc115c76de61cff8ca30a835a">QUATERNION_TOLERANCE</a> = 1e-2</td></tr>
+<tr class="memdesc:aed138b7dc115c76de61cff8ca30a835a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same tolerance of the norm as tf2.  <br /></td></tr>
+<tr class="separator:aed138b7dc115c76de61cff8ca30a835a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Default transform logger that uses TF buffer and entity paths. </p>
-</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a3b542cf6d99b8590d491bef4f06406e5" name="a3b542cf6d99b8590d491bef4f06406e5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3b542cf6d99b8590d491bef4f06406e5">&#9670;&#160;</a></span>TransformLogger()</h2>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="ab6b742c645311d4c73c1471f829c2d1c" name="ab6b742c645311d4c73c1471f829c2d1c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab6b742c645311d4c73c1471f829c2d1c">&#9670;&#160;</a></span>is_valid()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">awviz_common::TransformLogger::TransformLogger </td>
+          <td class="memname">bool awviz_common::anonymous_namespace{frame_logger.cpp}::is_valid </td>
           <td>(</td>
-          <td class="paramtype">rclcpp::Node::SharedPtr&#160;</td>
-          <td class="paramname"><em>node</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
+          <td class="paramtype">const geometry_msgs::msg::Transform &amp;&#160;</td>
+          <td class="paramname"><em>transform</em></td><td>)</td>
           <td></td>
-          <td class="paramtype">std::shared_ptr&lt; rerun::RecordingStream &gt;&#160;</td>
-          <td class="paramname"><em>stream</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::shared_ptr&lt; tf2_ros::Buffer &gt;&#160;</td>
-          <td class="paramname"><em>tf_buffer</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::shared_ptr&lt; std::unordered_map&lt; std::string, std::string &gt; &gt;&#160;</td>
-          <td class="paramname"><em>entities</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::shared_ptr&lt; std::mutex &gt;&#160;</td>
-          <td class="paramname"><em>entities_mtx</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
+<p>Check whether the transform consists of finite values and a normalized quaternion. </p>
+
 </div>
 </div>
-<h2 class="groupheader">Member Function Documentation</h2>
-<a id="aae5dbe774c219c26227cb69398559fcb" name="aae5dbe774c219c26227cb69398559fcb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aae5dbe774c219c26227cb69398559fcb">&#9670;&#160;</a></span>log_transform()</h2>
+<a id="a5369da6a912bda33e60f3d4248d68a0b" name="a5369da6a912bda33e60f3d4248d68a0b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5369da6a912bda33e60f3d4248d68a0b">&#9670;&#160;</a></span>transform_entity()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string awviz_common::anonymous_namespace{frame_logger.cpp}::transform_entity </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>frame_id</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return the entity path to log the transform of the frame. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Variable Documentation</h2>
+<a id="ac2fa9464e8c23f2411f3a88213fd7d30" name="ac2fa9464e8c23f2411f3a88213fd7d30"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac2fa9464e8c23f2411f3a88213fd7d30">&#9670;&#160;</a></span>DISCONNECTED_FRAME</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -306,42 +289,70 @@ Public Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void awviz_common::TransformLogger::log_transform </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="classawviz__common_1_1TfFrame.html">TfFrame</a> &amp;&#160;</td>
-          <td class="paramname"><em>frame</em></td><td>)</td>
-          <td></td>
+          <td class="memname">constexpr const char* awviz_common::anonymous_namespace{frame_logger.cpp}::DISCONNECTED_FRAME = &quot;awviz#disconnected&quot;</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel">constexpr</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>Log a transform for the given frame. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">frame</td><td>Frame metadata. </td></tr>
-  </table>
-  </dd>
-</dl>
+</div>
+</div>
+<a id="ae77aadb5cda1b11dce1f00f93e9ca83e" name="ae77aadb5cda1b11dce1f00f93e9ca83e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae77aadb5cda1b11dce1f00f93e9ca83e">&#9670;&#160;</a></span>ORIGIN_FRAME</h2>
 
-<p>Implements <a class="el" href="classawviz__common_1_1ITransformLogger.html#ae56396a11f6a7cf3814f326e8590af7e">awviz_common::ITransformLogger</a>.</p>
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr const char* awviz_common::anonymous_namespace{frame_logger.cpp}::ORIGIN_FRAME = &quot;tf#/&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>
-<hr/>The documentation for this class was generated from the following files:<ul>
-<li>awviz_common/include/awviz_common/transformation/<a class="el" href="transform__logger_8hpp_source.html">transform_logger.hpp</a></li>
-<li>awviz_common/src/transformation/<a class="el" href="transform__logger_8cpp.html">transform_logger.cpp</a></li>
-</ul>
+<a id="aed138b7dc115c76de61cff8ca30a835a" name="aed138b7dc115c76de61cff8ca30a835a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed138b7dc115c76de61cff8ca30a835a">&#9670;&#160;</a></span>QUATERNION_TOLERANCE</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr double awviz_common::anonymous_namespace{frame_logger.cpp}::QUATERNION_TOLERANCE = 1e-2</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Same tolerance of the norm as tf2. </p>
+
+</div>
+</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a class="el" href="namespaceawviz__common.html">awviz_common</a></li><li class="navelem"><a class="el" href="classawviz__common_1_1TransformLogger.html">TransformLogger</a></li>
+    <li class="navelem"><a class="el" href="namespaceawviz__common.html">awviz_common</a></li><li class="navelem"><a class="el" href="namespaceawviz__common_1_1anonymous__namespace_02frame__logger_8cpp_03.html">anonymous_namespace{frame_logger.cpp}</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
   </ul>
 </div>

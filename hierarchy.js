@@ -39,18 +39,12 @@ var hierarchy =
       [ "awviz_common::RosTopicDisplay< MsgType >", "classawviz__common_1_1RosTopicDisplay.html", null ]
     ] ],
     [ "awviz_common::DisplayRegistry", "classawviz__common_1_1DisplayRegistry.html", null ],
-    [ "awviz_common::EntityPathResolver", "classawviz__common_1_1EntityPathResolver.html", null ],
+    [ "awviz_common::FrameLogger", "classawviz__common_1_1FrameLogger.html", null ],
     [ "awviz_common::IDisplaySpawner", "classawviz__common_1_1IDisplaySpawner.html", [
       [ "awviz_common::DisplaySpawner", "classawviz__common_1_1DisplaySpawner.html", null ]
     ] ],
-    [ "awviz_common::ITfTreeUpdater", "classawviz__common_1_1ITfTreeUpdater.html", [
-      [ "awviz_common::TfTreeUpdater", "classawviz__common_1_1TfTreeUpdater.html", null ]
-    ] ],
     [ "awviz_common::ITopicScanner", "classawviz__common_1_1ITopicScanner.html", [
       [ "awviz_common::TopicScanner", "classawviz__common_1_1TopicScanner.html", null ]
-    ] ],
-    [ "awviz_common::ITransformLogger", "classawviz__common_1_1ITransformLogger.html", [
-      [ "awviz_common::TransformLogger", "classawviz__common_1_1TransformLogger.html", null ]
     ] ],
     [ "awviz_plugin::LaneletLineStrips", "classawviz__plugin_1_1LaneletLineStrips.html", null ],
     [ "awviz_plugin::ObjectShapes", "classawviz__plugin_1_1ObjectShapes.html", null ],
@@ -60,8 +54,6 @@ var hierarchy =
     ] ],
     [ "awviz_common::PluginInfo", "structawviz__common_1_1PluginInfo.html", null ],
     [ "awviz_common::RosTopicProperty", "classawviz__common_1_1RosTopicProperty.html", null ],
-    [ "awviz_common::TfFrame", "classawviz__common_1_1TfFrame.html", null ],
-    [ "awviz_common::TfTree", "classawviz__common_1_1TfTree.html", null ],
     [ "awviz_common::TransformationManager", "classawviz__common_1_1TransformationManager.html", null ],
     [ "awviz_common::ViewerApp", "classawviz__common_1_1ViewerApp.html", null ],
     [ "awviz_common::VisualizationManager", "classawviz__common_1_1VisualizationManager.html", null ]

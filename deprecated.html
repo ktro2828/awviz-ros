@@ -31,7 +31,7 @@
       content="Custom CSS theme for doxygen html-documentation with lots of customization parameters."
     />
     <!-- END twitter metadata -->
-    <title>AWViz-ROS: awviz_common::TfTreeUpdater Class Reference</title>
+    <title>AWViz-ROS: Deprecated List</title>
     <link href="tabs.css" rel="stylesheet" type="text/css" />
     <link rel="icon" type="image/svg+xml" href="logo.drawio.svg" />
     <script type="text/javascript" src="jquery.js"></script>
@@ -185,7 +185,7 @@ $(function() {
 </div>
 <script type="text/javascript">
 /* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(document).ready(function(){initNavTree('classawviz__common_1_1TfTreeUpdater.html',''); initResizable(); });
+$(document).ready(function(){initNavTree('deprecated.html',''); initResizable(); });
 /* @license-end */
 </script>
 <div id="doc-content">
@@ -210,126 +210,20 @@ $(document).ready(function(){initNavTree('classawviz__common_1_1TfTreeUpdater.ht
 </div>
 </div>
 
-<div class="header">
-  <div class="summary">
-<a href="#pub-methods">Public Member Functions</a> &#124;
-<a href="classawviz__common_1_1TfTreeUpdater-members.html">List of all members</a>  </div>
-  <div class="headertitle"><div class="title">awviz_common::TfTreeUpdater Class Reference<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+<div><div class="header">
+  <div class="headertitle"><div class="title">Deprecated List </div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Concrete updater that uses a TF buffer to refresh the tree.  
- <a href="classawviz__common_1_1TfTreeUpdater.html#details">More...</a></p>
-
-<p><code>#include &lt;<a class="el" href="tf__tree__updater_8hpp_source.html">tf_tree_updater.hpp</a>&gt;</code></p>
-<div class="dynheader">
-Inheritance diagram for awviz_common::TfTreeUpdater:</div>
-<div class="dyncontent">
- <div class="center">
-  <img src="classawviz__common_1_1TfTreeUpdater.png" usemap="#awviz_5Fcommon::TfTreeUpdater_map" alt=""/>
-  <map id="awviz_5Fcommon::TfTreeUpdater_map" name="awviz_5Fcommon::TfTreeUpdater_map">
-<area href="classawviz__common_1_1ITfTreeUpdater.html" title="Interface for updating a TF tree from a frame source." alt="awviz_common::ITfTreeUpdater" shape="rect" coords="0,0,187,24"/>
-  </map>
-</div></div>
-<table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
-Public Member Functions</h2></td></tr>
-<tr class="memitem:a7daf8b9dfc4a09bcfaff5665bc228434"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1TfTreeUpdater.html#a7daf8b9dfc4a09bcfaff5665bc228434">TfTreeUpdater</a> (rclcpp::Node::SharedPtr node, std::shared_ptr&lt; tf2_ros::Buffer &gt; tf_buffer, std::shared_ptr&lt; std::mutex &gt; tf_tree_mtx)</td></tr>
-<tr class="separator:a7daf8b9dfc4a09bcfaff5665bc228434"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a724e809e28e86ae055166200c5b83ed7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1TfTreeUpdater.html#a724e809e28e86ae055166200c5b83ed7">update</a> (<a class="el" href="classawviz__common_1_1TfTree.html">TfTree</a> &amp;tree) override</td></tr>
-<tr class="memdesc:a724e809e28e86ae055166200c5b83ed7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update the TF tree with the latest frame information.  <br /></td></tr>
-<tr class="separator:a724e809e28e86ae055166200c5b83ed7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="inherit_header pub_methods_classawviz__common_1_1ITfTreeUpdater"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classawviz__common_1_1ITfTreeUpdater')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classawviz__common_1_1ITfTreeUpdater.html">awviz_common::ITfTreeUpdater</a></td></tr>
-<tr class="memitem:a5a21342d86c0c73085a6684095acf7d4 inherit pub_methods_classawviz__common_1_1ITfTreeUpdater"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1ITfTreeUpdater.html#a5a21342d86c0c73085a6684095acf7d4">~ITfTreeUpdater</a> ()=default</td></tr>
-<tr class="separator:a5a21342d86c0c73085a6684095acf7d4 inherit pub_methods_classawviz__common_1_1ITfTreeUpdater"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a38407729011fb053d00730f10270e2f3 inherit pub_methods_classawviz__common_1_1ITfTreeUpdater"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1ITfTreeUpdater.html#a38407729011fb053d00730f10270e2f3">update</a> (<a class="el" href="classawviz__common_1_1TfTree.html">TfTree</a> &amp;tree)=0</td></tr>
-<tr class="memdesc:a38407729011fb053d00730f10270e2f3 inherit pub_methods_classawviz__common_1_1ITfTreeUpdater"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update the TF tree with the latest frame information.  <br /></td></tr>
-<tr class="separator:a38407729011fb053d00730f10270e2f3 inherit pub_methods_classawviz__common_1_1ITfTreeUpdater"><td class="memSeparator" colspan="2">&#160;</td></tr>
-</table>
-<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Concrete updater that uses a TF buffer to refresh the tree. </p>
-</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a7daf8b9dfc4a09bcfaff5665bc228434" name="a7daf8b9dfc4a09bcfaff5665bc228434"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7daf8b9dfc4a09bcfaff5665bc228434">&#9670;&#160;</a></span>TfTreeUpdater()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">awviz_common::TfTreeUpdater::TfTreeUpdater </td>
-          <td>(</td>
-          <td class="paramtype">rclcpp::Node::SharedPtr&#160;</td>
-          <td class="paramname"><em>node</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::shared_ptr&lt; tf2_ros::Buffer &gt;&#160;</td>
-          <td class="paramname"><em>tf_buffer</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::shared_ptr&lt; std::mutex &gt;&#160;</td>
-          <td class="paramname"><em>tf_tree_mtx</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<h2 class="groupheader">Member Function Documentation</h2>
-<a id="a724e809e28e86ae055166200c5b83ed7" name="a724e809e28e86ae055166200c5b83ed7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a724e809e28e86ae055166200c5b83ed7">&#9670;&#160;</a></span>update()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void awviz_common::TfTreeUpdater::update </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="classawviz__common_1_1TfTree.html">TfTree</a> &amp;&#160;</td>
-          <td class="paramname"><em>tree</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Update the TF tree with the latest frame information. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">tree</td><td>TF tree instance to update. </td></tr>
-  </table>
-  </dd>
+<div class="textblock"><dl class="reflist">
+<dt>Member <a class="el" href="classawviz__common_1_1RosTopicDisplay.html#a5284b79894ee32f43e5488aecf67c547">awviz_common::RosTopicDisplay&lt; MsgType &gt;::resolve_entity_path</a>  (const std::string &amp;frame_id, bool include_topic=true) const</dt>
+<dd><a class="anchor" id="_deprecated000001"></a>Use <code><a class="el" href="classawviz__common_1_1RosTopicDisplay.html#a592b66923bb67314da92dd873950565f" title="Return the entity path of the topic after specifying the frame of its data.">entity_in_frame()</a></code> or <code><a class="el" href="classawviz__common_1_1RosTopicDisplay.html#adc87c049f0a5675431d040507aae5545" title="Return the entity path of the topic after specifying the frame of its image.">image_entity_in_frame()</a></code> instead. </dd>
 </dl>
-
-<p>Implements <a class="el" href="classawviz__common_1_1ITfTreeUpdater.html#a38407729011fb053d00730f10270e2f3">awviz_common::ITfTreeUpdater</a>.</p>
-
-</div>
-</div>
-<hr/>The documentation for this class was generated from the following files:<ul>
-<li>awviz_common/include/awviz_common/transformation/<a class="el" href="tf__tree__updater_8hpp_source.html">tf_tree_updater.hpp</a></li>
-<li>awviz_common/src/transformation/<a class="el" href="tf__tree__updater_8cpp.html">tf_tree_updater.cpp</a></li>
-</ul>
-</div><!-- contents -->
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
 </div><!-- doc-content -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a class="el" href="namespaceawviz__common.html">awviz_common</a></li><li class="navelem"><a class="el" href="classawviz__common_1_1TfTreeUpdater.html">TfTreeUpdater</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
   </ul>
 </div>

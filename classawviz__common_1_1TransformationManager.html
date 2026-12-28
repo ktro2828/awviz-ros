@@ -218,7 +218,7 @@ $(document).ready(function(){initNavTree('classawviz__common_1_1TransformationMa
 </div><!--header-->
 <div class="contents">
 
-<p>A class to manage transform frames.  
+<p>A class to subscribe transforms, and log them to the recording stream.  
  <a href="classawviz__common_1_1TransformationManager.html#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="transformation__manager_8hpp_source.html">transformation_manager.hpp</a>&gt;</code></p>
@@ -228,12 +228,12 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a020014d90526532548343787a22a0e21"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1TransformationManager.html#a020014d90526532548343787a22a0e21">TransformationManager</a> (rclcpp::Node::SharedPtr node, std::shared_ptr&lt; rerun::RecordingStream &gt; stream)</td></tr>
 <tr class="memdesc:a020014d90526532548343787a22a0e21"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a new object.  <br /></td></tr>
 <tr class="separator:a020014d90526532548343787a22a0e21"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6651888daf10e4a578aa7ea6585a7d0d"><td class="memItemLeft" align="right" valign="top">const std::shared_ptr&lt; std::unordered_map&lt; std::string, std::string &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1TransformationManager.html#a6651888daf10e4a578aa7ea6585a7d0d">entities</a> ()</td></tr>
-<tr class="memdesc:a6651888daf10e4a578aa7ea6585a7d0d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the entity paths.  <br /></td></tr>
-<tr class="separator:a6651888daf10e4a578aa7ea6585a7d0d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7eeab94313fee72f0579557a327d38f8"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classawviz__common_1_1FrameLogger.html">FrameLogger</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1TransformationManager.html#a7eeab94313fee72f0579557a327d38f8">frame_logger</a> () const</td></tr>
+<tr class="memdesc:a7eeab94313fee72f0579557a327d38f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the logger of coordinate frames.  <br /></td></tr>
+<tr class="separator:a7eeab94313fee72f0579557a327d38f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>A class to manage transform frames. </p>
+<div class="textblock"><p>A class to subscribe transforms, and log them to the recording stream. </p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a020014d90526532548343787a22a0e21" name="a020014d90526532548343787a22a0e21"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a020014d90526532548343787a22a0e21">&#9670;&#160;</a></span>TransformationManager()</h2>
@@ -273,8 +273,8 @@ Public Member Functions</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
-<a id="a6651888daf10e4a578aa7ea6585a7d0d" name="a6651888daf10e4a578aa7ea6585a7d0d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6651888daf10e4a578aa7ea6585a7d0d">&#9670;&#160;</a></span>entities()</h2>
+<a id="a7eeab94313fee72f0579557a327d38f8" name="a7eeab94313fee72f0579557a327d38f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7eeab94313fee72f0579557a327d38f8">&#9670;&#160;</a></span>frame_logger()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -283,10 +283,10 @@ Public Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const std::shared_ptr&lt; std::unordered_map&lt; std::string, std::string &gt; &gt; awviz_common::TransformationManager::entities </td>
+          <td class="memname">std::shared_ptr&lt; <a class="el" href="classawviz__common_1_1FrameLogger.html">FrameLogger</a> &gt; awviz_common::TransformationManager::frame_logger </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
-          <td></td>
+          <td> const</td>
         </tr>
       </table>
   </td>
@@ -296,8 +296,8 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Return the entity paths. </p>
-<dl class="section return"><dt>Returns</dt><dd>Shared pointer of the entity paths map. </dd></dl>
+<p>Return the logger of coordinate frames. </p>
+<dl class="section return"><dt>Returns</dt><dd>Shared pointer of the logger. </dd></dl>
 
 </div>
 </div>

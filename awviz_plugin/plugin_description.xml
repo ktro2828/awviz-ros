@@ -103,6 +103,26 @@
         <message_type
         >autoware_perception_msgs/msg/PredictedObjects</message_type>
     </class>
+    <class
+        name="awviz_plugin/TrafficSignalArrayDisplay"
+        type="awviz_plugin::TrafficSignalArrayDisplay"
+        base_class_type="awviz_common::Display"
+    >
+        <description
+        >Display from autoware_perception_msgs/msg/TrafficSignalArray message.</description>
+        <message_type
+        >autoware_perception_msgs/msg/TrafficSignalArray</message_type>
+    </class>
+    <class
+        name="awviz_plugin/TrafficLightGroupArrayDisplay"
+        type="awviz_plugin::TrafficLightGroupArrayDisplay"
+        base_class_type="awviz_common::Display"
+    >
+        <description
+        >Display from autoware_perception_msgs/msg/TrafficLightGroupArray message.</description>
+        <message_type
+        >autoware_perception_msgs/msg/TrafficLightGroupArray</message_type>
+    </class>
 
     <!-- Planning -->
     <class

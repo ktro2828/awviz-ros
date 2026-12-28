@@ -4,7 +4,7 @@ AWViz-ROS features a ROS viewer for [Autoware](https://autoware.org) powered by 
 
 <div align="center">
     <img src="./docs/images/awviz-viewer.png" alt="awviz-viewer">
-    <p><em>Vehicle, vector map, point cloud, objects, trajectory and camera images of a generated scene</em></p>
+    <p><em>Vehicle, vector map, traffic lights, point cloud, objects, trajectory and camera images of a generated scene</em></p>
     <p><sub>Vehicle and sensor models: <a href="https://github.com/autowarefoundation/sample_vehicle_launch">sample_vehicle_launch</a> by The Autoware Foundation and <a href="https://github.com/tier4/sensor_component_description">sensor_component_description</a> by TIER IV, Inc., <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> (VLP-16: BSD)</sub></p>
     <p><sub>Car model in the camera images: <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a> by Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, recolored</sub></p>
 </div>

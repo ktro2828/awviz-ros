@@ -42,6 +42,18 @@ TEST(PluginDescriptionTest, AnyTopicName)
     factory.get_class_lookup_name("sensor_msgs/msg/PointCloud2", "/robot_description"), expected);
 }
 
+TEST(PluginDescriptionTest, TrafficLights)
+{
+  const awviz_common::DisplayFactory factory;
+  EXPECT_EQ(
+    factory.get_class_lookup_name("autoware_perception_msgs/msg/TrafficSignalArray", "/signals"),
+    "awviz_plugin/TrafficSignalArrayDisplay");
+  EXPECT_EQ(
+    factory.get_class_lookup_name(
+      "autoware_perception_msgs/msg/TrafficLightGroupArray", "/signals"),
+    "awviz_plugin/TrafficLightGroupArrayDisplay");
+}
+
 int main(int argc, char ** argv)
 {
   testing::InitGoogleTest(&argc, argv);

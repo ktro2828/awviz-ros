@@ -73,6 +73,8 @@ if(BUILD_TESTING)
 
   ament_auto_add_gtest(test_mesh test/robot_description/test_mesh.cpp)
   target_link_libraries(test_mesh ${PROJECT_NAME})
+  ament_auto_add_gtest(test_traffic_lights test/test_traffic_lights.cpp)
+  target_link_libraries(test_traffic_lights ${PROJECT_NAME})
 
   # NOTE: Plugins are found in the install space of these packages. Specify them explicitly, because
   # they can be missing in the environment running tests.

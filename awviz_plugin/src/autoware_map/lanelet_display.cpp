@@ -14,8 +14,12 @@
 
 #include "awviz_plugin/autoware_map/lanelet_display.hpp"
 
+#include "awviz_plugin/autoware_map/traffic_light_map.hpp"
+
 #include <autoware/lanelet2_utils/conversion.hpp>
 #include <autoware_lanelet2_extension/utility/query.hpp>
+
+#include <memory>
 
 namespace awviz_plugin
 {
@@ -45,6 +49,10 @@ void LaneletDisplay::log_message(autoware_map_msgs::msg::LaneletMapBin::ConstSha
 
   // Load LaneletMap
   const auto lanelet_map = autoware::experimental::lanelet2_utils::from_autoware_map_msgs(*msg);
+
+  // Share the positions of traffic lights to display their signals
+  set_traffic_light_map(
+    std::make_shared<TrafficLightMap>(convert_traffic_lights(*lanelet_map, msg->header.frame_id)));
 
   const auto all_lanelets = lanelet::utils::query::laneletLayer(lanelet_map);
 

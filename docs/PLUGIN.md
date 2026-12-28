@@ -63,6 +63,17 @@ If a mesh file has multiple textures, it is split into `mesh_0`, `mesh_0_1` and 
 - The color of the material in URDF is used for the whole mesh if it is specified, otherwise colors and textures in the mesh file are used.
 - Collision geometries, textures of materials in URDF and `frame_prefix` of `robot_state_publisher` are not supported.
 
+### Traffic Lights
+
+`TrafficLightGroupArray` and `TrafficSignalArray` have only the IDs of traffic lights, so that their positions are taken from the vector map.
+
+- Signals are not displayed until `LaneletMapBin` is received. The latest map is used if there are multiple maps.
+- Traffic lights look like Japanese ones. Lit lamps are bright, and arrows are displayed only while they are lit. All lamps are unlit if the signal is unknown.
+- Only traffic lights in the latest message are displayed. If the map doesn't have the lamp for the signal, it is added below the housing.
+- Traffic lights of crosswalks are displayed as ones for pedestrians, and always face the crosswalk.
+- The bottom edge of the other traffic lights in the map must be from the left to the right seen from its front.
+- `TrafficSignalArray` is deprecated in `autoware_perception_msgs`, and Autoware publishes `TrafficLightGroupArray`.
+
 ## ROS Message Support
 
 `awviz_plugin` exports built-in display plugins.
@@ -81,13 +92,15 @@ Even if there are ROS messages that are not supported by built-in plugins, we ca
 
 ### Autoware Messages
 
-| ROS Package                | Message Type       | Plugin Type                             |
-| :------------------------- | :----------------- | :-------------------------------------- |
-| `autoware_map_msgs`        | `LaneletMapBin`    | `awviz_plugin::LaneletDisplay`          |
-| `autoware_perception_msgs` | `DetectedObjects`  | `awviz_plugin::DetectedObjectsDisplay`  |
-|                            | `TrackedObjects`   | `awviz_plugin::TrackedObjectsDisplay`   |
-|                            | `PredictedObjects` | `awviz_plugin::PredictedObjectsDisplay` |
-| `autoware_planning_msgs`   | `Trajectory`       | `awviz_plugin::TrajectoryDisplay`       |
+| ROS Package                | Message Type             | Plugin Type                                   |
+| :------------------------- | :----------------------- | :-------------------------------------------- |
+| `autoware_map_msgs`        | `LaneletMapBin`          | `awviz_plugin::LaneletDisplay`                |
+| `autoware_perception_msgs` | `DetectedObjects`        | `awviz_plugin::DetectedObjectsDisplay`        |
+|                            | `TrackedObjects`         | `awviz_plugin::TrackedObjectsDisplay`         |
+|                            | `PredictedObjects`       | `awviz_plugin::PredictedObjectsDisplay`       |
+|                            | `TrafficLightGroupArray` | `awviz_plugin::TrafficLightGroupArrayDisplay` |
+|                            | `TrafficSignalArray`     | `awviz_plugin::TrafficSignalArrayDisplay`     |
+| `autoware_planning_msgs`   | `Trajectory`             | `awviz_plugin::TrajectoryDisplay`             |
 
 ## Custom Plugin Definition
 

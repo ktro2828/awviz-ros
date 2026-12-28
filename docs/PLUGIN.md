@@ -21,22 +21,36 @@ A display instance follows a simple lifecycle. Implementations should assume the
 ### Recommended Pattern
 
 - Keep heavy initialization out of the constructor.
-- Call `log_timestamp()` first in `log_message()`, and log data to the entity path returned by `entity_in_frame(frame_id)`.
-  - Use `image_entity_in_frame(frame_id)` for images, and `frame_logger_->set_pinhole(frame_id, pinhole)` for camera parameters.
+- Call `log_timestamp()` first in `log_message()`, and then get the entity path by the following functions. They return `std::nullopt` if the frame ID is empty.
+  - `entity_in_frame(frame_id)` for data in a coordinate frame, e.g. point clouds.
+  - `image_entity_in_frame(frame_id)` for images. Set the camera parameters by `frame_logger_->set_pinhole(frame_id, pinhole)`.
+  - `property_.entity()` for data without any frame, e.g. scalars.
 - Override `qos()` if the topic needs a QoS profile other than `rclcpp::SensorDataQoS`, e.g. `transient_local` for latched topics.
 
 ## Entity Paths and Coordinate Frames
 
+### Entity Paths
+
 Data of each topic is logged to the entity path with the same name as the topic, e.g. `/sensing/points`.
 The entity path doesn't depend on the TF tree. Instead, the frame ID of the data is logged as `rerun::CoordinateFrame`.
 
-Transforms are logged to `/tf/<FrameID>` with the names of their parent and child, and Rerun resolves the tree.
+Transforms are logged to `/tf/<child frame ID>` with the names of their parent and child, and Rerun resolves the tree.
+The leading slash of frame IDs is ignored in the same way as `tf2`.
 
-The origin of the view is the fixed frame, which is the root of the TF tree containing `map`, or the root of the first tree if there is no `map`.
-Data is not displayed while its frame is not connected to the fixed frame.
+### Fixed Frame
 
-Images are logged with the pinhole of the camera whose frame ID is the same.
-They are displayed only in a 2D view until `CameraInfo` is received.
+The origin of the 3D view is the fixed frame, which is selected in the following order:
+
+1. The root of the TF tree containing `map`.
+2. The root of the first TF tree if there is no `map`.
+3. The frame of the first data if there is no transform.
+
+Data is not displayed in the 3D view while its frame is not connected to the fixed frame.
+
+### Images
+
+Images are logged to their own topics together with the pinhole of the camera, which is the latest `CameraInfo` with the same frame ID.
+They are displayed only in the 2D view until `CameraInfo` is received, and the 3D view shows an error icon for them.
 
 ## ROS Message Support
 
@@ -145,6 +159,27 @@ void FooDisplay::log_message(my_custom_msgs::msg::Foo::ConstSharedPtr msg)
 PLUGINLIB_EXPORT_CLASS(my_custom_plugin::FooDisplay, awviz_common::Display);
 ```
 
+If the message has a frame ID, get the entity path by `entity_in_frame()` to display it at the correct position.
+For example, `geometry_msgs::msg::PointStamped` can be displayed as below:
+
+```cpp
+void PointDisplay::log_message(geometry_msgs::msg::PointStamped::ConstSharedPtr msg)
+{
+    log_timestamp(rclcpp::Time(msg->header.stamp.sec, msg->header.stamp.nanosec));
+
+    const auto entity_path = entity_in_frame(msg->header.frame_id);
+    if (!entity_path) {
+        log_warning_for_missing_entity(msg->header.frame_id);
+        return;
+    }
+
+    const rerun::Position3D position(
+        static_cast<float>(msg->point.x), static_cast<float>(msg->point.y),
+        static_cast<float>(msg->point.z));
+    stream_->log(entity_path.value(), rerun::Points3D(position));
+}
+```
+
 #### 3. Plugin Declaration XML
 
 Edit `plugin_description.xml` with the following code:
@@ -170,6 +205,17 @@ XML tag and attribute represent followings:
   - `message_type`: A ROS message type that the plugin displays. Now, that is `my_custom_msgs/msg/Foo`.
 
 #### 4. CMake Plugin Declaration
+
+Add the dependencies to `package.xml`:
+
+```xml
+<buildtool_depend>ament_cmake_auto</buildtool_depend>
+
+<depend>awviz_common</depend>
+<depend>my_custom_msgs</depend>
+<depend>pluginlib</depend>
+<depend>rclcpp</depend>
+```
 
 Edit `CMakeLists.txt` to export the plugin and its description:
 
@@ -207,3 +253,26 @@ ament_export_targets(${PROJECT_NAME}Export)
 
 ament_auto_package()
 ```
+
+## Migration from v0.1 to v0.2
+
+### For Users
+
+- Install the Rerun viewer v0.47.0.
+- Entity paths no longer contain the TF tree, e.g. `/map/base_link/sensing/points` is now `/sensing/points`. Update saved blueprints that refer to the old paths.
+- Each image topic has its own 2D view, and `CameraInfo` without images is no longer drawn.
+
+### For Plugin Developers
+
+Rebuild your plugins, and update them as below:
+
+| v0.1                                       | v0.2                              |
+| :----------------------------------------- | :-------------------------------- |
+| `set_property(topic, entity_roots)`        | `set_property(topic)`             |
+| `resolve_entity_path(frame_id)`            | `entity_in_frame(frame_id)`       |
+| `resolve_entity_path(frame_id, false)`     | `image_entity_in_frame(frame_id)` |
+| `property_.entity(frame_id)`               | `entity_in_frame(frame_id)`       |
+| `property_.entity_without_topic(frame_id)` | `image_entity_in_frame(frame_id)` |
+
+- `resolve_entity_path()` still works in v0.2, but it is deprecated and will be removed.
+- `TfTree`, `TfTreeUpdater`, `EntityPathResolver` and `TransformLogger` were removed. Use `FrameLogger` instead.

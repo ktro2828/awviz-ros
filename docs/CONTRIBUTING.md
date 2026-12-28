@@ -32,7 +32,7 @@ Here's the process:
    To ensure changes align with the existing code style, use [pre-commit](https://pre-commit.com/).  
    For the installation, please refer to the official document.
 
-   Before to start making your changes, please run the following command to set up `pre-commit` hooks:
+   Before making your changes, please run the following command to set up `pre-commit` hooks:
 
    ```bash
    pre-commit install
@@ -48,7 +48,7 @@ Here's the process:
 
 3. **Make your changes**, ensuring they align with the existing code style. Remember to update or add relevant tests.
 
-4. **Commit your changes** with clear adn descriptive commit messages:
+4. **Commit your changes** with clear and descriptive commit messages:
 
    Note that, we basically follow the [Conventional Commits](https://www.conventionalcommits.org/).
 
@@ -75,7 +75,7 @@ To maintain a clean and consistent codebase, please follow these guidelines:
 - **Code Formatting**
   - We recommend using [clangd](https://clangd.llvm.org/) that features like code completion, navigation (e.g. go to definition, find references), refactoring, and diagnostics.
 - **Code Documentation**
-  - Ensure your code is well-documented code with clear and concise comments.
+  - Ensure your code is well-documented with clear and concise comments.
   - Follow the [Doxygen C++ Document Style](https://www.doxygen.nl/manual/index.html) for writing code documentation.
 
 ### 4. Testing
@@ -97,7 +97,7 @@ Well-written documentation is crucial for both users and developers. If your con
 
 ### 6. License
 
-By contributing to `awviz-ros`, you agree that your contributions will be licensed under the project's @ref LICENSE "Apache-2.0".
+By contributing to `awviz-ros`, you agree that your contributions will be licensed under the project's [Apache-2.0 license](https://github.com/ktro2828/awviz-ros/blob/main/LICENSE).
 
 ---
 

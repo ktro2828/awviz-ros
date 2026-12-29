@@ -13,82 +13,40 @@
 // limitations under the License.
 
 #include <awviz_common/visualization_manager.hpp>
+#include <rclcpp/serialization.hpp>
 
 #include <sensor_msgs/msg/nav_sat_fix.hpp>
-#include <std_msgs/msg/string.hpp>
 
 #include <gtest/gtest.h>
-#include <unistd.h>
 
-#include <chrono>
-#include <cstdlib>
-#include <filesystem>
-#include <functional>
 #include <memory>
-#include <string>
-
-namespace
-{
-/**
- * @brief Spin the node until the condition is satisfied.
- * @return Return false if it is not satisfied in 10 seconds.
- */
-bool spin_until(const rclcpp::Node::SharedPtr & node, const std::function<bool()> & condition)
-{
-  const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(10);
-  while (!condition()) {
-    if (std::chrono::steady_clock::now() > deadline) {
-      return false;
-    }
-    rclcpp::spin_some(node);
-    rclcpp::sleep_for(std::chrono::milliseconds(10));
-  }
-  return true;
-}
-}  // namespace
+#include <optional>
 
 /**
- * This test case includes checking that only topics with displays are subscribed, and that their
- * messages are logged to the recording stream.
+ * This test case includes checking that topics are displayed without any node.
  */
-TEST(VisualizationManagerTest, DisplaysSubscribedTopics)
+TEST(VisualizationManagerTest, WithoutNode)
 {
-  const auto node = std::make_shared<rclcpp::Node>("test_visualization_manager");
-  const auto publisher = node->create_publisher<sensor_msgs::msg::NavSatFix>("~/fix", 1);
-  const auto ignored = node->create_publisher<std_msgs::msg::String>("~/chatter", 1);
+  awviz_common::VisualizationManager manager(
+    std::make_shared<rerun::RecordingStream>("test_visualization_manager"));
 
-  const auto file = std::filesystem::temp_directory_path() /
-                    ("awviz_test_visualization_manager_" + std::to_string(::getpid()) + ".rrd");
-  const auto stream = std::make_shared<rerun::RecordingStream>("test_visualization_manager");
-  ASSERT_TRUE(stream->save(file.string()).is_ok());
-  const awviz_common::VisualizationManager manager(node, stream);
+  EXPECT_EQ(
+    manager.add_topic("/fix", "sensor_msgs/msg/NavSatFix"), rclcpp::QoS(rclcpp::SensorDataQoS()));
+  EXPECT_EQ(manager.add_topic("/chatter", "std_msgs/msg/String"), std::nullopt);
+  EXPECT_EQ(
+    manager.add_topic("/tf_static", "tf2_msgs/msg/TFMessage"), rclcpp::QoS(100).transient_local());
+  EXPECT_EQ(manager.add_topic("/tf", "std_msgs/msg/String"), std::nullopt);
 
-  // NOTE: Subscriptions are found asynchronously even in the same node.
-  EXPECT_TRUE(spin_until(node, [&]() { return publisher->get_subscription_count() > 0; }));
-  EXPECT_EQ(publisher->get_subscription_count(), 1u);
-  EXPECT_EQ(ignored->get_subscription_count(), 0u);
-
-  const auto file_size = [&]() {
-    EXPECT_TRUE(stream->flush_blocking().is_ok());
-    return std::filesystem::file_size(file);
-  };
-  const auto initial_size = file_size();
-  EXPECT_TRUE(spin_until(node, [&]() {
-    publisher->publish(
-      sensor_msgs::msg::NavSatFix().set__header(std_msgs::msg::Header().set__frame_id("gnss")));
-    return file_size() > initial_size;
-  }));
-  std::filesystem::remove(file);
+  const sensor_msgs::msg::NavSatFix msg;
+  rclcpp::SerializedMessage serialized;
+  rclcpp::Serialization<sensor_msgs::msg::NavSatFix>().serialize_message(&msg, &serialized);
+  EXPECT_NO_THROW(manager.handle("/fix", serialized));
+  EXPECT_NO_THROW(manager.handle("/chatter", serialized));
+  EXPECT_NO_THROW(manager.handle("/unknown", serialized));
 }
 
 int main(int argc, char ** argv)
 {
   testing::InitGoogleTest(&argc, argv);
-  // Avoid receiving topics of other nodes, e.g. running on the same machine.
-  const auto domain_id = std::to_string(1 + ::getpid() % 100);
-  ::setenv("ROS_DOMAIN_ID", domain_id.c_str(), 1);
-  rclcpp::init(argc, argv);
-  const int result = RUN_ALL_TESTS();
-  rclcpp::shutdown();
-  return result;
+  return RUN_ALL_TESTS();
 }

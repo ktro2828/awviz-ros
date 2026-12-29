@@ -14,30 +14,53 @@
 
 #include "awviz_common/transformation/transformation_manager.hpp"
 
+#include <rclcpp/logging.hpp>
+
+#include <exception>
 #include <memory>
+#include <string>
 #include <utility>
 
 namespace awviz_common
 {
-TransformationManager::TransformationManager(
-  rclcpp::Node::SharedPtr node, std::shared_ptr<rerun::RecordingStream> stream)
-: node_(std::move(node)), frame_logger_(std::make_shared<FrameLogger>(std::move(stream)))
+TransformationManager::TransformationManager(std::shared_ptr<rerun::RecordingStream> stream)
+: frame_logger_(std::make_shared<FrameLogger>(std::move(stream)))
 {
-  // NOTE: The depth is large not to drop transforms while other callbacks are running.
-  tf_sub_ = node_->create_subscription<tf2_msgs::msg::TFMessage>(
-    "/tf", rclcpp::QoS(1000),
-    [this](const tf2_msgs::msg::TFMessage::ConstSharedPtr msg) { log_message(*msg, false); });
-  tf_static_sub_ = node_->create_subscription<tf2_msgs::msg::TFMessage>(
-    "/tf_static", rclcpp::QoS(100).transient_local(),
-    [this](const tf2_msgs::msg::TFMessage::ConstSharedPtr msg) { log_message(*msg, true); });
 }
 
-void TransformationManager::log_message(const tf2_msgs::msg::TFMessage & msg, bool is_static)
+bool TransformationManager::is_tf_topic(const std::string & topic)
 {
-  for (const auto & transform : msg.transforms) {
-    if (!frame_logger_->log_transform(transform, is_static)) {
+  return topic == TF_TOPIC || topic == TF_STATIC_TOPIC;
+}
+
+rclcpp::QoS TransformationManager::qos(bool is_static)
+{
+  // NOTE: The depth is large not to drop transforms while other callbacks are running.
+  return is_static ? rclcpp::QoS(100).transient_local() : rclcpp::QoS(1000);
+}
+
+void TransformationManager::handle(const rclcpp::SerializedMessage & msg, bool is_static)
+{
+  const auto logger = rclcpp::get_logger("awviz");
+
+  tf2_msgs::msg::TFMessage deserialized;
+  try {
+    serialization_.deserialize_message(&msg, &deserialized);
+  } catch (const std::exception & e) {
+    RCLCPP_ERROR_STREAM(logger, "Failed to read transforms: " << e.what());
+    return;
+  }
+
+  for (const auto & transform : deserialized.transforms) {
+    bool is_logged = false;
+    try {
+      is_logged = frame_logger_->log_transform(transform, is_static);
+    } catch (const std::exception &) {
+      // The stamp is invalid, e.g. negative.
+    }
+    if (!is_logged) {
       RCLCPP_WARN_STREAM_THROTTLE(
-        node_->get_logger(), *node_->get_clock(), 5000,
+        logger, clock_, 5000,
         "Ignored invalid transform: " << transform.header.frame_id << " -> "
                                       << transform.child_frame_id);
     }

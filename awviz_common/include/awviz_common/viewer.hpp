@@ -15,6 +15,7 @@
 #ifndef AWVIZ_COMMON__VIEWER_HPP_
 #define AWVIZ_COMMON__VIEWER_HPP_
 
+#include "awviz_common/ros_subscriber.hpp"
 #include "awviz_common/visualization_manager.hpp"
 
 #include <rclcpp/rclcpp.hpp>
@@ -48,7 +49,8 @@ public:
 private:
   rclcpp::Node::SharedPtr node_;                    //!< Shared pointer of `rclcpp::Node`.
   std::shared_ptr<rerun::RecordingStream> stream_;  //!< Shared pointer of `rerun::RecordingStream`.
-  std::unique_ptr<VisualizationManager> manager_;   //!< Unique pointer of `VisualizationManager`.
+  std::shared_ptr<VisualizationManager> manager_;   //!< Shared pointer of `VisualizationManager`.
+  std::unique_ptr<RosSubscriber> subscriber_;       //!< Unique pointer of `RosSubscriber`.
 };
 }  // namespace awviz_common
 

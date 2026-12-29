@@ -293,6 +293,8 @@ Plugins that only override `log_message()` and `qos()` without using `node_` jus
 | `start()`, `end()`, `DisplayState::kRunning`    | Removed. Move the setup to `set_property()`, and the cleanup to the destructor |
 | Direct subclass of `Display`                    | Implement `handle(serialized_message)`                                         |
 
+`/tf` and `/tf_static` are no longer passed to plugins, because they are handled by `awviz_common`.
+
 ## Migration from v0.1 to v0.2
 
 ### For Users

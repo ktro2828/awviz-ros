@@ -15,7 +15,7 @@
 #ifndef AWVIZ_COMMON__VIEWER_HPP_
 #define AWVIZ_COMMON__VIEWER_HPP_
 
-#include "awviz_common/ros_subscriber.hpp"
+#include "awviz_common/bag_reader.hpp"
 #include "awviz_common/visualization_manager.hpp"
 
 #include <rclcpp/rclcpp.hpp>
@@ -32,7 +32,7 @@ class ViewerApp
 {
 public:
   /**
-   * @brief Construct an application instance with the root ROS node.
+   * @brief Construct an application instance, and launch the Rerun viewer.
    */
   ViewerApp();
 
@@ -42,15 +42,20 @@ public:
   ~ViewerApp();
 
   /**
-   * @brief Start running application.
+   * @brief Display topics until ROS is shut down. `rclcpp::init()` must be called before this.
    */
   void run();
 
+  /**
+   * @brief Display all messages in the bag. No ROS node is created.
+   * @param reader Reader of the bag.
+   * @throw std::exception if the bag is corrupted, or the viewer is disconnected.
+   */
+  void run(BagReader & reader);
+
 private:
-  rclcpp::Node::SharedPtr node_;                    //!< Shared pointer of `rclcpp::Node`.
   std::shared_ptr<rerun::RecordingStream> stream_;  //!< Shared pointer of `rerun::RecordingStream`.
   std::shared_ptr<VisualizationManager> manager_;   //!< Shared pointer of `VisualizationManager`.
-  std::unique_ptr<RosSubscriber> subscriber_;       //!< Unique pointer of `RosSubscriber`.
 };
 }  // namespace awviz_common
 

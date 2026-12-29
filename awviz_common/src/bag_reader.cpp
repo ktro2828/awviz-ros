@@ -24,9 +24,11 @@
 
 #include <exception>
 #include <filesystem>
+#include <memory>
 #include <optional>
 #include <stdexcept>
 #include <string>
+#include <vector>
 
 namespace awviz_common
 {
@@ -68,6 +70,37 @@ std::optional<rosbag2_storage::BagMetadata> read_directory_metadata(
   }
   return std::nullopt;
 }
+
+/**
+ * @brief Check whether the file can be read without the others in the bag.
+ * @param file Path of the file.
+ * @param metadata Metadata of the file.
+ * @throw std::runtime_error if the directory needs to be specified.
+ */
+void check_file(const std::filesystem::path & file, const rosbag2_storage::BagMetadata & metadata)
+{
+  // NOTE: rosbag2 decompresses messages only if the directory is specified. The metadata in the
+  // directory is also needed, because MCAP files don't have this information in Humble.
+  const auto directory_metadata = read_directory_metadata(file);
+  if (
+    is_message_compressed(metadata) ||
+    (directory_metadata && is_message_compressed(*directory_metadata))) {
+    throw std::runtime_error("Specify the directory of the bag, because it is compressed");
+  }
+
+  // NOTE: The metadata in SQLite3 can contain the previous files, and rosbag2 fails to read them or
+  // reads the same file twice.
+  if (metadata.relative_file_paths.size() > 1) {
+    throw std::runtime_error("Specify the directory of the bag, because it is split");
+  }
+
+  if (directory_metadata && directory_metadata->relative_file_paths.size() > 1) {
+    RCLCPP_WARN_STREAM(
+      rclcpp::get_logger("awviz"),
+      file.string() << " is a part of a split bag, so that the map and static transforms can be "
+                       "missing. Specify the directory to load all files");
+  }
+}
 }  // namespace
 
 BagReader::BagReader(const std::string & path)
@@ -76,48 +109,59 @@ BagReader::BagReader(const std::string & path)
     throw std::runtime_error("No such file or directory: " + path);
   }
 
-  rosbag2_storage::StorageOptions options;
-  options.uri = path;
   const bool is_file = !std::filesystem::is_directory(path);
+  options_.uri = path;
   if (is_file) {
-    options.storage_id = storage_id(path);
+    options_.storage_id = storage_id(path);
   }
-  reader_ = rosbag2_transport::ReaderWriterFactory::make_reader(options);
-  reader_->open(options);
+  const auto reader = open();
+  topics_ = reader->get_all_topics_and_types();
 
   if (is_file) {
-    // NOTE: rosbag2 decompresses messages only if the directory is specified. The metadata in the
-    // directory is also needed, because MCAP files don't have this information in Humble.
-    const auto directory_metadata = read_directory_metadata(path);
-    if (
-      is_message_compressed(reader_->get_metadata()) ||
-      (directory_metadata && is_message_compressed(*directory_metadata))) {
-      throw std::runtime_error("Specify the directory of the bag, because it is compressed");
-    }
+    check_file(path, reader->get_metadata());
   }
+}
+
+std::unique_ptr<rosbag2_cpp::Reader> BagReader::open() const
+{
+  auto reader = rosbag2_transport::ReaderWriterFactory::make_reader(options_);
+  reader->open(options_);
+  return reader;
 }
 
 size_t BagReader::read(VisualizationManager & manager)
 {
-  rosbag2_storage::StorageFilter filter;
-  for (const auto & topic : reader_->get_all_topics_and_types()) {
+  std::vector<std::string> latched_topics;
+  std::vector<std::string> other_topics;
+  for (const auto & topic : topics_) {
     if (topic.serialization_format != SERIALIZATION_FORMAT) {
       RCLCPP_WARN_STREAM(
         rclcpp::get_logger("awviz"),
         "Ignored " << topic.name << " serialized in " << topic.serialization_format);
-    } else if (manager.add_topic(topic.name, topic.type)) {
-      filter.topics.push_back(topic.name);
+    } else if (const auto qos = manager.add_topic(topic.name, topic.type)) {
+      const bool is_latched = qos->durability() == rclcpp::DurabilityPolicy::TransientLocal;
+      (is_latched ? latched_topics : other_topics).push_back(topic.name);
     }
   }
+  return read(manager, latched_topics) + read(manager, other_topics);
+}
+
+size_t BagReader::read(
+  VisualizationManager & manager, const std::vector<std::string> & topics) const
+{
   // NOTE: All topics are read if the filter is empty.
-  if (filter.topics.empty()) {
+  if (topics.empty()) {
     return 0;
   }
-  reader_->set_filter(filter);
+
+  rosbag2_storage::StorageFilter filter;
+  filter.topics = topics;
+  const auto reader = open();
+  reader->set_filter(filter);
 
   size_t count = 0;
-  for (; reader_->has_next(); ++count) {
-    const auto msg = reader_->read_next();
+  for (; reader->has_next(); ++count) {
+    const auto msg = reader->read_next();
     manager.handle(msg->topic_name, rclcpp::SerializedMessage(*msg->serialized_data));
   }
   return count;

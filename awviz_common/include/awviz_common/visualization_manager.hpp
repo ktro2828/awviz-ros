@@ -44,6 +44,8 @@ public:
    */
   explicit VisualizationManager(const std::shared_ptr<rerun::RecordingStream> & stream);
 
+  virtual ~VisualizationManager() = default;
+
   /**
    * @brief Add a topic, and create its display.
    *
@@ -59,7 +61,7 @@ public:
    * @param topic Topic name, which has been added by `add_topic()`.
    * @param msg Serialized message.
    */
-  void handle(const std::string & topic, const rclcpp::SerializedMessage & msg);
+  virtual void handle(const std::string & topic, const rclcpp::SerializedMessage & msg);
 
 private:
   const std::shared_ptr<rerun::RecordingStream> stream_;  //!< RecordingStream shared pointer.

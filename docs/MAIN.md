@@ -82,6 +82,9 @@ awviz path/to/bag.mcap
 
 All messages are loaded into the viewer as fast as possible, and the timeline of the viewer can be used to play them. The viewer discards old data if the bag is larger than its memory limit.
 
+- Latched topics, e.g. `/tf_static` and the vector map, are loaded before the others. If the vector map changes in the bag, traffic lights are displayed with the last one.
+- If the bag is split into multiple files, specify the directory. Latched topics are usually recorded only in the first file, and some SQLite3 files can't be loaded alone.
+
 ## How Data Is Displayed
 
 | ROS                                 | Entity path in Rerun                      |

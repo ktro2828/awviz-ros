@@ -18,10 +18,13 @@
 #include "awviz_common/visualization_manager.hpp"
 
 #include <rosbag2_cpp/reader.hpp>
+#include <rosbag2_storage/storage_options.hpp>
+#include <rosbag2_storage/topic_metadata.hpp>
 
 #include <cstddef>
 #include <memory>
 #include <string>
+#include <vector>
 
 namespace awviz_common
 {
@@ -42,6 +45,9 @@ public:
   /**
    * @brief Read all messages that can be displayed as fast as possible.
    *
+   * Latched topics, e.g. `/tf_static` and the vector map, are read before the others, because other
+   * messages can't be displayed without them.
+   *
    * @param manager Manager to display messages.
    * @return Number of messages passed to the manager.
    * @throw std::exception if the bag is corrupted.
@@ -49,7 +55,19 @@ public:
   size_t read(VisualizationManager & manager);
 
 private:
-  std::unique_ptr<rosbag2_cpp::Reader> reader_;  //!< Reader of the bag.
+  /**
+   * @brief Open the bag from the beginning.
+   */
+  std::unique_ptr<rosbag2_cpp::Reader> open() const;
+
+  /**
+   * @brief Read all messages of the topics.
+   * @return Number of messages passed to the manager.
+   */
+  size_t read(VisualizationManager & manager, const std::vector<std::string> & topics) const;
+
+  rosbag2_storage::StorageOptions options_;             //!< Options to open the bag.
+  std::vector<rosbag2_storage::TopicMetadata> topics_;  //!< Topics in the bag.
 };
 }  // namespace awviz_common
 

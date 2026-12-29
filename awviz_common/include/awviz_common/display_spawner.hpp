@@ -59,8 +59,7 @@ class DisplaySpawner final : public IDisplaySpawner
 {
 public:
   DisplaySpawner(
-    rclcpp::Node::SharedPtr node, std::shared_ptr<rerun::RecordingStream> stream,
-    std::shared_ptr<FrameLogger> frame_logger);
+    std::shared_ptr<rerun::RecordingStream> stream, std::shared_ptr<FrameLogger> frame_logger);
 
   std::shared_ptr<Display> spawn(
     const std::string & topic, const std::string & topic_type) override;
@@ -69,7 +68,6 @@ public:
     const std::string & topic, const std::string & topic_type) const override;
 
 private:
-  rclcpp::Node::SharedPtr node_;
   std::shared_ptr<rerun::RecordingStream> stream_;
   std::shared_ptr<FrameLogger> frame_logger_;
   DisplayFactory factory_;

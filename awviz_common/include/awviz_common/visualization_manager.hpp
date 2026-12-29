@@ -24,6 +24,8 @@
 #include <rerun.hpp>
 
 #include <memory>
+#include <string>
+#include <vector>
 
 namespace awviz_common
 {
@@ -42,18 +44,15 @@ public:
   VisualizationManager(
     rclcpp::Node::SharedPtr node, const std::shared_ptr<rerun::RecordingStream> & stream);
 
-  /**
-   * @brief Destroy the VisualizationManager object with unsubscribing topics of displays.
-   */
-  ~VisualizationManager();
-
 private:
-  rclcpp::Node::SharedPtr node_;                              //!< Node shared pointer.
-  const std::shared_ptr<rerun::RecordingStream> stream_;      //!< RecordingStream shared pointer.
-  std::unique_ptr<TransformationManager> tf_manager_;         //!< Transformation manager.
-  std::unique_ptr<ITopicScanner> topic_scanner_;              //!< Topic discovery helper.
-  std::unique_ptr<DisplaySpawner> display_spawner_;           //!< Display creation helper.
-  DisplayRegistry display_registry_;                          //!< Registry of active displays.
+  rclcpp::Node::SharedPtr node_;                          //!< Node shared pointer.
+  const std::shared_ptr<rerun::RecordingStream> stream_;  //!< RecordingStream shared pointer.
+  std::unique_ptr<TransformationManager> tf_manager_;     //!< Transformation manager.
+  std::unique_ptr<ITopicScanner> topic_scanner_;          //!< Topic discovery helper.
+  std::unique_ptr<DisplaySpawner> display_spawner_;       //!< Display creation helper.
+  DisplayRegistry display_registry_;                      //!< Registry of active displays.
+  std::vector<rclcpp::GenericSubscription::SharedPtr>
+    subscriptions_;                                           //!< Subscriptions of displays.
   rclcpp::CallbackGroup::SharedPtr parallel_callback_group_;  //!< Parallel callback group.
   rclcpp::TimerBase::SharedPtr callback_timer_;               //!< Timer callback.
 
@@ -62,6 +61,16 @@ private:
    * @brief Parse topics and create new ROS subscriptions every time.
    */
   void create_subscriptions();
+
+  /**
+   * @brief Subscribe the topic, and pass its messages to the display.
+   * @param topic Topic name.
+   * @param topic_type ROS message type name.
+   * @param display Display of the topic.
+   */
+  void subscribe(
+    const std::string & topic, const std::string & topic_type,
+    const std::shared_ptr<Display> & display);
 };
 }  // namespace awviz_common
 #endif  // AWVIZ_COMMON__VISUALIZATION_MANAGER_HPP_

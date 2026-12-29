@@ -40,19 +40,18 @@ enum class DisplayState : uint8_t {
   kCreated = 0,
   kInitialized = 1,
   kConfigured = 2,
-  kRunning = 3,
 };
 
 /**
  * @brief Intermediate class for display items.
  *
  * Lifecycle expectations:
- * - Created: constructor runs (do not access ROS/Rerun resources here).
- * - Initialized: initialize(node, stream) is called.
- * - Configured: set_property(topic) is called.
- * - Running: start() is called and subscriptions should be active.
- * - After end(): end() is called, subscriptions should be released, and the display returns to the
- *   Configured phase (ready to be started again).
+ * - Created: constructor runs (do not access Rerun resources here).
+ * - Initialized: initialize(stream) is called.
+ * - Configured: set_property(topic) is called, and handle(msg) is called for each message.
+ *
+ * Displays don't subscribe topics by themselves, so that they don't depend on where messages come
+ * from.
  */
 class Display
 {
@@ -63,11 +62,9 @@ public:
 
   /**
    * @brief Initialize attributes.
-   * @param node ROS node instance.
    * @param stream Recording stream.
    */
-  virtual void initialize(
-    rclcpp::Node::SharedPtr node, std::shared_ptr<rerun::RecordingStream> stream) = 0;
+  virtual void initialize(std::shared_ptr<rerun::RecordingStream> stream) = 0;
 
   /**
    * @brief Set the logger of coordinate frames shared with other displays.
@@ -84,16 +81,6 @@ public:
    * @param topic Name of topic.
    */
   virtual void set_property(const std::string & topic) = 0;
-
-  /**
-   * @brief Start to display.
-   */
-  virtual void start() = 0;
-
-  /**
-   * @brief End to display
-   */
-  virtual void end() = 0;
 
   /**
    * @brief Return true if the initialization is completed.
@@ -117,14 +104,13 @@ public:
 
 protected:
   /**
-   * @brief Return the logger, which is available without the node.
+   * @brief Return the logger.
    */
   static rclcpp::Logger logger() { return rclcpp::get_logger("awviz"); }
 
   void set_state(DisplayState state) { state_ = state; }
   DisplayState state() const { return state_; }
 
-  rclcpp::Node::SharedPtr node_;                    //!< Node shared pointer.
   std::shared_ptr<rerun::RecordingStream> stream_;  //!< RecordingStream shared pointer.
   std::shared_ptr<FrameLogger> frame_logger_;       //!< Logger of coordinate frames.
   DisplayState state_{DisplayState::kCreated};      //!< Lifecycle state of the display.
@@ -147,19 +133,11 @@ public:
   }
 
   /**
-   * @brief Destruct an instance.
-   */
-  ~RosTopicDisplay() override { unsubscribe(); }
-
-  /**
-   * @brief Initialize the instance specifying the root ROS node and recording stream.
-   * @param node Root ROS node.
+   * @brief Initialize the instance specifying the recording stream.
    * @param stream Recording stream.
    */
-  void initialize(
-    rclcpp::Node::SharedPtr node, std::shared_ptr<rerun::RecordingStream> stream) override
+  void initialize(std::shared_ptr<rerun::RecordingStream> stream) override
   {
-    node_ = std::move(node);
     stream_ = std::move(stream);
     if (!frame_logger_) {
       frame_logger_ = std::make_shared<FrameLogger>(stream_);
@@ -177,32 +155,9 @@ public:
     set_state(DisplayState::kConfigured);
   }
 
-  /**
-   * @brief Start to display.
-   */
-  void start() override
-  {
-    // Only transition to running when the display is properly initialized/configured.
-    if (!is_initialized()) {
-      return;
-    }
-    subscribe();
-    set_state(DisplayState::kRunning);
-  }
-
-  /**
-   * @brief End to display.
-   */
-  void end() override
-  {
-    unsubscribe();
-    set_state(DisplayState::kConfigured);
-  }
-
   bool is_initialized() const override
   {
-    return (state() == DisplayState::kConfigured || state() == DisplayState::kRunning) &&
-           property_.is_initialized();
+    return state() == DisplayState::kConfigured && property_.is_initialized();
   }
 
   /**
@@ -211,6 +166,10 @@ public:
    */
   void handle(const rclcpp::SerializedMessage & msg) override
   {
+    if (!is_initialized()) {
+      return;
+    }
+
     // Keep the viewer running even if the message is invalid, e.g. corrupted map data.
     try {
       const auto deserialized = std::make_shared<MsgType>();
@@ -318,40 +277,13 @@ protected:
   }
 
   /**
-   * @brief Start to subscribing the specified topic.
-   * @note QoS profile can be customized by overriding `qos()`.
-   */
-  virtual void subscribe()
-  {
-    if (!is_initialized()) {
-      return;
-    }
-
-    // Keep the viewer running even if the type support of the message can't be loaded.
-    try {
-      subscription_ = node_->create_generic_subscription(
-        property_.topic(), property_.type(), qos(),
-        [this](const std::shared_ptr<const rclcpp::SerializedMessage> msg) { handle(*msg); });
-    } catch (const std::exception & e) {
-      RCLCPP_ERROR_STREAM(
-        logger(), "Failed to subscribe " << property_.topic() << ": " << e.what());
-    }
-  };
-
-  /**
-   * @brief End to subscribing the topic.
-   */
-  virtual void unsubscribe() { subscription_.reset(); }
-
-  /**
-   * @brief Log subscribed ROS message to recording stream.
+   * @brief Log the ROS message to recording stream.
    * @param msg Constant shared pointer of ROS message.
    */
   virtual void log_message(typename MsgType::ConstSharedPtr msg) = 0;
 
 protected:
-  rclcpp::GenericSubscription::SharedPtr subscription_;  //!< Subscription of the topic.
-  RosTopicProperty property_;                            //!< Topic property.
+  RosTopicProperty property_;  //!< Topic property.
 
 private:
   rclcpp::Serialization<MsgType> serialization_;  //!< Deserializer of messages.

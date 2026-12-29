@@ -79,9 +79,11 @@ if(BUILD_TESTING)
   # NOTE: Plugins are found in the install space of these packages. Specify them explicitly, because
   # they can be missing in the environment running tests.
   get_filename_component(awviz_common_prefix "${awviz_common_DIR}/../../.." ABSOLUTE)
-  ament_auto_add_gtest(test_plugin_description test/test_plugin_description.cpp
-    APPEND_ENV "AMENT_PREFIX_PATH=${awviz_common_prefix}:${CMAKE_INSTALL_PREFIX}")
-  target_link_libraries(test_plugin_description ${PROJECT_NAME})
+  foreach(test_name test_plugin_description test_visualization_manager)
+    ament_auto_add_gtest(${test_name} test/${test_name}.cpp
+      APPEND_ENV "AMENT_PREFIX_PATH=${awviz_common_prefix}:${CMAKE_INSTALL_PREFIX}")
+    target_link_libraries(${test_name} ${PROJECT_NAME})
+  endforeach()
 endif()
 
 ament_auto_package()

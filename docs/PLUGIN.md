@@ -1,22 +1,21 @@
 # Plugin Support & Development
 
-Display plugins are responsible for subscribing to ROS messages and logging them in the recording stream.
+Display plugins are responsible for logging ROS messages in the recording stream. `awviz` subscribes the topics and passes the messages to them.
 
 ## Display Lifecycle (Plugin Developers)
 
 A display instance follows a simple lifecycle. Implementations should assume the following order:
 
-1. **Created**: Constructor runs. Do not access ROS or Rerun resources here.
-2. **Initialized**: `initialize(node, stream)` is called. You may store the node/stream.
-3. **Configured**: `set_property(topic)` is called. The topic name is ready.
-4. **Running**: `start()` is called. Subscriptions should be created here.
-5. **Stopped (back to Configured)**: `end()` is called. Subscriptions should be released, but the display remains configured and may be started again.
+1. **Created**: Constructor runs. Do not access Rerun resources here.
+2. **Initialized**: `initialize(stream)` is called. You may store the stream.
+3. **Configured**: `set_property(topic)` is called. The topic name is ready, and `handle(msg)` is called with each serialized message.
 
 ### Key Rules
 
-- `start()` is only called after `initialize()` and `set_property()` have completed.
-- `log_message()` is invoked only while running.
-- `end()` should be safe to call even if no subscription exists.
+- `handle()` is only called after `initialize()` and `set_property()` have completed.
+- `RosTopicDisplay` deserializes the message in `handle()`, and passes it to `log_message()`.
+- Exceptions thrown by `log_message()` are reported as errors, and the display continues to receive messages.
+- Displays don't have the ROS node. Use `logger()` to output logs.
 
 ### Recommended Pattern
 
@@ -279,6 +278,20 @@ ament_export_targets(${PROJECT_NAME}Export)
 
 ament_auto_package()
 ```
+
+## Migration from v0.3 to v0.4
+
+Displays no longer have the ROS node, so that they don't depend on where messages come from.
+Plugins that only override `log_message()` and `qos()` without using `node_` just need to be rebuilt. Update the others as below:
+
+| v0.3                                            | v0.4                                                                           |
+| :---------------------------------------------- | :----------------------------------------------------------------------------- |
+| `initialize(node, stream)`                      | `initialize(stream)`                                                           |
+| `node_->get_logger()`                           | `logger()`                                                                     |
+| Other uses of `node_`, e.g. parameters          | Removed without replacement                                                    |
+| `subscribe()`, `unsubscribe()`, `subscription_` | Removed. `awviz` subscribes the topic                                          |
+| `start()`, `end()`, `DisplayState::kRunning`    | Removed. Move the setup to `set_property()`, and the cleanup to the destructor |
+| Direct subclass of `Display`                    | Implement `handle(serialized_message)`                                         |
 
 ## Migration from v0.1 to v0.2
 

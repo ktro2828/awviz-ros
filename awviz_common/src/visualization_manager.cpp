@@ -15,6 +15,9 @@
 #include "awviz_common/visualization_manager.hpp"
 
 #include <chrono>
+#include <exception>
+#include <memory>
+#include <string>
 #include <utility>
 
 namespace awviz_common
@@ -25,18 +28,13 @@ VisualizationManager::VisualizationManager(
   stream_(std::move(stream)),
   tf_manager_(std::make_unique<TransformationManager>(node_, stream_)),
   topic_scanner_(std::make_unique<TopicScanner>(node_)),
-  display_spawner_(std::make_unique<DisplaySpawner>(node_, stream_, tf_manager_->frame_logger()))
+  display_spawner_(std::make_unique<DisplaySpawner>(stream_, tf_manager_->frame_logger()))
 {
   using std::chrono_literals::operator""ms;
   stream_->log_static("/", rerun::ViewCoordinates::RIGHT_HAND_Z_UP);
   parallel_callback_group_ = node_->create_callback_group(rclcpp::CallbackGroupType::Reentrant);
   callback_timer_ = rclcpp::create_timer(
     node_, node_->get_clock(), 100ms, [&]() { create_subscriptions(); }, parallel_callback_group_);
-}
-
-VisualizationManager::~VisualizationManager()
-{
-  display_registry_.clear();
 }
 
 void VisualizationManager::create_subscriptions()
@@ -55,7 +53,26 @@ void VisualizationManager::create_subscriptions()
     const auto & topic_type = topic_types.front();
     auto display = display_spawner_->spawn(topic_name, topic_type);
 
+    if (display) {
+      subscribe(topic_name, topic_type, display);
+    }
     display_registry_.set(topic_name, std::move(display));
+  }
+}
+
+void VisualizationManager::subscribe(
+  const std::string & topic, const std::string & topic_type,
+  const std::shared_ptr<Display> & display)
+{
+  // Keep the viewer running even if the type support of the message can't be loaded.
+  try {
+    subscriptions_.push_back(node_->create_generic_subscription(
+      topic, topic_type, display->qos(),
+      [display](const std::shared_ptr<const rclcpp::SerializedMessage> msg) {
+        display->handle(*msg);
+      }));
+  } catch (const std::exception & e) {
+    RCLCPP_ERROR_STREAM(node_->get_logger(), "Failed to subscribe " << topic << ": " << e.what());
   }
 }
 

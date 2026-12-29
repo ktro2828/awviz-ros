@@ -18,10 +18,8 @@
 
 #include <gtest/gtest.h>
 
-#include <chrono>
 #include <memory>
 #include <stdexcept>
-#include <string>
 
 namespace
 {
@@ -49,46 +47,12 @@ protected:
 /**
  * Test suite for `RosTopicDisplay` class.
  *
- * This test case includes checking that messages are still received after an invalid message.
- */
-TEST(RosTopicDisplayTest, KeepsRunningAfterException)
-{
-  auto node = std::make_shared<rclcpp::Node>("test_display");
-  auto stream = std::make_shared<rerun::RecordingStream>("test_display");
-
-  ThrowingDisplay display;
-  display.initialize(node, stream);
-  display.set_property("~/log");
-  display.start();
-
-  auto publisher = node->create_publisher<rcl_interfaces::msg::Log>("~/log", 10);
-
-  const auto publish_until = [&](const std::string & text, const int & count) {
-    rcl_interfaces::msg::Log msg;
-    msg.msg = text;
-    const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(10);
-    while (count == 0 && std::chrono::steady_clock::now() < deadline) {
-      publisher->publish(msg);
-      rclcpp::spin_some(node);
-      rclcpp::sleep_for(std::chrono::milliseconds(10));
-    }
-  };
-
-  EXPECT_NO_THROW(publish_until("", display.num_received));
-  EXPECT_GT(display.num_received, 0);
-  EXPECT_EQ(display.num_logged, 0);
-
-  EXPECT_NO_THROW(publish_until("valid", display.num_logged));
-  EXPECT_GT(display.num_logged, 0);
-}
-
-/**
- * This test case includes checking that serialized messages are displayed without any node.
+ * This test case includes checking that messages are still displayed after an invalid message.
  */
 TEST(RosTopicDisplayTest, HandlesSerializedMessage)
 {
   ThrowingDisplay display;
-  display.initialize(nullptr, std::make_shared<rerun::RecordingStream>("test_display"));
+  display.initialize(std::make_shared<rerun::RecordingStream>("test_display"));
   display.set_property("/log");
 
   const rclcpp::Serialization<rcl_interfaces::msg::Log> serialization;
@@ -105,6 +69,12 @@ TEST(RosTopicDisplayTest, HandlesSerializedMessage)
   EXPECT_NO_THROW(display.handle(serialized));
   EXPECT_EQ(display.num_logged, 1);
 
+  // Messages are ignored until the topic is specified.
+  ThrowingDisplay unconfigured;
+  unconfigured.initialize(std::make_shared<rerun::RecordingStream>("test_display"));
+  EXPECT_NO_THROW(unconfigured.handle(serialized));
+  EXPECT_EQ(unconfigured.num_received, 0);
+
   // Truncated data can't be deserialized.
   serialized.get_rcl_serialized_message().buffer_length = 6;
   EXPECT_NO_THROW(display.handle(serialized));
@@ -114,8 +84,5 @@ TEST(RosTopicDisplayTest, HandlesSerializedMessage)
 int main(int argc, char ** argv)
 {
   testing::InitGoogleTest(&argc, argv);
-  rclcpp::init(argc, argv);
-  const int result = RUN_ALL_TESTS();
-  rclcpp::shutdown();
-  return result;
+  return RUN_ALL_TESTS();
 }

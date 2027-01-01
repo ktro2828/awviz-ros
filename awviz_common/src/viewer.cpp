@@ -19,7 +19,8 @@ namespace awviz_common
 ViewerApp::ViewerApp()
 : node_(std::make_shared<rclcpp::Node>("awviz")),
   stream_(std::make_shared<rerun::RecordingStream>("awviz")),
-  manager_(std::make_unique<VisualizationManager>(node_, stream_))
+  manager_(std::make_shared<VisualizationManager>(stream_)),
+  subscriber_(std::make_unique<RosSubscriber>(node_, manager_))
 {
   stream_->spawn().exit_on_failure();
 }

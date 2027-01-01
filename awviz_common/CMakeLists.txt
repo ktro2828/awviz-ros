@@ -78,6 +78,7 @@ install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Config.cmake
 if(BUILD_TESTING)
   set(test_files
       test/transformation/test_frame_logger.cpp
+      test/transformation/test_transformation_manager.cpp
       test/test_display.cpp
       test/test_property.cpp)
   foreach(test_file IN LISTS test_files)

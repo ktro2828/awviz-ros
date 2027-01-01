@@ -14,66 +14,42 @@
 
 #include "awviz_common/visualization_manager.hpp"
 
-#include <chrono>
-#include <exception>
 #include <memory>
+#include <optional>
 #include <string>
-#include <utility>
 
 namespace awviz_common
 {
-VisualizationManager::VisualizationManager(
-  rclcpp::Node::SharedPtr node, const std::shared_ptr<rerun::RecordingStream> & stream)
-: node_(std::move(node)),
-  stream_(std::move(stream)),
-  tf_manager_(std::make_unique<TransformationManager>(node_, stream_)),
-  topic_scanner_(std::make_unique<TopicScanner>(node_)),
+VisualizationManager::VisualizationManager(const std::shared_ptr<rerun::RecordingStream> & stream)
+: stream_(stream),
+  tf_manager_(std::make_unique<TransformationManager>(stream_)),
   display_spawner_(std::make_unique<DisplaySpawner>(stream_, tf_manager_->frame_logger()))
 {
-  using std::chrono_literals::operator""ms;
   stream_->log_static("/", rerun::ViewCoordinates::RIGHT_HAND_Z_UP);
-  parallel_callback_group_ = node_->create_callback_group(rclcpp::CallbackGroupType::Reentrant);
-  callback_timer_ = rclcpp::create_timer(
-    node_, node_->get_clock(), 100ms, [&]() { create_subscriptions(); }, parallel_callback_group_);
 }
 
-void VisualizationManager::create_subscriptions()
+std::optional<rclcpp::QoS> VisualizationManager::add_topic(
+  const std::string & topic, const std::string & topic_type)
 {
-  const auto topics = topic_scanner_->scan();
-  for (const auto & [topic_name, topic_types] : topics) {
-    if (display_registry_.contains(topic_name)) {
-      continue;
-    }
+  if (TransformationManager::is_tf_topic(topic)) {
+    return topic_type == TF_MESSAGE_TYPE
+             ? std::make_optional(TransformationManager::qos(topic == TF_STATIC_TOPIC))
+             : std::nullopt;
+  }
 
-    if (topic_types.empty()) {
-      display_registry_.set(topic_name, nullptr);
-      continue;
-    }
+  if (!display_registry_.contains(topic)) {
+    display_registry_.set(topic, display_spawner_->spawn(topic, topic_type));
+  }
+  const auto display = display_registry_.get(topic);
+  return display ? std::make_optional(display->qos()) : std::nullopt;
+}
 
-    const auto & topic_type = topic_types.front();
-    auto display = display_spawner_->spawn(topic_name, topic_type);
-
-    if (display) {
-      subscribe(topic_name, topic_type, display);
-    }
-    display_registry_.set(topic_name, std::move(display));
+void VisualizationManager::handle(const std::string & topic, const rclcpp::SerializedMessage & msg)
+{
+  if (TransformationManager::is_tf_topic(topic)) {
+    tf_manager_->handle(msg, topic == TF_STATIC_TOPIC);
+  } else if (const auto display = display_registry_.get(topic)) {
+    display->handle(msg);
   }
 }
-
-void VisualizationManager::subscribe(
-  const std::string & topic, const std::string & topic_type,
-  const std::shared_ptr<Display> & display)
-{
-  // Keep the viewer running even if the type support of the message can't be loaded.
-  try {
-    subscriptions_.push_back(node_->create_generic_subscription(
-      topic, topic_type, display->qos(),
-      [display](const std::shared_ptr<const rclcpp::SerializedMessage> msg) {
-        display->handle(*msg);
-      }));
-  } catch (const std::exception & e) {
-    RCLCPP_ERROR_STREAM(node_->get_logger(), "Failed to subscribe " << topic << ": " << e.what());
-  }
-}
-
 }  // namespace awviz_common

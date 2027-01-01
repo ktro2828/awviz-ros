@@ -136,7 +136,7 @@ void RobotDescriptionDisplay::log_message(std_msgs::msg::String::ConstSharedPtr 
     for (const auto & file : failed_files) {
       message += "\n- " + file;
     }
-    RCLCPP_WARN_STREAM(node_->get_logger(), message);
+    RCLCPP_WARN_STREAM(logger(), message);
     log_warning_text(message);
   }
 }

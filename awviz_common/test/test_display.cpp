@@ -82,6 +82,35 @@ TEST(RosTopicDisplayTest, KeepsRunningAfterException)
   EXPECT_GT(display.num_logged, 0);
 }
 
+/**
+ * This test case includes checking that serialized messages are displayed without any node.
+ */
+TEST(RosTopicDisplayTest, HandlesSerializedMessage)
+{
+  ThrowingDisplay display;
+  display.initialize(nullptr, std::make_shared<rerun::RecordingStream>("test_display"));
+  display.set_property("/log");
+
+  const rclcpp::Serialization<rcl_interfaces::msg::Log> serialization;
+  rcl_interfaces::msg::Log msg;
+  rclcpp::SerializedMessage serialized;
+
+  serialization.serialize_message(&msg, &serialized);
+  EXPECT_NO_THROW(display.handle(serialized));
+  EXPECT_EQ(display.num_received, 1);
+  EXPECT_EQ(display.num_logged, 0);
+
+  msg.msg = "valid";
+  serialization.serialize_message(&msg, &serialized);
+  EXPECT_NO_THROW(display.handle(serialized));
+  EXPECT_EQ(display.num_logged, 1);
+
+  // Truncated data can't be deserialized.
+  serialized.get_rcl_serialized_message().buffer_length = 6;
+  EXPECT_NO_THROW(display.handle(serialized));
+  EXPECT_EQ(display.num_received, 2);
+}
+
 int main(int argc, char ** argv)
 {
   testing::InitGoogleTest(&argc, argv);

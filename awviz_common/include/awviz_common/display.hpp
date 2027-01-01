@@ -20,6 +20,8 @@
 
 #include <rclcpp/qos.hpp>
 #include <rclcpp/rclcpp.hpp>
+#include <rclcpp/serialization.hpp>
+#include <rclcpp/serialized_message.hpp>
 #include <rerun.hpp>
 #include <rosidl_runtime_cpp/traits.hpp>
 
@@ -100,7 +102,25 @@ public:
    */
   virtual bool is_initialized() const { return state_ != DisplayState::kCreated; }
 
+  /**
+   * @brief Display a serialized message.
+   * @note This doesn't throw exceptions caused by the message, e.g. corrupted data.
+   * @param msg Serialized message of the topic.
+   */
+  virtual void handle(const rclcpp::SerializedMessage & msg) = 0;
+
+  /**
+   * @brief Return the QoS profile used to subscribe the topic.
+   * @return `rclcpp::SensorDataQoS` by default.
+   */
+  virtual rclcpp::QoS qos() const { return rclcpp::SensorDataQoS{}; }
+
 protected:
+  /**
+   * @brief Return the logger, which is available without the node.
+   */
+  static rclcpp::Logger logger() { return rclcpp::get_logger("awviz"); }
+
   void set_state(DisplayState state) { state_ = state; }
   DisplayState state() const { return state_; }
 
@@ -183,6 +203,24 @@ public:
   {
     return (state() == DisplayState::kConfigured || state() == DisplayState::kRunning) &&
            property_.is_initialized();
+  }
+
+  /**
+   * @brief Deserialize the message, and log it to the recording stream.
+   * @param msg Serialized message of the topic.
+   */
+  void handle(const rclcpp::SerializedMessage & msg) override
+  {
+    // Keep the viewer running even if the message is invalid, e.g. corrupted map data.
+    try {
+      const auto deserialized = std::make_shared<MsgType>();
+      serialization_.deserialize_message(&msg, deserialized.get());
+      log_message(deserialized);
+    } catch (const std::exception & e) {
+      const auto message = "Failed to display " + property_.topic() + ": " + e.what();
+      RCLCPP_ERROR_STREAM(logger(), message);
+      log_warning_text(message);
+    }
   }
 
 protected:
@@ -280,12 +318,6 @@ protected:
   }
 
   /**
-   * @brief Return the QoS profile used to subscribe the topic.
-   * @return `rclcpp::SensorDataQoS` by default.
-   */
-  virtual rclcpp::QoS qos() const { return rclcpp::SensorDataQoS{}; }
-
-  /**
    * @brief Start to subscribing the specified topic.
    * @note QoS profile can be customized by overriding `qos()`.
    */
@@ -295,17 +327,15 @@ protected:
       return;
     }
 
-    subscription_ = node_->create_subscription<MsgType>(
-      property_.topic(), qos(), [this](const typename MsgType::ConstSharedPtr msg) {
-        // Keep the viewer running even if the message is invalid, e.g. corrupted map data.
-        try {
-          log_message(msg);
-        } catch (const std::exception & e) {
-          const auto message = "Failed to display " + property_.topic() + ": " + e.what();
-          RCLCPP_ERROR_STREAM(node_->get_logger(), message);
-          log_warning_text(message);
-        }
-      });
+    // Keep the viewer running even if the type support of the message can't be loaded.
+    try {
+      subscription_ = node_->create_generic_subscription(
+        property_.topic(), property_.type(), qos(),
+        [this](const std::shared_ptr<const rclcpp::SerializedMessage> msg) { handle(*msg); });
+    } catch (const std::exception & e) {
+      RCLCPP_ERROR_STREAM(
+        logger(), "Failed to subscribe " << property_.topic() << ": " << e.what());
+    }
   };
 
   /**
@@ -320,8 +350,11 @@ protected:
   virtual void log_message(typename MsgType::ConstSharedPtr msg) = 0;
 
 protected:
-  typename rclcpp::Subscription<MsgType>::SharedPtr subscription_;  //!< Subscription of the topic.
-  RosTopicProperty property_;                                       //!< Topic property.
+  rclcpp::GenericSubscription::SharedPtr subscription_;  //!< Subscription of the topic.
+  RosTopicProperty property_;                            //!< Topic property.
+
+private:
+  rclcpp::Serialization<MsgType> serialization_;  //!< Deserializer of messages.
 };
 }  // namespace awviz_common
 #endif  // AWVIZ_COMMON__DISPLAY_HPP_

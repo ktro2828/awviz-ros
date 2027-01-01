@@ -64,11 +64,6 @@ public:
    */
   const DisplayMap & all() const;
 
-  /**
-   * @brief Stop all displays and clear the registry.
-   */
-  void clear();
-
 private:
   DisplayMap displays_;
 };

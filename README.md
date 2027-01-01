@@ -84,7 +84,7 @@ awviz
 - The robot in `robot_description` is displayed with the poses received from `robot_state_publisher`.
 
 For the detail, please refer to [Entity Paths and Coordinate Frames](./docs/PLUGIN.md#entity-paths-and-coordinate-frames).
-If you are upgrading from v0.1, please refer to [Migration from v0.1 to v0.2](./docs/PLUGIN.md#migration-from-v01-to-v02).
+If you are upgrading from an older version, please refer to [Migration from v0.3 to v0.4](./docs/PLUGIN.md#migration-from-v03-to-v04) and [Migration from v0.1 to v0.2](./docs/PLUGIN.md#migration-from-v01-to-v02).
 
 ## Plugin Customization
 

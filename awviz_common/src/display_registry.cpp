@@ -38,14 +38,4 @@ const DisplayRegistry::DisplayMap & DisplayRegistry::all() const
 {
   return displays_;
 }
-
-void DisplayRegistry::clear()
-{
-  for (auto & [_, display] : displays_) {
-    if (display) {
-      display->end();
-    }
-  }
-  displays_.clear();
-}
 }  // namespace awviz_common

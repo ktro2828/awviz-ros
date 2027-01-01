@@ -41,7 +41,8 @@ target_include_directories(
 target_link_libraries(${PROJECT_NAME} rerun_sdk)
 # NOTE: ament_target_dependencies ensures that all dependency include
 # directories are ordered correctly when using an overlay workspace
-ament_target_dependencies(${PROJECT_NAME} rclcpp pluginlib geometry_msgs tf2_msgs)
+ament_target_dependencies(${PROJECT_NAME} rclcpp pluginlib geometry_msgs tf2_msgs rosbag2_cpp
+                          rosbag2_storage rosbag2_transport)
 
 # -------- install targets --------
 install(
@@ -79,6 +80,7 @@ if(BUILD_TESTING)
   set(test_files
       test/transformation/test_frame_logger.cpp
       test/transformation/test_transformation_manager.cpp
+      test/test_bag_reader.cpp
       test/test_display.cpp
       test/test_property.cpp)
   foreach(test_file IN LISTS test_files)

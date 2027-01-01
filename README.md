@@ -71,6 +71,16 @@ awviz
 
 `awviz` finds topics of the supported message types and displays them automatically, including topics that are published later.
 
+### Display Bags
+
+`awviz` can also display a bag without playing it by `ros2 bag play`. Specify its directory or file, and MCAP and SQLite3 are supported. Compressed bags must be specified by the directory.
+
+```shell
+awviz path/to/bag.mcap
+```
+
+All messages are loaded into the viewer as fast as possible, and the timeline of the viewer can be used to play them. The viewer discards old data if the bag is larger than its memory limit.
+
 ## How Data Is Displayed
 
 | ROS                                 | Entity path in Rerun                      |

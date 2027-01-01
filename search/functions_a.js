@@ -1,6 +1,8 @@
 var searchData=
 [
-  ['navsatfixdisplay_0',['NavSatFixDisplay',['../classawviz__plugin_1_1NavSatFixDisplay.html#ac0577c47f49a13ac71472f41fa01fc8a',1,'awviz_plugin::NavSatFixDisplay']]],
-  ['no_5fshading_1',['NO_SHADING',['../namespaceawviz__plugin_1_1anonymous__namespace_02traffic__light__mesh_8cpp_03.html#a476a465e84f918237ff6c7fdc78665d0',1,'awviz_plugin::anonymous_namespace{traffic_light_mesh.cpp}']]],
-  ['normalize_2',['normalize',['../classawviz__common_1_1FrameLogger.html#a3ab6bea77324bc6099f0a8164df5d63e',1,'awviz_common::FrameLogger']]]
+  ['main_0',['main',['../main_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627',1,'main(int argc, char **argv):&#160;main.cpp'],['../test__display_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627',1,'main(int argc, char **argv):&#160;test_display.cpp'],['../test__frame__logger_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627',1,'main(int argc, char **argv):&#160;test_frame_logger.cpp'],['../test__plugin__description_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627',1,'main(int argc, char **argv):&#160;test_plugin_description.cpp'],['../test__ros__subscriber_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627',1,'main(int argc, char **argv):&#160;test_ros_subscriber.cpp'],['../test__traffic__lights_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627',1,'main(int argc, char **argv):&#160;test_traffic_lights.cpp'],['../test__visualization__manager_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627',1,'main(int argc, char **argv):&#160;test_visualization_manager.cpp']]],
+  ['make_5felement_1',['make_element',['../namespaceanonymous__namespace_02test__traffic__lights_8cpp_03.html#a98bb4e1292a7a357d2025fdd3f75bbf8',1,'anonymous_namespace{test_traffic_lights.cpp}']]],
+  ['make_5flogger_2',['make_logger',['../namespaceanonymous__namespace_02test__frame__logger_8cpp_03.html#ae0a3bdd3028c870342f8b35308babfcf',1,'anonymous_namespace{test_frame_logger.cpp}']]],
+  ['make_5fmap_3',['make_map',['../namespaceanonymous__namespace_02test__traffic__lights_8cpp_03.html#ad3f782efb9d5772cab99a40cd144f088',1,'anonymous_namespace{test_traffic_lights.cpp}']]],
+  ['make_5ftransform_4',['make_transform',['../test__utility_8hpp.html#a20d961eafd30986495e31ce00b35597f',1,'test_utility.hpp']]]
 ];

@@ -226,14 +226,17 @@ $(document).ready(function(){initNavTree('classawviz__common_1_1ViewerApp.html',
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a9ed13cbd05f3aea40d65f9f73f8f30b1"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1ViewerApp.html#a9ed13cbd05f3aea40d65f9f73f8f30b1">ViewerApp</a> ()</td></tr>
-<tr class="memdesc:a9ed13cbd05f3aea40d65f9f73f8f30b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct an application instance with the root ROS node.  <br /></td></tr>
+<tr class="memdesc:a9ed13cbd05f3aea40d65f9f73f8f30b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct an application instance, and launch the Rerun viewer.  <br /></td></tr>
 <tr class="separator:a9ed13cbd05f3aea40d65f9f73f8f30b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab5fb7f9b26ca92008ca99d76b6a47b1b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1ViewerApp.html#ab5fb7f9b26ca92008ca99d76b6a47b1b">~ViewerApp</a> ()</td></tr>
 <tr class="memdesc:ab5fb7f9b26ca92008ca99d76b6a47b1b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destruct an application instance.  <br /></td></tr>
 <tr class="separator:ab5fb7f9b26ca92008ca99d76b6a47b1b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4f007c050da2e91a75a439f4cb05079b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1ViewerApp.html#a4f007c050da2e91a75a439f4cb05079b">run</a> ()</td></tr>
-<tr class="memdesc:a4f007c050da2e91a75a439f4cb05079b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start running application.  <br /></td></tr>
+<tr class="memdesc:a4f007c050da2e91a75a439f4cb05079b"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classawviz__common_1_1Display.html" title="Intermediate class for display items.">Display</a> topics until ROS is shut down. <code>rclcpp::init()</code> must be called before this.  <br /></td></tr>
 <tr class="separator:a4f007c050da2e91a75a439f4cb05079b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4f1127a2df9179e61c295d196a0aa22d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1ViewerApp.html#a4f1127a2df9179e61c295d196a0aa22d">run</a> (<a class="el" href="classawviz__common_1_1BagReader.html">BagReader</a> &amp;reader)</td></tr>
+<tr class="memdesc:a4f1127a2df9179e61c295d196a0aa22d"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classawviz__common_1_1Display.html" title="Intermediate class for display items.">Display</a> all messages in the bag. No ROS node is created.  <br /></td></tr>
+<tr class="separator:a4f1127a2df9179e61c295d196a0aa22d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Application class used in a client code. </p>
@@ -253,7 +256,7 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Construct an application instance with the root ROS node. </p>
+<p>Construct an application instance, and launch the Rerun viewer. </p>
 
 </div>
 </div>
@@ -278,7 +281,7 @@ Public Member Functions</h2></td></tr>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
 <a id="a4f007c050da2e91a75a439f4cb05079b" name="a4f007c050da2e91a75a439f4cb05079b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4f007c050da2e91a75a439f4cb05079b">&#9670;&#160;</a></span>run()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f007c050da2e91a75a439f4cb05079b">&#9670;&#160;</a></span>run() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -292,7 +295,39 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Start running application. </p>
+<p><a class="el" href="classawviz__common_1_1Display.html" title="Intermediate class for display items.">Display</a> topics until ROS is shut down. <code>rclcpp::init()</code> must be called before this. </p>
+
+</div>
+</div>
+<a id="a4f1127a2df9179e61c295d196a0aa22d" name="a4f1127a2df9179e61c295d196a0aa22d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f1127a2df9179e61c295d196a0aa22d">&#9670;&#160;</a></span>run() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void awviz_common::ViewerApp::run </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classawviz__common_1_1BagReader.html">BagReader</a> &amp;&#160;</td>
+          <td class="paramname"><em>reader</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><a class="el" href="classawviz__common_1_1Display.html" title="Intermediate class for display items.">Display</a> all messages in the bag. No ROS node is created. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">reader</td><td>Reader of the bag. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::exception</td><td>if the bag is corrupted, or the viewer is disconnected. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

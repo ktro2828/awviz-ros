@@ -39,32 +39,33 @@ var NAVTREE =
       [ "Get in Touch", "md_docs_CONTRIBUTING.html#autotoc_md10", null ]
     ] ],
     [ "Plugin Support & Development", "md_docs_PLUGIN.html", [
-      [ "Display Lifecycle (Plugin Developers)", "md_docs_PLUGIN.html#autotoc_md18", [
-        [ "Key Rules", "md_docs_PLUGIN.html#autotoc_md19", null ],
-        [ "Recommended Pattern", "md_docs_PLUGIN.html#autotoc_md20", null ]
+      [ "Display Lifecycle (Plugin Developers)", "md_docs_PLUGIN.html#autotoc_md19", [
+        [ "Key Rules", "md_docs_PLUGIN.html#autotoc_md20", null ],
+        [ "Recommended Pattern", "md_docs_PLUGIN.html#autotoc_md21", null ]
       ] ],
-      [ "Entity Paths and Coordinate Frames", "md_docs_PLUGIN.html#autotoc_md21", [
-        [ "Entity Paths", "md_docs_PLUGIN.html#autotoc_md22", null ],
-        [ "Fixed Frame", "md_docs_PLUGIN.html#autotoc_md23", null ],
-        [ "Images", "md_docs_PLUGIN.html#autotoc_md24", null ],
-        [ "Robot Description", "md_docs_PLUGIN.html#autotoc_md25", null ],
-        [ "Traffic Lights", "md_docs_PLUGIN.html#autotoc_md26", null ]
+      [ "Entity Paths and Coordinate Frames", "md_docs_PLUGIN.html#autotoc_md22", [
+        [ "Entity Paths", "md_docs_PLUGIN.html#autotoc_md23", null ],
+        [ "Fixed Frame", "md_docs_PLUGIN.html#autotoc_md24", null ],
+        [ "Images", "md_docs_PLUGIN.html#autotoc_md25", null ],
+        [ "Robot Description", "md_docs_PLUGIN.html#autotoc_md26", null ],
+        [ "Traffic Lights", "md_docs_PLUGIN.html#autotoc_md27", null ]
       ] ],
-      [ "ROS Message Support", "md_docs_PLUGIN.html#autotoc_md27", [
-        [ "ROS Built-in Messages", "md_docs_PLUGIN.html#autotoc_md28", null ],
-        [ "Autoware Messages", "md_docs_PLUGIN.html#autotoc_md29", null ]
+      [ "ROS Message Support", "md_docs_PLUGIN.html#autotoc_md28", [
+        [ "ROS Built-in Messages", "md_docs_PLUGIN.html#autotoc_md29", null ],
+        [ "Autoware Messages", "md_docs_PLUGIN.html#autotoc_md30", null ]
       ] ],
-      [ "Custom Plugin Definition", "md_docs_PLUGIN.html#autotoc_md30", [
-        [ "Example", "md_docs_PLUGIN.html#autotoc_md31", [
-          [ "1. Package Configuration", "md_docs_PLUGIN.html#autotoc_md32", null ],
-          [ "2. Plugin Implementation", "md_docs_PLUGIN.html#autotoc_md33", null ],
-          [ "3. Plugin Declaration XML", "md_docs_PLUGIN.html#autotoc_md34", null ],
-          [ "4. CMake Plugin Declaration", "md_docs_PLUGIN.html#autotoc_md35", null ]
+      [ "Custom Plugin Definition", "md_docs_PLUGIN.html#autotoc_md31", [
+        [ "Example", "md_docs_PLUGIN.html#autotoc_md32", [
+          [ "1. Package Configuration", "md_docs_PLUGIN.html#autotoc_md33", null ],
+          [ "2. Plugin Implementation", "md_docs_PLUGIN.html#autotoc_md34", null ],
+          [ "3. Plugin Declaration XML", "md_docs_PLUGIN.html#autotoc_md35", null ],
+          [ "4. CMake Plugin Declaration", "md_docs_PLUGIN.html#autotoc_md36", null ]
         ] ]
       ] ],
-      [ "Migration from v0.1 to v0.2", "md_docs_PLUGIN.html#autotoc_md36", [
-        [ "For Users", "md_docs_PLUGIN.html#autotoc_md37", null ],
-        [ "For Plugin Developers", "md_docs_PLUGIN.html#autotoc_md38", null ]
+      [ "Migration from v0.3 to v0.4", "md_docs_PLUGIN.html#autotoc_md37", null ],
+      [ "Migration from v0.1 to v0.2", "md_docs_PLUGIN.html#autotoc_md38", [
+        [ "For Users", "md_docs_PLUGIN.html#autotoc_md39", null ],
+        [ "For Plugin Developers", "md_docs_PLUGIN.html#autotoc_md40", null ]
       ] ]
     ] ],
     [ "Deprecated List", "deprecated.html", null ],
@@ -103,9 +104,9 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"classawviz__plugin_1_1LaneletLineStrips.html#a22cc967721cb1bbcf08e88688baced6f",
-"namespaceawviz__common.html#a1a0afbd654d117657d6e03d560aada9fae75fb02c187cb6490fda53bb08795cc0",
-"test__traffic__lights_8cpp.html#a0d9941f7f9ca9267e0baa36cab1cf7d7"
+"classawviz__plugin_1_1CameraInfoDisplay.html#aeba0766e4d8ca3a590ae4ae4a55f2510",
+"md_docs_PLUGIN.html#autotoc_md38",
+"structawviz__plugin_1_1TrafficLightSignal.html#a4b8df6564df1e9a03491eb6bbe07aa44"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

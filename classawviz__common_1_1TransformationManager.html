@@ -213,58 +213,68 @@ $(document).ready(function(){initNavTree('classawviz__common_1_1TransformationMa
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
 <a href="classawviz__common_1_1TransformationManager-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">awviz_common::TransformationManager Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>A class to subscribe transforms, and log them to the recording stream.  
+<p>A class to log transforms to the recording stream.  
  <a href="classawviz__common_1_1TransformationManager.html#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="transformation__manager_8hpp_source.html">transformation_manager.hpp</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a020014d90526532548343787a22a0e21"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1TransformationManager.html#a020014d90526532548343787a22a0e21">TransformationManager</a> (rclcpp::Node::SharedPtr node, std::shared_ptr&lt; rerun::RecordingStream &gt; stream)</td></tr>
-<tr class="memdesc:a020014d90526532548343787a22a0e21"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a new object.  <br /></td></tr>
-<tr class="separator:a020014d90526532548343787a22a0e21"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a30e7192c572e98f98aebc7cbc4479678"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1TransformationManager.html#a30e7192c572e98f98aebc7cbc4479678">TransformationManager</a> (std::shared_ptr&lt; rerun::RecordingStream &gt; stream)</td></tr>
+<tr class="memdesc:a30e7192c572e98f98aebc7cbc4479678"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a new object.  <br /></td></tr>
+<tr class="separator:a30e7192c572e98f98aebc7cbc4479678"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2e69515878d07ad6ec9787340887b48b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1TransformationManager.html#a2e69515878d07ad6ec9787340887b48b">handle</a> (const rclcpp::SerializedMessage &amp;msg, bool is_static)</td></tr>
+<tr class="memdesc:a2e69515878d07ad6ec9787340887b48b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Log all transforms in the message.  <br /></td></tr>
+<tr class="separator:a2e69515878d07ad6ec9787340887b48b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7eeab94313fee72f0579557a327d38f8"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classawviz__common_1_1FrameLogger.html">FrameLogger</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1TransformationManager.html#a7eeab94313fee72f0579557a327d38f8">frame_logger</a> () const</td></tr>
 <tr class="memdesc:a7eeab94313fee72f0579557a327d38f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the logger of coordinate frames.  <br /></td></tr>
 <tr class="separator:a7eeab94313fee72f0579557a327d38f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a9f8d1c4fb1710d67299f85c0bb9baa9b"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1TransformationManager.html#a9f8d1c4fb1710d67299f85c0bb9baa9b">is_tf_topic</a> (const std::string &amp;topic)</td></tr>
+<tr class="memdesc:a9f8d1c4fb1710d67299f85c0bb9baa9b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true if the topic is <code>/tf</code> or <code>/tf_static</code>.  <br /></td></tr>
+<tr class="separator:a9f8d1c4fb1710d67299f85c0bb9baa9b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae6d4760931af65c922cecba7a86660fa"><td class="memItemLeft" align="right" valign="top">static rclcpp::QoS&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1TransformationManager.html#ae6d4760931af65c922cecba7a86660fa">qos</a> (bool is_static)</td></tr>
+<tr class="memdesc:ae6d4760931af65c922cecba7a86660fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the QoS profile to subscribe transforms.  <br /></td></tr>
+<tr class="separator:ae6d4760931af65c922cecba7a86660fa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>A class to subscribe transforms, and log them to the recording stream. </p>
+<div class="textblock"><p>A class to log transforms to the recording stream. </p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a020014d90526532548343787a22a0e21" name="a020014d90526532548343787a22a0e21"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a020014d90526532548343787a22a0e21">&#9670;&#160;</a></span>TransformationManager()</h2>
+<a id="a30e7192c572e98f98aebc7cbc4479678" name="a30e7192c572e98f98aebc7cbc4479678"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a30e7192c572e98f98aebc7cbc4479678">&#9670;&#160;</a></span>TransformationManager()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">awviz_common::TransformationManager::TransformationManager </td>
           <td>(</td>
-          <td class="paramtype">rclcpp::Node::SharedPtr&#160;</td>
-          <td class="paramname"><em>node</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
           <td class="paramtype">std::shared_ptr&lt; rerun::RecordingStream &gt;&#160;</td>
-          <td class="paramname"><em>stream</em>&#160;</td>
-        </tr>
-        <tr>
+          <td class="paramname"><em>stream</em></td><td>)</td>
           <td></td>
-          <td>)</td>
-          <td></td><td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>Construct a new object. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">node</td><td>Node shared pointer. </td></tr>
     <tr><td class="paramname">stream</td><td>RecordingStream shared pointer. </td></tr>
   </table>
   </dd>
@@ -298,6 +308,106 @@ Public Member Functions</h2></td></tr>
 
 <p>Return the logger of coordinate frames. </p>
 <dl class="section return"><dt>Returns</dt><dd>Shared pointer of the logger. </dd></dl>
+
+</div>
+</div>
+<a id="a2e69515878d07ad6ec9787340887b48b" name="a2e69515878d07ad6ec9787340887b48b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e69515878d07ad6ec9787340887b48b">&#9670;&#160;</a></span>handle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void awviz_common::TransformationManager::handle </td>
+          <td>(</td>
+          <td class="paramtype">const rclcpp::SerializedMessage &amp;&#160;</td>
+          <td class="paramname"><em>msg</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>is_static</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Log all transforms in the message. </p>
+<dl class="section note"><dt>Note</dt><dd>This doesn't throw exceptions caused by the message, e.g. corrupted data.</dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">msg</td><td>Serialized message of <code>/tf</code> or <code>/tf_static</code>. </td></tr>
+    <tr><td class="paramname">is_static</td><td>Indicate whether the message is received from <code>/tf_static</code>. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a9f8d1c4fb1710d67299f85c0bb9baa9b" name="a9f8d1c4fb1710d67299f85c0bb9baa9b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9f8d1c4fb1710d67299f85c0bb9baa9b">&#9670;&#160;</a></span>is_tf_topic()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool awviz_common::TransformationManager::is_tf_topic </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>topic</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return true if the topic is <code>/tf</code> or <code>/tf_static</code>. </p>
+
+</div>
+</div>
+<a id="ae6d4760931af65c922cecba7a86660fa" name="ae6d4760931af65c922cecba7a86660fa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae6d4760931af65c922cecba7a86660fa">&#9670;&#160;</a></span>qos()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">rclcpp::QoS awviz_common::TransformationManager::qos </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>is_static</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the QoS profile to subscribe transforms. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">is_static</td><td>Set true for <code>/tf_static</code>. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

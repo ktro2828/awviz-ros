@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['image_5fdisplay_2ecpp_0',['image_display.cpp',['../image__display_8cpp.html',1,'']]],
-  ['image_5fdisplay_2ehpp_1',['image_display.hpp',['../image__display_8hpp.html',1,'']]]
+  ['frame_5flogger_2ecpp_0',['frame_logger.cpp',['../frame__logger_8cpp.html',1,'']]],
+  ['frame_5flogger_2ehpp_1',['frame_logger.hpp',['../frame__logger_8hpp.html',1,'']]]
 ];

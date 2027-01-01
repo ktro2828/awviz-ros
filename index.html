@@ -273,7 +273,16 @@ With rosdep</h2>
 <div class="line"># run awviz, and see `awviz -h` for the usage</div>
 <div class="line">awviz</div>
 </div><!-- fragment --><p><code>awviz</code> finds topics of the supported message types and displays them automatically, including topics that are published later.</p>
-<h1><a class="anchor" id="autotoc_md14"></a>
+<h2><a class="anchor" id="autotoc_md14"></a>
+Display Bags</h2>
+<p><code>awviz</code> can also display a bag without playing it by <code>ros2 bag play</code>. Specify its directory or file, and MCAP and SQLite3 are supported. Compressed bags must be specified by the directory.</p>
+<div class="fragment"><div class="line">awviz path/to/bag.mcap</div>
+</div><!-- fragment --><p>All messages are loaded into the viewer as fast as possible, and the timeline of the viewer can be used to play them. The viewer discards old data if the bag is larger than its memory limit.</p>
+<ul>
+<li>Latched topics, e.g. <code>/tf_static</code> and the vector map, are loaded before the others. If the vector map changes in the bag, traffic lights are displayed with the last one.</li>
+<li>If the bag is split into multiple files, specify the directory. Latched topics are usually recorded only in the first file, and some SQLite3 files can't be loaded alone.</li>
+</ul>
+<h1><a class="anchor" id="autotoc_md15"></a>
 How Data Is Displayed</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -289,11 +298,11 @@ How Data Is Displayed</h1>
 <li>Images are displayed in the 3D view only if <code>CameraInfo</code> with the same frame ID is received. The 2D view doesn't need it.</li>
 <li>The robot in <code>robot_description</code> is displayed with the poses received from <code>robot_state_publisher</code>.</li>
 </ul>
-<p>For the detail, please refer to "Entity Paths and Coordinate Frames" in <a class="el" href="md_docs_PLUGIN.html">Plugin Support &amp; Development</a>. If you are upgrading from v0.1, please refer to "Migration from v0.1 to v0.2" in the same page.</p>
-<h1><a class="anchor" id="autotoc_md15"></a>
+<p>For the detail, please refer to "Entity Paths and Coordinate Frames" in <a class="el" href="md_docs_PLUGIN.html">Plugin Support &amp; Development</a>. If you are upgrading from an older version, please refer to "Migration from v0.3 to v0.4" and "Migration from v0.1 to v0.2" in the same page.</p>
+<h1><a class="anchor" id="autotoc_md16"></a>
 Plugin Customization</h1>
 <p>Some ROS messages are already covered by built-in plugins defined in <code><a class="el" href="namespaceawviz__plugin.html">awviz_plugin</a></code>. For the detail of supported ROS messages and plugin customization, please refer to <a class="el" href="md_docs_PLUGIN.html">Plugin Support &amp; Development</a>.</p>
-<h1><a class="anchor" id="autotoc_md16"></a>
+<h1><a class="anchor" id="autotoc_md17"></a>
 Contribution</h1>
 <p>Please refer to <a class="el" href="md_docs_CONTRIBUTING.html">Contributing Guidelines</a>. </p>
 </div></div><!-- PageDoc -->

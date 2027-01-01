@@ -21,5 +21,6 @@ var searchData=
   ['log_5ftimestamp_18',['log_timestamp',['../classawviz__common_1_1RosTopicDisplay.html#acdbad3e5cf635deda8aaee4abc0a3a4b',1,'awviz_common::RosTopicDisplay']]],
   ['log_5ftransform_19',['log_transform',['../classawviz__common_1_1FrameLogger.html#a632285c55eb671c4b1606ba7620366fc',1,'awviz_common::FrameLogger']]],
   ['log_5fwarning_5ffor_5fmissing_5fentity_20',['log_warning_for_missing_entity',['../classawviz__common_1_1RosTopicDisplay.html#a4db210590bcf97a8591739420721b8ab',1,'awviz_common::RosTopicDisplay']]],
-  ['log_5fwarning_5ftext_21',['log_warning_text',['../classawviz__common_1_1RosTopicDisplay.html#a1f85d6f12b60956114154b8f889cf68b',1,'awviz_common::RosTopicDisplay']]]
+  ['log_5fwarning_5ftext_21',['log_warning_text',['../classawviz__common_1_1RosTopicDisplay.html#a1f85d6f12b60956114154b8f889cf68b',1,'awviz_common::RosTopicDisplay']]],
+  ['logger_22',['logger',['../classawviz__common_1_1Display.html#af1721d97d234af732b948adc24bb059e',1,'awviz_common::Display']]]
 ];

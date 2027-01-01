@@ -218,40 +218,115 @@ $(document).ready(function(){initNavTree('classawviz__common_1_1VisualizationMan
 </div><!--header-->
 <div class="contents">
 
-<p>Manager class to handle visualization processes.  
+<p>Manager class to pass messages to the displays of their topics.  
  <a href="classawviz__common_1_1VisualizationManager.html#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="visualization__manager_8hpp_source.html">visualization_manager.hpp</a>&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for awviz_common::VisualizationManager:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classawviz__common_1_1VisualizationManager.png" usemap="#awviz_5Fcommon::VisualizationManager_map" alt=""/>
+  <map id="awviz_5Fcommon::VisualizationManager_map" name="awviz_5Fcommon::VisualizationManager_map">
+<area href="classanonymous__namespace_02test__bag__reader_8cpp_03_1_1RecordingManager.html" title="A manager to record the order of messages." alt="anonymous_namespace{test_bag_reader.cpp}::RecordingManager" shape="rect" coords="0,56,387,80"/>
+  </map>
+</div></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:aa2d279ead31ad1e4fe143bc143a3d257"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1VisualizationManager.html#aa2d279ead31ad1e4fe143bc143a3d257">VisualizationManager</a> (rclcpp::Node::SharedPtr node, const std::shared_ptr&lt; rerun::RecordingStream &gt; &amp;stream)</td></tr>
-<tr class="memdesc:aa2d279ead31ad1e4fe143bc143a3d257"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a new Visualization Manager object.  <br /></td></tr>
-<tr class="separator:aa2d279ead31ad1e4fe143bc143a3d257"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a45b2314e77cdc07a6425491947a4e520"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1VisualizationManager.html#a45b2314e77cdc07a6425491947a4e520">~VisualizationManager</a> ()</td></tr>
-<tr class="memdesc:a45b2314e77cdc07a6425491947a4e520"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroy the <a class="el" href="classawviz__common_1_1VisualizationManager.html" title="Manager class to handle visualization processes.">VisualizationManager</a> object with unsubscribing topics of displays.  <br /></td></tr>
-<tr class="separator:a45b2314e77cdc07a6425491947a4e520"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9e3623b024ab5f63f693f2d4abe3db1d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1VisualizationManager.html#a9e3623b024ab5f63f693f2d4abe3db1d">VisualizationManager</a> (const std::shared_ptr&lt; rerun::RecordingStream &gt; &amp;stream)</td></tr>
+<tr class="memdesc:a9e3623b024ab5f63f693f2d4abe3db1d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a new Visualization Manager object.  <br /></td></tr>
+<tr class="separator:a9e3623b024ab5f63f693f2d4abe3db1d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afbe1ab58e589194462ac9da200cb2a8e"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1VisualizationManager.html#afbe1ab58e589194462ac9da200cb2a8e">~VisualizationManager</a> ()=default</td></tr>
+<tr class="separator:afbe1ab58e589194462ac9da200cb2a8e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a542d5590d94084bbccddbc5d22f886c2"><td class="memItemLeft" align="right" valign="top">std::optional&lt; rclcpp::QoS &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1VisualizationManager.html#a542d5590d94084bbccddbc5d22f886c2">add_topic</a> (const std::string &amp;topic, const std::string &amp;topic_type)</td></tr>
+<tr class="memdesc:a542d5590d94084bbccddbc5d22f886c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a topic, and create its display.  <br /></td></tr>
+<tr class="separator:a542d5590d94084bbccddbc5d22f886c2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a78b8cbb5919889b4ea333d6cc93158ed"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1VisualizationManager.html#a78b8cbb5919889b4ea333d6cc93158ed">handle</a> (const std::string &amp;topic, const rclcpp::SerializedMessage &amp;msg)</td></tr>
+<tr class="memdesc:a78b8cbb5919889b4ea333d6cc93158ed"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classawviz__common_1_1Display.html" title="Intermediate class for display items.">Display</a> a message. Messages of topics that are not displayed are ignored.  <br /></td></tr>
+<tr class="separator:a78b8cbb5919889b4ea333d6cc93158ed"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Manager class to handle visualization processes. </p>
+<div class="textblock"><p>Manager class to pass messages to the displays of their topics. </p>
+<p>This class doesn't depend on where messages come from, e.g. <code><a class="el" href="classawviz__common_1_1RosSubscriber.html" title="A class to find and subscribe topics, and pass their messages to the manager.">RosSubscriber</a></code>. </p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="aa2d279ead31ad1e4fe143bc143a3d257" name="aa2d279ead31ad1e4fe143bc143a3d257"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa2d279ead31ad1e4fe143bc143a3d257">&#9670;&#160;</a></span>VisualizationManager()</h2>
+<a id="a9e3623b024ab5f63f693f2d4abe3db1d" name="a9e3623b024ab5f63f693f2d4abe3db1d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9e3623b024ab5f63f693f2d4abe3db1d">&#9670;&#160;</a></span>VisualizationManager()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">awviz_common::VisualizationManager::VisualizationManager </td>
+          <td>(</td>
+          <td class="paramtype">const std::shared_ptr&lt; rerun::RecordingStream &gt; &amp;&#160;</td>
+          <td class="paramname"><em>stream</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Construct a new Visualization Manager object. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">stream</td><td>Shared pointer of a recording stream object. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="afbe1ab58e589194462ac9da200cb2a8e" name="afbe1ab58e589194462ac9da200cb2a8e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afbe1ab58e589194462ac9da200cb2a8e">&#9670;&#160;</a></span>~VisualizationManager()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual awviz_common::VisualizationManager::~VisualizationManager </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">virtual</span><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a542d5590d94084bbccddbc5d22f886c2" name="a542d5590d94084bbccddbc5d22f886c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a542d5590d94084bbccddbc5d22f886c2">&#9670;&#160;</a></span>add_topic()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">awviz_common::VisualizationManager::VisualizationManager </td>
+          <td class="memname">std::optional&lt; rclcpp::QoS &gt; awviz_common::VisualizationManager::add_topic </td>
           <td>(</td>
-          <td class="paramtype">rclcpp::Node::SharedPtr&#160;</td>
-          <td class="paramname"><em>node</em>, </td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>topic</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const std::shared_ptr&lt; rerun::RecordingStream &gt; &amp;&#160;</td>
-          <td class="paramname"><em>stream</em>&#160;</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>topic_type</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -261,33 +336,62 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Construct a new Visualization Manager object. </p>
+<p>Add a topic, and create its display. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">node</td><td>Shared pointer of a node object. </td></tr>
-    <tr><td class="paramname">stream</td><td>Shared pointer of a recording stream object. </td></tr>
+    <tr><td class="paramname">topic</td><td>Topic name. </td></tr>
+    <tr><td class="paramname">topic_type</td><td>ROS message type name. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>QoS profile to subscribe the topic, or std::nullopt if the topic is not displayed. </dd></dl>
+
+</div>
+</div>
+<a id="a78b8cbb5919889b4ea333d6cc93158ed" name="a78b8cbb5919889b4ea333d6cc93158ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a78b8cbb5919889b4ea333d6cc93158ed">&#9670;&#160;</a></span>handle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void awviz_common::VisualizationManager::handle </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>topic</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const rclcpp::SerializedMessage &amp;&#160;</td>
+          <td class="paramname"><em>msg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="classawviz__common_1_1Display.html" title="Intermediate class for display items.">Display</a> a message. Messages of topics that are not displayed are ignored. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">topic</td><td>Topic name, which has been added by <code><a class="el" href="classawviz__common_1_1VisualizationManager.html#a542d5590d94084bbccddbc5d22f886c2" title="Add a topic, and create its display.">add_topic()</a></code>. </td></tr>
+    <tr><td class="paramname">msg</td><td>Serialized message. </td></tr>
   </table>
   </dd>
 </dl>
 
-</div>
-</div>
-<a id="a45b2314e77cdc07a6425491947a4e520" name="a45b2314e77cdc07a6425491947a4e520"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a45b2314e77cdc07a6425491947a4e520">&#9670;&#160;</a></span>~VisualizationManager()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">awviz_common::VisualizationManager::~VisualizationManager </td>
-          <td>(</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Destroy the <a class="el" href="classawviz__common_1_1VisualizationManager.html" title="Manager class to handle visualization processes.">VisualizationManager</a> object with unsubscribing topics of displays. </p>
+<p>Reimplemented in <a class="el" href="classanonymous__namespace_02test__bag__reader_8cpp_03_1_1RecordingManager.html#ac56ddef4f7f9da015f7ff1945aa4c551">anonymous_namespace{test_bag_reader.cpp}::RecordingManager</a>.</p>
 
 </div>
 </div>

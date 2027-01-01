@@ -231,37 +231,41 @@ $(document).ready(function(){initNavTree('viewer_8hpp_source.html',''); initResi
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#ifndef AWVIZ_COMMON__VIEWER_HPP_</span></div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#define AWVIZ_COMMON__VIEWER_HPP_</span></div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &quot;<a class="code" href="visualization__manager_8hpp.html">awviz_common/visualization_manager.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#include &lt;rclcpp/rclcpp.hpp&gt;</span></div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#include &lt;rerun.hpp&gt;</span></div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#include &lt;memory&gt;</span></div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceawviz__common.html">awviz_common</a></div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>{</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="classawviz__common_1_1ViewerApp.html">   30</a></span><span class="keyword">class </span><a class="code hl_class" href="classawviz__common_1_1ViewerApp.html">ViewerApp</a></div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>{</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>  <a class="code hl_function" href="classawviz__common_1_1ViewerApp.html#a9ed13cbd05f3aea40d65f9f73f8f30b1">ViewerApp</a>();</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>  <a class="code hl_function" href="classawviz__common_1_1ViewerApp.html#ab5fb7f9b26ca92008ca99d76b6a47b1b">~ViewerApp</a>();</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classawviz__common_1_1ViewerApp.html#a4f007c050da2e91a75a439f4cb05079b">run</a>();</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>  rclcpp::Node::SharedPtr node_;                    </div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>  std::shared_ptr&lt;rerun::RecordingStream&gt; stream_;  </div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>  std::unique_ptr&lt;VisualizationManager&gt; manager_;   </div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>};</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>}  <span class="comment">// namespace awviz_common</span></div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="preprocessor">#endif  </span><span class="comment">// AWVIZ_COMMON__VIEWER_HPP_</span></div>
-<div class="ttc" id="aclassawviz__common_1_1ViewerApp_html"><div class="ttname"><a href="classawviz__common_1_1ViewerApp.html">awviz_common::ViewerApp</a></div><div class="ttdoc">Application class used in a client code.</div><div class="ttdef"><b>Definition:</b> viewer.hpp:31</div></div>
-<div class="ttc" id="aclassawviz__common_1_1ViewerApp_html_a4f007c050da2e91a75a439f4cb05079b"><div class="ttname"><a href="classawviz__common_1_1ViewerApp.html#a4f007c050da2e91a75a439f4cb05079b">awviz_common::ViewerApp::run</a></div><div class="ttdeci">void run()</div><div class="ttdoc">Start running application.</div><div class="ttdef"><b>Definition:</b> viewer.cpp:32</div></div>
-<div class="ttc" id="aclassawviz__common_1_1ViewerApp_html_a9ed13cbd05f3aea40d65f9f73f8f30b1"><div class="ttname"><a href="classawviz__common_1_1ViewerApp.html#a9ed13cbd05f3aea40d65f9f73f8f30b1">awviz_common::ViewerApp::ViewerApp</a></div><div class="ttdeci">ViewerApp()</div><div class="ttdoc">Construct an application instance with the root ROS node.</div><div class="ttdef"><b>Definition:</b> viewer.cpp:19</div></div>
-<div class="ttc" id="aclassawviz__common_1_1ViewerApp_html_ab5fb7f9b26ca92008ca99d76b6a47b1b"><div class="ttname"><a href="classawviz__common_1_1ViewerApp.html#ab5fb7f9b26ca92008ca99d76b6a47b1b">awviz_common::ViewerApp::~ViewerApp</a></div><div class="ttdeci">~ViewerApp()</div><div class="ttdoc">Destruct an application instance.</div><div class="ttdef"><b>Definition:</b> viewer.cpp:27</div></div>
-<div class="ttc" id="anamespaceawviz__common_html"><div class="ttname"><a href="namespaceawviz__common.html">awviz_common</a></div><div class="ttdef"><b>Definition:</b> display.hpp:33</div></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &quot;<a class="code" href="bag__reader_8hpp.html">awviz_common/bag_reader.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &quot;<a class="code" href="visualization__manager_8hpp.html">awviz_common/visualization_manager.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#include &lt;rclcpp/rclcpp.hpp&gt;</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="preprocessor">#include &lt;rerun.hpp&gt;</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="preprocessor">#include &lt;memory&gt;</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceawviz__common.html">awviz_common</a></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>{</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="classawviz__common_1_1ViewerApp.html">   31</a></span><span class="keyword">class </span><a class="code hl_class" href="classawviz__common_1_1ViewerApp.html">ViewerApp</a></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>{</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>  <a class="code hl_function" href="classawviz__common_1_1ViewerApp.html#a9ed13cbd05f3aea40d65f9f73f8f30b1">ViewerApp</a>();</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>  <a class="code hl_function" href="classawviz__common_1_1ViewerApp.html#ab5fb7f9b26ca92008ca99d76b6a47b1b">~ViewerApp</a>();</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classawviz__common_1_1ViewerApp.html#a4f007c050da2e91a75a439f4cb05079b">run</a>();</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classawviz__common_1_1ViewerApp.html#a4f007c050da2e91a75a439f4cb05079b">run</a>(<a class="code hl_class" href="classawviz__common_1_1BagReader.html">BagReader</a> &amp; reader);</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>  std::shared_ptr&lt;rerun::RecordingStream&gt; stream_;  </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>  std::shared_ptr&lt;VisualizationManager&gt; manager_;   </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>};</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>}  <span class="comment">// namespace awviz_common</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="preprocessor">#endif  </span><span class="comment">// AWVIZ_COMMON__VIEWER_HPP_</span></div>
+<div class="ttc" id="abag__reader_8hpp_html"><div class="ttname"><a href="bag__reader_8hpp.html">bag_reader.hpp</a></div></div>
+<div class="ttc" id="aclassawviz__common_1_1BagReader_html"><div class="ttname"><a href="classawviz__common_1_1BagReader.html">awviz_common::BagReader</a></div><div class="ttdoc">A class to read messages in a bag, and pass them to the manager without any ROS node.</div><div class="ttdef"><b>Definition:</b> bag_reader.hpp:35</div></div>
+<div class="ttc" id="aclassawviz__common_1_1ViewerApp_html"><div class="ttname"><a href="classawviz__common_1_1ViewerApp.html">awviz_common::ViewerApp</a></div><div class="ttdoc">Application class used in a client code.</div><div class="ttdef"><b>Definition:</b> viewer.hpp:32</div></div>
+<div class="ttc" id="aclassawviz__common_1_1ViewerApp_html_a4f007c050da2e91a75a439f4cb05079b"><div class="ttname"><a href="classawviz__common_1_1ViewerApp.html#a4f007c050da2e91a75a439f4cb05079b">awviz_common::ViewerApp::run</a></div><div class="ttdeci">void run()</div><div class="ttdoc">Display topics until ROS is shut down. rclcpp::init() must be called before this.</div><div class="ttdef"><b>Definition:</b> viewer.cpp:35</div></div>
+<div class="ttc" id="aclassawviz__common_1_1ViewerApp_html_a9ed13cbd05f3aea40d65f9f73f8f30b1"><div class="ttname"><a href="classawviz__common_1_1ViewerApp.html#a9ed13cbd05f3aea40d65f9f73f8f30b1">awviz_common::ViewerApp::ViewerApp</a></div><div class="ttdeci">ViewerApp()</div><div class="ttdoc">Construct an application instance, and launch the Rerun viewer.</div><div class="ttdef"><b>Definition:</b> viewer.cpp:23</div></div>
+<div class="ttc" id="aclassawviz__common_1_1ViewerApp_html_ab5fb7f9b26ca92008ca99d76b6a47b1b"><div class="ttname"><a href="classawviz__common_1_1ViewerApp.html#ab5fb7f9b26ca92008ca99d76b6a47b1b">awviz_common::ViewerApp::~ViewerApp</a></div><div class="ttdeci">~ViewerApp()</div><div class="ttdoc">Destruct an application instance.</div><div class="ttdef"><b>Definition:</b> viewer.cpp:30</div></div>
+<div class="ttc" id="anamespaceawviz__common_html"><div class="ttname"><a href="namespaceawviz__common.html">awviz_common</a></div><div class="ttdef"><b>Definition:</b> bag_reader.hpp:30</div></div>
 <div class="ttc" id="avisualization__manager_8hpp_html"><div class="ttname"><a href="visualization__manager_8hpp.html">visualization_manager.hpp</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

@@ -1,5 +1,6 @@
 var hierarchy =
 [
+    [ "awviz_common::BagReader", "classawviz__common_1_1BagReader.html", null ],
     [ "rerun::CollectionAdapter< rerun::Position3D, std::vector< Eigen::Vector3f > >", "structrerun_1_1CollectionAdapter_3_01rerun_1_1Position3D_00_01std_1_1vector_3_01Eigen_1_1Vector3f_01_4_01_4.html", null ],
     [ "rerun::CollectionAdapter< TElement, cv::Mat >", "structrerun_1_1CollectionAdapter_3_01TElement_00_01cv_1_1Mat_01_4.html", null ],
     [ "awviz_common::Display", "classawviz__common_1_1Display.html", [
@@ -73,7 +74,11 @@ var hierarchy =
       [ "awviz_common::DisplayFactory", "classawviz__common_1_1DisplayFactory.html", null ]
     ] ],
     [ "awviz_common::PluginInfo", "structawviz__common_1_1PluginInfo.html", null ],
+    [ "awviz_common::RosSubscriber", "classawviz__common_1_1RosSubscriber.html", null ],
     [ "awviz_common::RosTopicProperty", "classawviz__common_1_1RosTopicProperty.html", null ],
+    [ "testing::TestWithParam", null, [
+      [ "anonymous_namespace{test_bag_reader.cpp}::BagReaderTest", "classanonymous__namespace_02test__bag__reader_8cpp_03_1_1BagReaderTest.html", null ]
+    ] ],
     [ "awviz_plugin::Texture", "structawviz__plugin_1_1Texture.html", null ],
     [ "awviz_plugin::TrafficLight", "structawviz__plugin_1_1TrafficLight.html", null ],
     [ "awviz_plugin::TrafficLightLamp", "structawviz__plugin_1_1TrafficLightLamp.html", null ],
@@ -83,5 +88,7 @@ var hierarchy =
     [ "awviz_plugin::TrafficLightSignal", "structawviz__plugin_1_1TrafficLightSignal.html", null ],
     [ "awviz_common::TransformationManager", "classawviz__common_1_1TransformationManager.html", null ],
     [ "awviz_common::ViewerApp", "classawviz__common_1_1ViewerApp.html", null ],
-    [ "awviz_common::VisualizationManager", "classawviz__common_1_1VisualizationManager.html", null ]
+    [ "awviz_common::VisualizationManager", "classawviz__common_1_1VisualizationManager.html", [
+      [ "anonymous_namespace{test_bag_reader.cpp}::RecordingManager", "classanonymous__namespace_02test__bag__reader_8cpp_03_1_1RecordingManager.html", null ]
+    ] ]
 ];

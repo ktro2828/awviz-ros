@@ -213,28 +213,45 @@ $(document).ready(function(){initNavTree('transformation__manager_8hpp.html','')
 <div class="header">
   <div class="summary">
 <a href="#nested-classes">Classes</a> &#124;
-<a href="#namespaces">Namespaces</a>  </div>
+<a href="#namespaces">Namespaces</a> &#124;
+<a href="#var-members">Variables</a>  </div>
   <div class="headertitle"><div class="title">transformation_manager.hpp File Reference</div></div>
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><code>#include &quot;<a class="el" href="frame__logger_8hpp_source.html">awviz_common/transformation/frame_logger.hpp</a>&quot;</code><br />
-<code>#include &lt;rclcpp/rclcpp.hpp&gt;</code><br />
+<code>#include &lt;rclcpp/clock.hpp&gt;</code><br />
+<code>#include &lt;rclcpp/qos.hpp&gt;</code><br />
+<code>#include &lt;rclcpp/serialization.hpp&gt;</code><br />
+<code>#include &lt;rclcpp/serialized_message.hpp&gt;</code><br />
 <code>#include &lt;rerun.hpp&gt;</code><br />
 <code>#include &lt;tf2_msgs/msg/tf_message.hpp&gt;</code><br />
 <code>#include &lt;memory&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
 </div>
 <p><a href="transformation__manager_8hpp_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classawviz__common_1_1TransformationManager.html">awviz_common::TransformationManager</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A class to subscribe transforms, and log them to the recording stream.  <a href="classawviz__common_1_1TransformationManager.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A class to log transforms to the recording stream.  <a href="classawviz__common_1_1TransformationManager.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
 Namespaces</h2></td></tr>
 <tr class="memitem:namespaceawviz__common"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceawviz__common.html">awviz_common</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a3b524f9d1a6d7745a0b0f419be4b8414"><td class="memItemLeft" align="right" valign="top">constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceawviz__common.html#a3b524f9d1a6d7745a0b0f419be4b8414">awviz_common::TF_TOPIC</a> = &quot;/tf&quot;</td></tr>
+<tr class="memdesc:a3b524f9d1a6d7745a0b0f419be4b8414"><td class="mdescLeft">&#160;</td><td class="mdescRight">Topic of transforms.  <br /></td></tr>
+<tr class="separator:a3b524f9d1a6d7745a0b0f419be4b8414"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5358d48b3d139efd0f37171debcdb461"><td class="memItemLeft" align="right" valign="top">constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceawviz__common.html#a5358d48b3d139efd0f37171debcdb461">awviz_common::TF_STATIC_TOPIC</a> = &quot;/tf_static&quot;</td></tr>
+<tr class="memdesc:a5358d48b3d139efd0f37171debcdb461"><td class="mdescLeft">&#160;</td><td class="mdescRight">Topic of static transforms.  <br /></td></tr>
+<tr class="separator:a5358d48b3d139efd0f37171debcdb461"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae9904f251bbd82cdd9d211b38c14e5fc"><td class="memItemLeft" align="right" valign="top">constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceawviz__common.html#ae9904f251bbd82cdd9d211b38c14e5fc">awviz_common::TF_MESSAGE_TYPE</a> = &quot;tf2_msgs/msg/TFMessage&quot;</td></tr>
+<tr class="memdesc:ae9904f251bbd82cdd9d211b38c14e5fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Message type of transforms.  <br /></td></tr>
+<tr class="separator:ae9904f251bbd82cdd9d211b38c14e5fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->

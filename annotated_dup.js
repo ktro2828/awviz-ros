@@ -1,9 +1,14 @@
 var annotated_dup =
 [
+    [ "anonymous_namespace{test_bag_reader.cpp}", "namespaceanonymous__namespace_02test__bag__reader_8cpp_03.html", [
+      [ "BagReaderTest", "classanonymous__namespace_02test__bag__reader_8cpp_03_1_1BagReaderTest.html", "classanonymous__namespace_02test__bag__reader_8cpp_03_1_1BagReaderTest" ],
+      [ "RecordingManager", "classanonymous__namespace_02test__bag__reader_8cpp_03_1_1RecordingManager.html", "classanonymous__namespace_02test__bag__reader_8cpp_03_1_1RecordingManager" ]
+    ] ],
     [ "anonymous_namespace{test_display.cpp}", "namespaceanonymous__namespace_02test__display_8cpp_03.html", [
       [ "ThrowingDisplay", "classanonymous__namespace_02test__display_8cpp_03_1_1ThrowingDisplay.html", "classanonymous__namespace_02test__display_8cpp_03_1_1ThrowingDisplay" ]
     ] ],
     [ "awviz_common", "namespaceawviz__common.html", [
+      [ "BagReader", "classawviz__common_1_1BagReader.html", "classawviz__common_1_1BagReader" ],
       [ "Display", "classawviz__common_1_1Display.html", "classawviz__common_1_1Display" ],
       [ "DisplayFactory", "classawviz__common_1_1DisplayFactory.html", "classawviz__common_1_1DisplayFactory" ],
       [ "DisplayRegistry", "classawviz__common_1_1DisplayRegistry.html", "classawviz__common_1_1DisplayRegistry" ],
@@ -13,6 +18,7 @@ var annotated_dup =
       [ "ITopicScanner", "classawviz__common_1_1ITopicScanner.html", "classawviz__common_1_1ITopicScanner" ],
       [ "PluginFactory", "classawviz__common_1_1PluginFactory.html", "classawviz__common_1_1PluginFactory" ],
       [ "PluginInfo", "structawviz__common_1_1PluginInfo.html", "structawviz__common_1_1PluginInfo" ],
+      [ "RosSubscriber", "classawviz__common_1_1RosSubscriber.html", "classawviz__common_1_1RosSubscriber" ],
       [ "RosTopicDisplay", "classawviz__common_1_1RosTopicDisplay.html", "classawviz__common_1_1RosTopicDisplay" ],
       [ "RosTopicProperty", "classawviz__common_1_1RosTopicProperty.html", "classawviz__common_1_1RosTopicProperty" ],
       [ "TopicScanner", "classawviz__common_1_1TopicScanner.html", "classawviz__common_1_1TopicScanner" ],
